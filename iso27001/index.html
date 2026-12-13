@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ISO 27001 Lead Auditor Full Guide | Cyber Compliance Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --bg: #f2f6fa;
+        --bg-deep: #e7eef5;
+        --surface: #ffffff;
+        --surface-2: #eef3f8;
+        --ink: #0b1a29;
+        --ink-soft: #3d5468;
+        --ink-faint: #63798d;
+        --line: #cfdce8;
+        --accent: #0f7ec4;
+        --accent-bright: #2db1fc;
+        --accent-soft: #e1f2fd;
+        --mint: #0d8a5f;
+        --mint-bright: #5beaac;
+        --mint-soft: #e2f7ec;
+        --bad: #b3261e;
+        --bad-soft: #fdecea;
+        --warn: #8a5a00;
+        --warn-soft: #fdf3dd;
+        --navy-panel: #08121c;
+        --navy-panel-2: #0d1f30;
+        --radius: 14px;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08121c;
+          --bg-deep: #050c13;
+          --surface: #0d1f30;
+          --surface-2: #12293f;
+          --ink: #eaf3fa;
+          --ink-soft: #b9cfdf;
+          --ink-faint: #84a0b6;
+          --line: #1e3a52;
+          --accent: #2db1fc;
+          --accent-bright: #2db1fc;
+          --accent-soft: #10344f;
+          --mint: #5beaac;
+          --mint-soft: #0e2f24;
+          --bad: #ff9d94;
+          --bad-soft: #3d1712;
+          --warn: #ffd479;
+          --warn-soft: #3a2c08;
+          --navy-panel: #050c13;
+          --navy-panel-2: #0a1826;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Public Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.62;
+        font-size: 17px;
+      }
+      h1, h2, h3, h4 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.18; margin: 0; }
+      p { margin: 0 0 1em; }
+      a { color: var(--accent); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", monospace; }
+
+      /* ---------- top nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy-panel);
+        border-bottom: 1px solid #1e3a52;
+      }
+      .topnav .wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%); mask-image: linear-gradient(to right, #000 92%, transparent 100%); }
+      .topnav .wrap::-webkit-scrollbar { display: none; }
+      @media (min-width: 1100px) {
+        .topnav .wrap { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+      }
+      .topnav .brand { color: #fff; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 0.86rem; white-space: nowrap; margin-right: 10px; letter-spacing: 0.02em; }
+      .topnav .brand span { color: var(--accent-bright); }
+      .topnav a.navlink {
+        color: #b9cfdf; text-decoration: none; font-size: 0.86rem; font-weight: 600;
+        padding: 9px 11px; border-radius: 8px; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a.navlink:hover, .topnav a.navlink:focus-visible { color: #fff; background: #12293f; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: var(--navy-panel);
+        background-image: radial-gradient(900px 420px at 85% -10%, rgba(45,177,252,0.22), transparent 60%), radial-gradient(600px 300px at 5% 110%, rgba(91,234,172,0.10), transparent 60%);
+        color: #eaf3fa; padding: 54px 0 46px;
+      }
+      .hero .kicker { color: var(--accent-bright); font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+      .hero h1 { font-size: clamp(2rem, 5.4vw, 3.3rem); font-weight: 800; color: #fff; max-width: 20ch; }
+      .hero h1 .hl { color: var(--accent-bright); }
+      .hero .sub { color: #b9cfdf; font-size: 1.13rem; max-width: 62ch; margin-top: 16px; }
+      .hero .sub strong { color: #fff; }
+      .factrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .fact {
+        background: rgba(13,31,48,0.85); border: 1px solid #1e3a52; border-radius: 10px;
+        padding: 10px 14px; font-size: 0.9rem; color: #b9cfdf;
+      }
+      .fact b { color: #fff; font-family: "Archivo", sans-serif; }
+
+      /* ---------- purchase placeholder ---------- */
+      .buybox {
+        margin: 28px 0 4px;
+        border: 2px dashed var(--accent);
+        background: var(--accent-soft);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .buybox .tag { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+      .buybox h2 { font-size: 1.25rem; margin: 4px 0 6px; }
+      .buybox p { margin: 0; color: var(--ink-soft); max-width: 58ch; }
+      .buybox .slot {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-faint);
+        border: 1px dashed var(--line); border-radius: 8px; padding: 12px 16px; background: var(--surface);
+        text-align: center;
+      }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 52px 0 8px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head .kicker { color: var(--accent); font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+      .sec-head h2 { font-size: clamp(1.55rem, 3.6vw, 2.15rem); font-weight: 800; margin-top: 6px; }
+      .sec-head .lede { color: var(--ink-soft); font-size: 1.06rem; max-width: 68ch; margin-top: 10px; }
+      h3.subhead { font-size: 1.28rem; font-weight: 700; margin: 34px 0 12px; }
+      h4.minor { font-size: 1.02rem; font-weight: 700; margin: 20px 0 6px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px; margin-bottom: 16px;
+      }
+      .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 820px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+      .clause-card { display: grid; grid-template-columns: 92px 1fr; gap: 18px; }
+      @media (max-width: 560px) { .clause-card { grid-template-columns: 1fr; gap: 8px; } }
+      .clause-num {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 2rem; color: var(--accent);
+        line-height: 1; padding-top: 2px;
+      }
+      .clause-num small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 6px; text-transform: uppercase; }
+      .clause-card h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 8px; }
+      .auditor-eye {
+        background: var(--surface-2); border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.95rem;
+      }
+      .auditor-eye b { color: var(--accent); font-family: "Archivo", sans-serif; }
+
+      .callout { border-radius: var(--radius); padding: 18px 22px; margin: 18px 0; }
+      .callout.blue { background: var(--accent-soft); border: 1px solid var(--accent); }
+      .callout.mint { background: var(--mint-soft); border: 1px solid var(--mint); }
+      .callout.warn { background: var(--warn-soft); border: 1px solid var(--warn); }
+      .callout h4 { font-size: 1rem; margin-bottom: 6px; }
+      .callout p { margin: 0; color: var(--ink-soft); }
+      .callout p + p { margin-top: 8px; }
+      .callout strong { color: var(--ink); }
+
+      ul.tight, ol.tight { margin: 0 0 1em; padding-left: 1.25em; }
+      ul.tight li, ol.tight li { margin-bottom: 0.45em; }
+      ul.tight li:last-child, ol.tight li:last-child { margin-bottom: 0; }
+
+      table.plain { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.96rem; }
+      table.plain th { text-align: left; font-family: "Archivo", sans-serif; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+      table.plain td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.plain tr:last-child td { border-bottom: none; }
+      .table-scroll { overflow-x: auto; border-radius: var(--radius); margin-bottom: 16px; }
+      @media (max-width: 640px) {
+        table.plain, table.plain tbody, table.plain tr, table.plain td { display: block; width: 100%; }
+        table.plain thead { display: none; }
+        table.plain td { border-bottom: none; padding: 6px 16px; }
+        table.plain tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+        table.plain tr:last-child { border-bottom: none; }
+        table.plain td:first-child { font-weight: 700; font-family: "Archivo", sans-serif; }
+      }
+
+      .theme-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+      .theme-head h3 { font-size: 1.22rem; }
+      .count-badge { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 600; background: var(--accent); color: #fff; border-radius: 999px; padding: 3px 11px; }
+      .ref { font-family: "IBM Plex Mono", monospace; font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+
+      /* ---------- quiz ---------- */
+      .scorebar {
+        position: sticky; top: 57px; z-index: 40;
+        background: var(--navy-panel); color: #eaf3fa; border-radius: var(--radius);
+        padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-bottom: 22px;
+        border: 1px solid #1e3a52;
+      }
+      .scorebar .big { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; }
+      .scorebar .big span { color: var(--mint-bright); }
+      .scorebar .per { font-size: 0.88rem; color: #b9cfdf; font-family: "IBM Plex Mono", monospace; }
+      .scorebar .per b { color: #fff; }
+      .quiz-area-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 34px 0 14px; }
+      .quiz-area-head h3 { font-size: 1.3rem; font-weight: 700; }
+      .quiz-area-head .area-score { font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; color: var(--ink-faint); }
+      .quiz-area-head .area-score b { color: var(--accent); }
+      .q {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 22px; margin-bottom: 14px;
+      }
+      .q .qnum { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+      .q .qtext { font-weight: 600; font-size: 1.02rem; margin-bottom: 14px; }
+      .opts { display: grid; gap: 9px; }
+      .opt {
+        display: flex; gap: 11px; align-items: flex-start; text-align: left; width: 100%;
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 12px 15px; font: inherit; font-size: 0.97rem; color: var(--ink); cursor: pointer; min-height: 48px;
+      }
+      .opt:hover:not(:disabled) { border-color: var(--accent); }
+      .opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .opt .letter {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.82rem;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; flex-shrink: 0; margin-top: 1px;
+      }
+      .opt:disabled { cursor: default; opacity: 0.75; }
+      .opt.correct { border-color: var(--mint); background: var(--mint-soft); opacity: 1; }
+      .opt.correct .letter { background: var(--mint); border-color: var(--mint); color: #fff; }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-soft); opacity: 1; }
+      .opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .verdict { display: none; margin-top: 14px; border-radius: 10px; padding: 13px 16px; font-size: 0.95rem; }
+      .verdict.show { display: block; }
+      .verdict.good { background: var(--mint-soft); border: 1px solid var(--mint); }
+      .verdict.bad { background: var(--bad-soft); border: 1px solid var(--bad); }
+      .verdict .vhead { font-family: "Archivo", sans-serif; font-weight: 700; margin-bottom: 4px; }
+      .verdict.good .vhead { color: var(--mint); }
+      .verdict.bad .vhead { color: var(--bad); }
+      .verdict p { margin: 0; color: var(--ink-soft); }
+      .verdict p strong { color: var(--ink); }
+      .reset-btn {
+        font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+        background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent);
+        border-radius: 9px; padding: 10px 18px; min-height: 44px;
+      }
+      .reset-btn:hover { background: var(--accent-soft); }
+      .discord-line { margin-top: 22px; color: var(--ink-soft); font-size: 0.98rem; }
+      .discord-line a { font-weight: 600; }
+
+      /* ---------- study plan + checklists ---------- */
+      .week-card { display: grid; grid-template-columns: 110px 1fr; gap: 18px; }
+      @media (max-width: 560px) { .week-card { grid-template-columns: 1fr; gap: 6px; } }
+      .week-label { font-family: "Archivo", sans-serif; font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+      .week-label small { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.72rem; color: var(--ink-faint); margin-top: 4px; letter-spacing: 0.05em; }
+      .pace { font-size: 0.93rem; color: var(--ink-soft); background: var(--surface-2); border-radius: 9px; padding: 10px 14px; margin-top: 10px; }
+      .pace b { color: var(--ink); }
+
+      .checklist { list-style: none; margin: 0; padding: 0; }
+      .checklist li { border-bottom: 1px solid var(--line); }
+      .checklist li:last-child { border-bottom: none; }
+      .checklist label {
+        display: flex; gap: 13px; align-items: flex-start; cursor: pointer;
+        padding: 13px 6px; min-height: 48px; font-size: 0.99rem;
+      }
+      .checklist input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+      .checklist input[type="checkbox"]:checked + span { color: var(--ink-faint); text-decoration: line-through; }
+      .check-progress { font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; color: var(--ink-faint); margin-top: 12px; }
+      .check-progress b { color: var(--mint); }
+      .scope-note { font-size: 0.85rem; color: var(--ink-faint); margin-top: 4px; }
+
+      footer { margin-top: 60px; background: var(--navy-panel); color: #b9cfdf; padding: 36px 0 44px; }
+      footer .wrap p { font-size: 0.92rem; max-width: 72ch; }
+      footer .fname { font-family: "Archivo", sans-serif; font-weight: 800; color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+      footer .fname span { color: var(--accent-bright); }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Guide sections">
+      <div class="wrap">
+        <span class="brand">Cyber Compliance <span>Academy</span></span>
+        <a class="navlink" href="#clauses">Clauses 4 to 10</a>
+        <a class="navlink" href="#annexa">Annex A</a>
+        <a class="navlink" href="#fundamentals">Audit Basics</a>
+        <a class="navlink" href="#running">Running the Audit</a>
+        <a class="navlink" href="#findings">Findings</a>
+        <a class="navlink" href="#practice">Practice Questions</a>
+        <a class="navlink" href="#plan">6 Week Plan</a>
+        <a class="navlink" href="#checklists">Checklists</a>
+        <a class="navlink" href="#examday">Exam Day</a>
+        <a class="navlink" href="#resources">Resources</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">Cyber Compliance Academy · Free Full Guide</p>
+        <h1>ISO 27001 Lead Auditor, <span class="hl">explained like a human.</span></h1>
+        <p class="sub">This is the complete study guide for people preparing for an ISO/IEC 27001 Lead Auditor course and exam. It walks the whole ISMS clause by clause, all 93 Annex A controls, and the full audit craft from ISO 19011: opening meeting to corrective action follow up. <strong>Plain English. Real auditor thinking.</strong></p>
+        <div class="factrow">
+          <div class="fact"><b>Standard:</b> ISO/IEC 27001:2022</div>
+          <div class="fact"><b>Audit guidance:</b> ISO 19011:2018</div>
+          <div class="fact"><b>Annex A:</b> 93 controls, 4 themes</div>
+          <div class="fact"><b>Practice:</b> 30 questions, 5 areas</div>
+          <div class="fact"><b>Plan:</b> 6 weeks, paced</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <div class="buybox" role="note" aria-label="This guide is free">
+        <div>
+          <span class="tag">Free guide</span>
+          <h2>This guide is completely free</h2>
+          <p>The whole guide is here: every section, the practice questions, the 6 week plan, and the checklists. No cost and no checkout.</p>
+        </div>
+      </div>
+
+      <section class="block" id="honest-box" style="padding-top:34px;">
+        <div class="callout warn">
+          <h4>Read this first: how Lead Auditor certification actually works</h4>
+          <p>There is <strong>no single official ISO 27001 Lead Auditor exam and no single official price</strong>. ISO writes the standards. ISO does not train you, test you, or certify you as an auditor. Training and exams are run by training providers and personnel certification bodies. Two of the best known routes are <strong>PECB</strong>, which runs its own Certified ISO/IEC 27001 Lead Auditor course and exam, and <strong>CQI | IRCA</strong> registered courses, delivered by IRCA approved training partners. BSI and other providers run their own lead auditor courses too.</p>
+          <p>That means course length, exam format, and price <strong>vary by provider</strong>. Anyone quoting you one universal price for "the" Lead Auditor exam is skipping that detail. This guide prepares you for the material every serious route tests: the requirements of ISO/IEC 27001:2022 and the audit method from ISO 19011. Pick your provider, then use this guide to walk in ready.</p>
+        </div>
+        <div class="callout blue">
+          <h4>How to use this guide</h4>
+          <p>Work through the five content areas in order the first time. They build on each other: you cannot judge a control (Area 2) until you know what the clauses demand (Area 1), and you cannot write a finding (Area 5) until you know how evidence works (Areas 3 and 4). After your first pass, live in the practice questions and the 6 week plan. Retake the questions until the explanations feel obvious. That is the signal you are ready.</p>
+        </div>
+      </section>
+
+      <!-- ================= AREA 1: CLAUSES 4 TO 10 ================= -->
+      <section class="block" id="clauses">
+        <div class="sec-head">
+          <p class="kicker">Area 1 · The ISMS Requirements</p>
+          <h2>Clauses 4 to 10 of ISO/IEC 27001:2022, in plain English</h2>
+          <p class="lede">An Information Security Management System (ISMS) is just a managed system for protecting information: decide what matters, assign owners, assess risk, put controls in place, check they work, and fix what does not. Clauses 4 to 10 are the mandatory requirements. Every word the standard phrases as "shall" is a requirement an auditor can test. Here is each clause, what it really asks for, and what an auditor looks for as proof.</p>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">4<small>Clause</small></div>
+          <div>
+            <h3>Context of the organization</h3>
+            <p>Clause 4 is about knowing where you stand before you build anything. The organization must work out the internal and external issues that affect its ability to protect information: things like regulatory pressure, customer contract demands, rapid growth, legacy systems, or a small team wearing many hats. It must identify its interested parties (customers, regulators, owners, employees, suppliers) and what those parties require on security. Then it sets the <strong>scope</strong> of the ISMS: which locations, departments, systems, and services are in, and just as importantly, what is out and why.</p>
+            <p>The scope decision is where audits often get interesting. A scope that conveniently excludes the messiest system is a red flag. Interfaces and dependencies between what is in scope and what is outside it have to be considered, because attackers do not respect scope statements.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Ask how the scope was decided and who approved it. Compare the scope statement against reality: office locations, cloud accounts, and products the company actually sells. Look for the issues and interested party analysis as documented information, and check the scope is available to interested parties.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">5<small>Clause</small></div>
+          <div>
+            <h3>Leadership</h3>
+            <p>Clause 5 puts top management on the hook. Leadership must show commitment in visible ways: setting the information security policy, making sure security objectives line up with the direction of the business, providing resources, and communicating why information security matters. The policy itself must fit the organization, commit to meeting requirements and to continual improvement, and be communicated inside the organization and available to interested parties.</p>
+            <p>Clause 5 also requires that responsibilities and authorities for ISMS roles are assigned and communicated. Somebody owns the ISMS. Somebody reports on its performance to top management. If the honest answer to "who owns this" is a shrug, that is a finding waiting to happen.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Interview top management directly. Can they explain the policy and the top security risks in their own words? Look for evidence of involvement: management review attendance, budget approvals, decisions they actually made. A policy nobody at the top can describe is paper, not leadership.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">6<small>Clause</small></div>
+          <div>
+            <h3>Planning</h3>
+            <p>Clause 6 is the engine room of the ISMS. It has two big jobs. First, the organization must plan how it will address its risks and opportunities. Second, and most tested on exams, it must run a proper <strong>information security risk assessment</strong> and <strong>risk treatment</strong> process.</p>
+            <p>The risk assessment process (6.1.2) must define risk criteria, including how risk is accepted and how likelihood and impact are judged. Assessments must be repeatable: done the same way, they should produce consistent, valid, and comparable results. The organization identifies risks tied to the confidentiality, integrity, and availability of information in scope, names risk owners, analyzes consequences and likelihood, and prioritizes risks for treatment.</p>
+            <p>Risk treatment (6.1.3) means choosing what to do with each risk: avoid it, reduce it with controls, transfer it, or accept it with the risk owner's sign off. The controls needed to treat the risks are compared against Annex A, and the result is the <strong>Statement of Applicability</strong> (covered in depth below). Clause 6 also requires measurable information security objectives that are monitored, communicated, and updated.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Trace one risk end to end. Pick a risk from the register and follow it: was it assessed using the defined criteria, does it have a named owner, was a treatment chosen, does the chosen control appear in the Statement of Applicability, and is that control actually implemented? Breaks in that chain are classic findings.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">7<small>Clause</small></div>
+          <div>
+            <h3>Support</h3>
+            <p>Clause 7 covers the resources that make the ISMS real. Five pieces: <strong>resources</strong> (people, budget, tools), <strong>competence</strong> (people doing security work must be competent through education, training, or experience, and the organization must keep evidence of it), <strong>awareness</strong> (everyone in scope must know the policy, their part in it, and what happens if they do not follow it), <strong>communication</strong> (who communicates what, when, and to whom, internally and externally), and <strong>documented information</strong> (controlling how documents and records are created, approved, stored, protected, and kept current).</p>
+            <p>The distinction that matters on audit day: a <em>document</em> says what should happen (a policy, a procedure). A <em>record</em> proves what did happen (a training log, a review sign off, a ticket). Clause 7.5 governs both: version control, approval, access, retention, and protection from tampering or loss.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Sample competence evidence for the people who run key controls: the person approving access, the person reviewing logs. Ask a random employee what the security policy means for their job. Pull a procedure and check the version in use matches the approved version. Awareness and version drift are quiet, common nonconformities.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">8<small>Clause</small></div>
+          <div>
+            <h3>Operation</h3>
+            <p>Clause 8 is where planning meets daily work. The organization must run the processes it planned, using the criteria it set, and keep documented information as evidence the processes actually ran. Two requirements get tested constantly: risk assessments must be performed at planned intervals and when significant changes occur, and risk treatment plans must be implemented with the results kept as documented information.</p>
+            <p>Clause 8 also covers control of planned changes and review of unintended changes, and it requires that externally provided processes, products, and services relevant to the ISMS are controlled. In plain terms: if a supplier runs part of your in-scope service, you do not get to look the other way. Their work is inside your responsibility.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Ask what changed since the last audit and whether the risk assessment was revisited. Check that the treatment plan is not a wish list: pick planned controls and ask for implementation evidence. Review how outsourced processes are monitored, not just contracted.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">9<small>Clause</small></div>
+          <div>
+            <h3>Performance evaluation</h3>
+            <p>Clause 9 asks the uncomfortable question: is any of this working? The organization must decide what to monitor and measure, with valid methods, and evaluate the performance and effectiveness of the ISMS. Then it must run <strong>internal audits</strong> at planned intervals to check the ISMS conforms to the standard and to its own requirements, and that it is effectively implemented and maintained.</p>
+            <p>The internal audit program must consider the importance of the processes involved and the results of previous audits. Auditors must be objective and impartial: people do not audit their own work. Finally, top management must hold a <strong>management review</strong> at planned intervals, covering defined inputs (status of past actions, changes in issues, performance data, audit results, feedback, risk assessment results) and producing outputs: decisions on improvement and changes to the ISMS, with documented evidence kept.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Read the last management review minutes against the required inputs and outputs. Missing inputs are easy findings. Check the internal audit schedule covers the whole ISMS over the cycle, and verify internal auditors did not audit their own areas. Ask what the metrics showed and what changed because of them.</div>
+          </div>
+        </div>
+
+        <div class="card clause-card">
+          <div class="clause-num">10<small>Clause</small></div>
+          <div>
+            <h3>Improvement</h3>
+            <p>Clause 10 closes the loop. When a nonconformity happens, the organization must react: control and correct it, deal with the consequences, and then evaluate the need for action to eliminate the root cause so it does not happen again. That second step is <strong>corrective action</strong>, and it is different from the quick fix. Corrective action must be appropriate to the effects of the nonconformity, the organization must check whether similar nonconformities exist elsewhere, implement the action, and review whether it worked. Evidence of all of this is kept as documented information.</p>
+            <p>Clause 10 also requires continual improvement of the suitability, adequacy, and effectiveness of the ISMS. Not perfection on day one: a system that visibly learns and gets better.</p>
+            <div class="auditor-eye"><b>Auditor's eye:</b> Take past nonconformities and test the follow through. Was a root cause identified, or did they just fix the symptom? Did anyone check the fix worked? Recurring identical findings across audit cycles tell you corrective action is theater.</div>
+          </div>
+        </div>
+
+        <h3 class="subhead">The Statement of Applicability (SoA)</h3>
+        <div class="card">
+          <p>The Statement of Applicability is the single most important document in an ISO 27001 audit. It is the bridge between the risk assessment and Annex A. The standard requires the SoA to contain:</p>
+          <ul class="tight">
+            <li>The <strong>necessary controls</strong> the organization has determined it needs (from its risk treatment and other drivers such as contracts and law).</li>
+            <li><strong>Justification for inclusions</strong>: why each control is in.</li>
+            <li>Whether each included control is <strong>implemented or not</strong>.</li>
+            <li><strong>Justification for any exclusions</strong> of Annex A controls.</li>
+          </ul>
+          <p>Two exam traps live here. First, controls are not limited to Annex A: an organization can add controls from other sources, but it must still compare its chosen controls against Annex A to make sure nothing necessary was missed. Second, an exclusion is allowed, but an unjustified exclusion, or excluding a control that the risk assessment clearly calls for, is a nonconformity. As an auditor you will cross check the SoA against the risk register, the treatment plan, and what you actually observe. When those three disagree, dig.</p>
+        </div>
+
+        <h3 class="subhead">Risk assessment and treatment, step by step</h3>
+        <div class="card">
+          <ol class="tight">
+            <li><strong>Establish risk criteria.</strong> Define how likelihood and consequence are scored, and the level of risk the organization will accept. Criteria come first, before scoring, or the results are just opinions.</li>
+            <li><strong>Identify risks.</strong> For information and processes in scope, identify what could compromise confidentiality, integrity, or availability, and name a risk owner for each.</li>
+            <li><strong>Analyze.</strong> Assess the consequences if the risk materializes and the realistic likelihood of it happening. Combine them into a level of risk.</li>
+            <li><strong>Evaluate.</strong> Compare each risk level against the criteria and prioritize which risks need treatment first.</li>
+            <li><strong>Treat.</strong> Choose an option per risk: modify it with controls, avoid the activity, share or transfer it, or retain (accept) it with the risk owner's approval. Build a risk treatment plan, compare chosen controls with Annex A, and produce the SoA.</li>
+            <li><strong>Repeat.</strong> Reassess at planned intervals and after significant change. Keep documented information of the process and the results at every step.</li>
+          </ol>
+          <p>Keep the vocabulary straight, because exams test it: a <strong>correction</strong> fixes the immediate problem. <strong>Corrective action</strong> removes the cause. <strong>Risk acceptance</strong> is a decision by the risk owner, not a default when nobody got around to treatment.</p>
+        </div>
+      </section>
+
+      <!-- ================= AREA 2: ANNEX A ================= -->
+      <section class="block" id="annexa">
+        <div class="sec-head">
+          <p class="kicker">Area 2 · Annex A Controls</p>
+          <h2>93 controls, 4 themes, and how an auditor actually tests them</h2>
+          <p class="lede">Annex A of ISO/IEC 27001:2022 is a reference list of information security controls, organized into four themes. It is not a shopping list to complete blindly: the organization selects the controls it needs through risk treatment and justifies the rest in the SoA. ISO/IEC 27002:2022 is the companion guidance document that explains each control, its purpose, and how to implement it. Know both roles cold: 27001 Annex A says <em>what</em> the controls are, 27002 explains <em>how</em>.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="plain">
+            <thead><tr><th>Theme</th><th>Reference</th><th>Controls</th><th>What it covers</th></tr></thead>
+            <tbody>
+              <tr><td>Organizational</td><td><span class="ref">A.5</span></td><td>37</td><td>Policies, roles, suppliers, incidents, compliance, threat intelligence, cloud services</td></tr>
+              <tr><td>People</td><td><span class="ref">A.6</span></td><td>8</td><td>Screening, employment terms, awareness training, discipline, remote working</td></tr>
+              <tr><td>Physical</td><td><span class="ref">A.7</span></td><td>14</td><td>Perimeters, entry controls, equipment protection, cabling, clear desk and clear screen</td></tr>
+              <tr><td>Technological</td><td><span class="ref">A.8</span></td><td>34</td><td>Access control, authentication, logging, encryption, backup, vulnerability management, secure development</td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td><strong>93</strong></td><td>37 + 8 + 14 + 34. Older 2013 version had 114 controls in 14 clauses; do not mix the two structures up.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="theme-head"><h3>Organizational controls</h3><span class="count-badge">A.5 · 37 controls</span></div>
+          <p>The biggest theme, and the one that holds the ISMS together. Key controls to know by number and name: <span class="ref">A.5.1</span> policies for information security, <span class="ref">A.5.2</span> roles and responsibilities, <span class="ref">A.5.7</span> threat intelligence, <span class="ref">A.5.19</span> to <span class="ref">A.5.22</span> the supplier controls, <span class="ref">A.5.24</span> to <span class="ref">A.5.28</span> the incident management family, <span class="ref">A.5.31</span> legal, regulatory, and contractual requirements, <span class="ref">A.5.35</span> independent review of information security, and <span class="ref">A.5.37</span> documented operating procedures.</p>
+          <p><strong>How you test them:</strong> read the policy set and check approval dates and review cycles. Sample supplier contracts for security clauses and check whether supplier performance is actually monitored. Pull the incident register and trace two incidents from detection to lessons learned. Check the legal register is current and that someone owns updating it.</p>
+        </div>
+
+        <div class="card">
+          <div class="theme-head"><h3>People controls</h3><span class="count-badge">A.6 · 8 controls</span></div>
+          <p>Only eight controls, but they cover the full employment life cycle: <span class="ref">A.6.1</span> screening before hiring, <span class="ref">A.6.2</span> terms and conditions of employment, <span class="ref">A.6.3</span> awareness, education, and training, <span class="ref">A.6.4</span> the disciplinary process, <span class="ref">A.6.5</span> responsibilities after employment ends or changes, <span class="ref">A.6.6</span> confidentiality agreements, <span class="ref">A.6.7</span> remote working, and <span class="ref">A.6.8</span> event reporting by staff.</p>
+          <p><strong>How you test them:</strong> sample personnel files across recent joiners, movers, and leavers. Do screening records exist before start dates? Do leavers still have signed confidentiality obligations, and was access removed on time (that test reaches into A.8 too)? Pull training completion records and compare them against the full staff list, not the list HR hands you first.</p>
+        </div>
+
+        <div class="card">
+          <div class="theme-head"><h3>Physical controls</h3><span class="count-badge">A.7 · 14 controls</span></div>
+          <p>The tangible theme: <span class="ref">A.7.1</span> physical security perimeters, <span class="ref">A.7.2</span> physical entry, <span class="ref">A.7.4</span> physical security monitoring, <span class="ref">A.7.8</span> equipment siting and protection, <span class="ref">A.7.10</span> storage media, <span class="ref">A.7.12</span> cabling security, <span class="ref">A.7.13</span> equipment maintenance, and <span class="ref">A.7.14</span> secure disposal or reuse of equipment.</p>
+          <p><strong>How you test them:</strong> walk the site. Try the server room door. Check the visitor log against the badge records. Look for propped doors, shared entry codes, unescorted visitors, sensitive printouts sitting on desks after hours (clear desk, <span class="ref">A.7.7</span>). Physical findings are powerful because they are direct observation, the hardest evidence for an auditee to argue with.</p>
+        </div>
+
+        <div class="card">
+          <div class="theme-head"><h3>Technological controls</h3><span class="count-badge">A.8 · 34 controls</span></div>
+          <p>The largest technical theme. Anchor controls: <span class="ref">A.8.2</span> privileged access rights, <span class="ref">A.8.3</span> information access restriction, <span class="ref">A.8.5</span> secure authentication, <span class="ref">A.8.7</span> protection against malware, <span class="ref">A.8.8</span> management of technical vulnerabilities, <span class="ref">A.8.13</span> information backup, <span class="ref">A.8.15</span> logging, <span class="ref">A.8.16</span> monitoring activities, <span class="ref">A.8.24</span> use of cryptography, and the secure development family <span class="ref">A.8.25</span> to <span class="ref">A.8.34</span>.</p>
+          <p><strong>How you test them:</strong> never rely on a screenshot the auditee prepared last week. Ask for the live configuration or a report generated in front of you. Sample user accounts and compare against joiners and leavers. Check whether backups are not just running but restorable: ask for the last restore test. Review vulnerability scan results and patch timelines against the organization's own stated targets.</p>
+        </div>
+
+        <h3 class="subhead">How an auditor tests a control: the four evidence moves</h3>
+        <div class="grid2">
+          <div class="card">
+            <h4 class="minor">1. Inquiry</h4>
+            <p>Asking people how a control works. Fast, but the weakest evidence on its own. Inquiry tells you what people believe happens. Always corroborate it with one of the other three moves.</p>
+            <h4 class="minor">2. Inspection</h4>
+            <p>Examining documents and records: policies, tickets, logs, review sign offs, configuration exports. Inspection is where most audit evidence comes from. Check dates, approvals, and completeness, not just existence.</p>
+          </div>
+          <div class="card">
+            <h4 class="minor">3. Observation</h4>
+            <p>Watching a process or a control operate: an access review meeting, a backup job running, staff badging into a secure area. Strong evidence, but it only proves what happened at that moment, and people behave differently when watched.</p>
+            <h4 class="minor">4. Reperformance</h4>
+            <p>Independently redoing the control: re-running an access listing against the leavers list, recalculating whether accounts match approvals. The strongest evidence, and the most time consuming, so save it for high risk controls.</p>
+          </div>
+        </div>
+        <div class="callout mint">
+          <h4>The rule that ties it together: design vs. operating effectiveness</h4>
+          <p>A control can be beautifully designed and never actually run. Auditors test both. <strong>Design:</strong> if this control operated as described, would it meet the control objective? <strong>Operating effectiveness:</strong> did it operate, consistently, over the audit period, by the people supposed to run it? A signed policy proves design intent. Six months of completed review records prove operation. Findings usually live in the gap between the two.</p>
+        </div>
+      </section>
+
+      <!-- ================= AREA 3: AUDIT FUNDAMENTALS ================= -->
+      <section class="block" id="fundamentals">
+        <div class="sec-head">
+          <p class="kicker">Area 3 · Audit Fundamentals</p>
+          <h2>ISO 19011: the principles and structure behind every audit</h2>
+          <p class="lede">ISO 19011:2018 gives guidelines for auditing management systems. It is guidance, not a requirements standard: you cannot be certified to it, but every competent auditor works its way. Exams lean on it hard, especially the principles and the difference between an audit program and an audit plan.</p>
+        </div>
+
+        <h3 class="subhead">The seven audit principles</h3>
+        <div class="card">
+          <ul class="tight">
+            <li><strong>Integrity.</strong> Auditors do the work honestly, diligently, and responsibly. The foundation of professionalism.</li>
+            <li><strong>Fair presentation.</strong> Audit findings, conclusions, and reports are reported truthfully and accurately. Obstacles and disagreements during the audit are not hidden.</li>
+            <li><strong>Due professional care.</strong> Diligence and judgment match the importance of the task and the trust placed in the auditor.</li>
+            <li><strong>Confidentiality.</strong> Information gathered during the audit is safeguarded and not used for personal gain or disclosed inappropriately.</li>
+            <li><strong>Independence.</strong> Auditors are independent of the activity being audited wherever practicable, and free from bias and conflict of interest. Internal auditors do not audit their own work.</li>
+            <li><strong>Evidence based approach.</strong> Conclusions rest on verifiable evidence. Samples are rational and conclusions are reproducible from them.</li>
+            <li><strong>Risk based approach.</strong> Planning and effort focus on what matters most: the areas of highest risk and significance to the audit objectives.</li>
+          </ul>
+          <p>Memory hook for exam day: if a scenario describes an auditor auditing their own department, accepting gifts, or reporting an opinion with no records behind it, name the principle being violated. That is how these get tested.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 style="font-size:1.15rem; margin-bottom:8px;">Audit program</h3>
+            <p>The arrangements for a <strong>set of audits</strong> planned over a period of time and directed toward a specific purpose. Think the whole season: which audits happen this year, who leads them, what methods, what resources, and how results get reviewed and improved. Managed by an audit program manager, and itself managed on a plan, do, check, act cycle.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.15rem; margin-bottom:8px;">Audit plan</h3>
+            <p>The description of the activities and arrangements for <strong>one specific audit</strong>: objectives, scope, criteria, locations, dates and times, who audits what, and what gets reviewed when. Prepared by the audit team leader and shared with the auditee before the audit so the days run on rails.</p>
+          </div>
+        </div>
+        <h3 class="subhead">First, second, and third party audits</h3>
+        <div class="table-scroll">
+          <table class="plain">
+            <thead><tr><th>Type</th><th>Who audits whom</th><th>Typical purpose</th></tr></thead>
+            <tbody>
+              <tr><td>First party</td><td>An organization audits itself (internal audit)</td><td>Check its own ISMS, find gaps, prepare for certification</td></tr>
+              <tr><td>Second party</td><td>A customer audits its supplier, or one interested party audits another</td><td>Supplier assurance before or during a contract</td></tr>
+              <tr><td>Third party</td><td>An independent certification body audits the organization</td><td>Certification, surveillance, and recertification decisions</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subhead">The certification audit cycle</h3>
+        <div class="card">
+          <ul class="tight">
+            <li><strong>Stage 1 audit.</strong> A readiness review. The certification body reviews documented information (scope, policy, risk assessment, SoA, internal audit and management review records), evaluates site conditions and readiness, and confirms the scope. Output: areas of concern that could become nonconformities at Stage 2, and agreement that the organization is ready to proceed. No certificate is issued at Stage 1.</li>
+            <li><strong>Stage 2 audit.</strong> The full evaluation. Auditors test implementation and effectiveness across the clauses and the applicable Annex A controls, interviewing staff, observing processes, and sampling evidence. Output: findings, and a recommendation for or against certification.</li>
+            <li><strong>Certification decision.</strong> Made by the certification body, by people who were not on the audit team, after nonconformities are addressed as required.</li>
+            <li><strong>Surveillance audits.</strong> Lighter audits, normally at least once a year during the three year cycle, confirming the ISMS is maintained and improving.</li>
+            <li><strong>Recertification audit.</strong> Before the three year certificate expires, a fuller audit reviews the whole system and its performance over the cycle, starting a new three year cycle if successful.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.15rem; margin-bottom:8px;">Vocabulary you must not blur</h3>
+          <ul class="tight">
+            <li><strong>Audit criteria:</strong> the requirements used as the reference to compare evidence against. For ISO 27001, that is the standard itself plus the organization's own policies and procedures.</li>
+            <li><strong>Audit evidence:</strong> records, statements of fact, and other information relevant to the criteria and verifiable.</li>
+            <li><strong>Audit findings:</strong> the results of evaluating evidence against criteria: conformity, nonconformity, or opportunities for improvement.</li>
+            <li><strong>Audit scope:</strong> the extent and boundaries of one audit: locations, units, processes, and the time period covered.</li>
+            <li><strong>Objective evidence:</strong> data supporting the existence or truth of something, obtained through observation, measurement, testing, or other means. Opinions are not objective evidence.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= AREA 4: RUNNING THE AUDIT ================= -->
+      <section class="block" id="running">
+        <div class="sec-head">
+          <p class="kicker">Area 4 · Running the Audit</p>
+          <h2>From the opening meeting to the closing meeting</h2>
+          <p class="lede">A well run audit has a rhythm: open cleanly, gather evidence with discipline, and close with no surprises. This section covers the working skills that separate a lead auditor from someone who just carries a checklist.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.18rem; margin-bottom:8px;">The opening meeting</h3>
+          <p>Short, structured, and led by the audit team leader. Its job is to remove uncertainty before evidence gathering starts. A proper opening meeting covers:</p>
+          <ul class="tight">
+            <li>Introductions and roles of the audit team, guides, and observers.</li>
+            <li>Confirmation of the audit objectives, scope, and criteria, and of the audit plan, including any changes.</li>
+            <li>How the audit will run: methods, sampling, and the fact that findings are based on a sample, so some risk of undiscovered issues remains.</li>
+            <li>Communication channels: who to contact, when interim updates happen, and how questions get escalated.</li>
+            <li>Confidentiality, health and safety arrangements, and logistics: rooms, access, escorts, lunch, and end times.</li>
+            <li>How findings will be graded and reported, and confirmation of the closing meeting time.</li>
+          </ul>
+          <p>What the opening meeting is <em>not</em>: a negotiation about scope, a sales pitch, or a place to deliver findings. Keep it crisp. Auditees judge your professionalism in the first fifteen minutes.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 style="font-size:1.18rem; margin-bottom:8px;">Interviews that produce evidence</h3>
+            <ul class="tight">
+              <li>Interview the people who <strong>do</strong> the work, not only the managers who describe it.</li>
+              <li>Use open questions first: "Walk me through what happens when a new starter joins." Then narrow down.</li>
+              <li>One question at a time. Silence is a tool: let people finish.</li>
+              <li>Avoid leading questions ("You do review access quarterly, right?") because they hand the auditee the answer you want.</li>
+              <li>Explain why you are asking. People who understand the purpose give better evidence.</li>
+              <li>Corroborate every important claim with a record, a system, or an observation. Friendly certainty is not evidence.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.18rem; margin-bottom:8px;">Document review</h3>
+            <ul class="tight">
+              <li>Start with the map: scope, policy, risk assessment, SoA. Then follow the trails they create.</li>
+              <li>Check control of documented information as you go: current version, approved, accessible to the people who need it.</li>
+              <li>Distinguish documents from records. A procedure says what should happen; records prove it did.</li>
+              <li>Look at dates and patterns, not just single examples. One signed review is an event; a year of them is a system.</li>
+              <li>Note document references as you collect them. Your findings will cite them later.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.18rem; margin-bottom:8px;">Evidence sampling</h3>
+          <p>No auditor checks everything. Sampling is how you reach a justified conclusion from a portion of the whole, and ISO 19011 is honest about the consequence: sampling carries risk, because the sample may not represent everything. Work it like this:</p>
+          <ul class="tight">
+            <li><strong>Let risk drive the sample.</strong> High risk processes, prior findings, and recent changes get bigger samples. Stable, low risk areas get smaller ones.</li>
+            <li><strong>Sample across time.</strong> Records from the whole audit period, not just the tidy month before your visit.</li>
+            <li><strong>Sample across people and places.</strong> Different shifts, sites, and teams, or you have only audited the best behaved corner.</li>
+            <li><strong>Choose samples yourself.</strong> Ask for the full list (all leavers this year, all incidents this quarter) and pick from it. A sample the auditee pre selects proves little.</li>
+            <li><strong>React to what you find.</strong> One deviation might be an isolated lapse. The same deviation three times is a pattern: expand the sample and evaluate whether you are looking at a systemic problem.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.18rem; margin-bottom:8px;">Observation</h3>
+          <p>Observation is watching reality instead of paperwork: staff tailgating through a secure door, a support engineer sharing a screen with credentials visible, a warehouse team skipping the visitor sign in. It produces some of the strongest evidence in an audit because it is direct. Two cautions: observation proves what happened at that moment, not all month, and people change behavior while being watched. Pair observations with records before you grade anything serious.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.18rem; margin-bottom:8px;">The closing meeting</h3>
+          <p>The closing meeting, chaired by the audit team leader, is where the audit lands. Do these things, in roughly this order:</p>
+          <ul class="tight">
+            <li>Thank the auditee and restate the objectives, scope, and criteria so the conclusions have a frame.</li>
+            <li>Present the overall conclusions first, then the findings, positive points included.</li>
+            <li>Explain each nonconformity with its evidence, and make sure the auditee understands and acknowledges the facts behind it. No new findings should debut here: issues get raised with the auditee as they are found during the audit, so the closing meeting holds no ambushes.</li>
+            <li>Agree the process and timeframe for the auditee to submit a correction and corrective action plan.</li>
+            <li>Explain what happens next: report, any follow up audit, and how the certification decision works (for third party audits, the decision sits with the certification body, not the audit team).</li>
+            <li>Note any unresolved differing opinions honestly in the report.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= AREA 5: FINDINGS ================= -->
+      <section class="block" id="findings">
+        <div class="sec-head">
+          <p class="kicker">Area 5 · Findings and Follow Up</p>
+          <h2>Grading findings, writing them clearly, and closing them properly</h2>
+          <p class="lede">Findings are the product an audit sells. Grade them wrong or write them vaguely and the whole audit loses credibility. This section covers the grading logic, the anatomy of a strong finding, and what happens after the report.</p>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">Major nonconformity</h3>
+            <p>A nonconformity that <strong>affects the capability of the ISMS to achieve its intended results</strong>. Hallmarks: a required element is absent or has totally broken down, a cluster of related minor findings points to a systemic failure, or there is significant doubt the system can deliver its outcomes. Example: no risk assessment has ever been performed. For certification audits, majors must be corrected and corrective action reviewed and accepted before certification can be granted.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">Minor nonconformity</h3>
+            <p>A nonconformity that does <strong>not</strong> affect the capability of the ISMS to achieve its intended results. Usually a single observed lapse or isolated deviation: one access review missed its scheduled date while the rest of the cycle ran, one record missing an approval signature. Minors still require correction and corrective action plans, but they do not block certification when an acceptable plan is in place.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">Opportunity for improvement</h3>
+            <p>An observation where requirements <strong>are met</strong>, but the auditor sees a way to do it better, or a risk that could become a nonconformity later. An OFI is not a nonconformity, needs no corrective action, and must never be written as a disguised requirement. The auditee may act on it or not.</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <h4>The grading judgment that exams love</h4>
+          <p>Ask two questions. <strong>Is it systemic or isolated?</strong> One late review among twelve is isolated. The same failure across departments, or a process that does not exist at all, is systemic. <strong>What is the effect on the ISMS?</strong> If the failure creates significant doubt that the system achieves its intended results, grade major. Also remember: several minors against the same clause or process can add up to a major, because together they show the element has broken down.</p>
+        </div>
+
+        <h3 class="subhead">Anatomy of a well written finding</h3>
+        <div class="card">
+          <p>Every nonconformity statement needs three parts. Miss one and the auditee can fairly push back.</p>
+          <ol class="tight">
+            <li><strong>Requirement.</strong> The exact clause or control being breached, from the standard or the organization's own documented information.</li>
+            <li><strong>Objective evidence.</strong> The verifiable facts: which records, which dates, which sample, what was observed. Specific enough that another auditor could find the same evidence.</li>
+            <li><strong>Statement of nonconformity.</strong> One clear sentence connecting the evidence to the requirement: what failed, where, and to what extent.</li>
+          </ol>
+          <h4 class="minor">Weak finding</h4>
+          <p>"Access control is not properly managed. Staff should review user access more carefully." No clause, no evidence, no specifics, and it prescribes a solution. Unusable.</p>
+          <h4 class="minor">Strong finding</h4>
+          <p><strong>Requirement:</strong> ISO/IEC 27001:2022, Annex A control A.5.15 (access control) together with the organization's Access Control Procedure v3.2, section 4.1, which requires quarterly reviews of privileged account access. <strong>Evidence:</strong> of the four quarterly privileged access reviews due between January and December, records were available only for Q1 and Q3; the Q2 and Q4 reviews had not been performed (sample: privileged account listings dated 12 January and 8 October; interviews with the IT Operations Manager confirmed the missed reviews). <strong>Statement:</strong> Privileged access reviews were not performed at the frequency required by the organization's own procedure for two of four quarters in the audit period.</p>
+          <p>Notice what the strong version never does: it does not tell the organization how to fix it. Auditors state the problem against the requirement. The auditee owns the solution.</p>
+        </div>
+
+        <h3 class="subhead">Corrective action and follow up</h3>
+        <div class="card">
+          <ul class="tight">
+            <li><strong>Correction</strong> deals with the detected instance: perform the two missed reviews now. Necessary, but on its own it changes nothing about the future.</li>
+            <li><strong>Root cause analysis</strong> asks why it happened: no owner after a restructure, no reminder mechanism, reviews depended on one person. Fixes aimed at symptoms fail; fixes aimed at causes hold.</li>
+            <li><strong>Corrective action</strong> eliminates the cause: assign a named owner and deputy, schedule reviews in the compliance calendar with escalation, and track completion in management review.</li>
+            <li><strong>Review of effectiveness.</strong> The action is not closed because it was implemented; it is closed when evidence shows it worked. The auditor (or certification body) reviews the plan, accepts or rejects it, and verifies effectiveness at follow up or the next audit, checking the next two review cycles actually happened.</li>
+            <li><strong>Timelines matter.</strong> For certification audits, major nonconformities need correction and corrective action verified within the certification body's stated timeframe (commonly within six months of the last day of Stage 2, or the audit may need to be repeated). Minor nonconformities need an accepted plan, with effectiveness checked at the next audit.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= PRACTICE QUESTIONS ================= -->
+      <section class="block" id="practice">
+        <div class="sec-head">
+          <p class="kicker">Interactive Practice</p>
+          <h2>30 practice questions, scored as you go</h2>
+          <p class="lede">Six questions per content area, written fresh for this guide in the style of lead auditor exams: scenario based, one best answer, and an explanation for every question. Click an answer to get instant feedback. Your score is tracked per area and overall, so you can see exactly which area needs another pass.</p>
+        </div>
+
+        <div class="scorebar" aria-live="polite">
+          <div class="big">Overall score: <span id="overallScore">0 / 0</span></div>
+          <div class="per">Area 1 <b id="sc-clauses">0/6</b></div>
+          <div class="per">Area 2 <b id="sc-annexa">0/6</b></div>
+          <div class="per">Area 3 <b id="sc-fundamentals">0/6</b></div>
+          <div class="per">Area 4 <b id="sc-running">0/6</b></div>
+          <div class="per">Area 5 <b id="sc-findings">0/6</b></div>
+          <button class="reset-btn" id="resetAll" type="button">Reset all questions</button>
+        </div>
+
+        <div id="quizRoot"></div>
+
+        <p class="discord-line">Working through these on your own? Bring your questions to the free Cyber Compliance Academy Discord community: <a href="https://discord.gg/VwWMSmDRSH">discord.gg/VwWMSmDRSH</a></p>
+      </section>
+
+      <!-- ================= STUDY PLAN ================= -->
+      <section class="block" id="plan">
+        <div class="sec-head">
+          <p class="kicker">Study Plan</p>
+          <h2>Six weeks to exam ready</h2>
+          <p class="lede">Built for someone studying around a job: roughly 5 to 7 focused hours a week. If you have more time, compress it. If you have less, stretch it, but keep the order. Each week ends with the practice questions for that area, answered honestly.</p>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 1<small>Clauses 4 to 6</small></div>
+          <div>
+            <p>Read Area 1 of this guide slowly. Learn what an ISMS is, then work clauses 4, 5, and 6 until you can explain each one out loud without notes. Spend extra time on the risk assessment process in 6.1.2 and the SoA in 6.1.3: they are the most examined material in the whole standard.</p>
+            <p class="pace"><b>Pacing note:</b> About 45 minutes a day, five days. End of week test: the six Area 1 practice questions. Target 5 of 6 before moving on.</p>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 2<small>Clauses 7 to 10</small></div>
+          <div>
+            <p>Finish the clauses: support, operation, performance evaluation, and improvement. Focus on the evidence each clause produces (competence records, management review minutes, internal audit reports, corrective action records), because auditors and exams both live on evidence. Then trace one full risk from identification to SoA entry to make the chain stick.</p>
+            <p class="pace"><b>Pacing note:</b> Same daily rhythm. Retake the Area 1 questions mid week; anything you miss again goes on a written weak list you will clear in Week 5.</p>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 3<small>Annex A</small></div>
+          <div>
+            <p>Learn the four themes and the counts (37, 8, 14, 34) until they are automatic, then learn the anchor controls in each theme by number. For every control you study, write down one way an auditor would test it. If you can buy or borrow access to ISO/IEC 27002 guidance summaries through your course provider, this is the week it pays off.</p>
+            <p class="pace"><b>Pacing note:</b> Heaviest week for memorization. Use short daily sessions rather than one long cram. End of week test: the six Area 2 questions.</p>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 4<small>ISO 19011</small></div>
+          <div>
+            <p>Study Area 3 and Area 4 together: the seven principles, program versus plan, audit types, certification stages, then the working skills of meetings, interviews, sampling, and observation. Practice explaining the difference between a correction and corrective action out loud; it shows up everywhere.</p>
+            <p class="pace"><b>Pacing note:</b> End of week test: the twelve Area 3 and Area 4 questions back to back, timed. Note how long twelve questions take you; it calibrates your exam pacing.</p>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 5<small>Findings</small></div>
+          <div>
+            <p>Master Area 5. Drill the major versus minor judgment until classification scenarios feel easy, then practice writing findings: take five scenarios, write the requirement, evidence, and statement for each, and compare against the strong example in this guide. Clear your weak list from Weeks 1 to 4 by restudying those topics and retaking their questions.</p>
+            <p class="pace"><b>Pacing note:</b> Writing practice matters more than re-reading this week. End of week test: the six Area 5 questions, plus a full retake of all 30.</p>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="week-label">Week 6<small>Exam week</small></div>
+          <div>
+            <p>Full review mode. Retake all 30 practice questions in one sitting, twice, on different days. Re-read only the sections tied to questions you missed. Confirm your course and exam logistics with your provider (format, duration, what reference material is allowed, ID requirements) using the exam day checklist below. The night before: light review only, then stop.</p>
+            <p class="pace"><b>Pacing note:</b> Taper on purpose. A rested brain classifies findings better than a crammed one. Aim to finish studying by early evening the day before your course exam or exam sitting.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHECKLISTS ================= -->
+      <section class="block" id="checklists">
+        <div class="sec-head">
+          <p class="kicker">Checklists</p>
+          <h2>Daily and weekly study checklists</h2>
+          <p class="lede">Small, repeatable, and honest. Tick items off as you do them.</p>
+          <p class="scope-note">Ticks last for this visit only and reset when you leave the page.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 style="font-size:1.18rem; margin-bottom:6px;">Daily study checklist</h3>
+            <ul class="checklist" data-checklist>
+              <li><label><input type="checkbox" /><span>Studied one focused block of 30 to 45 minutes with no phone</span></label></li>
+              <li><label><input type="checkbox" /><span>Explained today's topic out loud in plain English, as if teaching it</span></label></li>
+              <li><label><input type="checkbox" /><span>Learned or reviewed at least five Annex A controls by number and name</span></label></li>
+              <li><label><input type="checkbox" /><span>Answered practice questions and read every explanation, right or wrong</span></label></li>
+              <li><label><input type="checkbox" /><span>Wrote down anything missed on the weak list</span></label></li>
+              <li><label><input type="checkbox" /><span>Ended by noting exactly where tomorrow's session starts</span></label></li>
+            </ul>
+            <p class="check-progress" data-progress></p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.18rem; margin-bottom:6px;">Weekly study checklist</h3>
+            <ul class="checklist" data-checklist>
+              <li><label><input type="checkbox" /><span>Completed this week's assigned sections from the 6 week plan</span></label></li>
+              <li><label><input type="checkbox" /><span>Took the practice questions for this week's area and scored at least 5 of 6</span></label></li>
+              <li><label><input type="checkbox" /><span>Retook one earlier area's questions to check retention</span></label></li>
+              <li><label><input type="checkbox" /><span>Practiced writing one full finding: requirement, evidence, statement</span></label></li>
+              <li><label><input type="checkbox" /><span>Reviewed the weak list and cleared at least two items</span></label></li>
+              <li><label><input type="checkbox" /><span>Scheduled next week's study sessions in the calendar</span></label></li>
+            </ul>
+            <p class="check-progress" data-progress></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXAM DAY ================= -->
+      <section class="block" id="examday">
+        <div class="sec-head">
+          <p class="kicker">Course and Exam Day Prep</p>
+          <h2>Walking in ready, whichever provider you chose</h2>
+          <p class="lede">PECB runs its own exam after its course, and IRCA registered courses include an exam set within that framework. Confirm the format, duration, and reference material rules with your provider in writing. What follows holds true across routes.</p>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="font-size:1.15rem; margin-bottom:8px;">The week before</h3>
+            <ul class="tight">
+              <li>Confirm the format with your provider: number of questions or sections, duration, pass mark if published, and whether the exam is open book or allows a copy of the standard.</li>
+              <li>If a copy of ISO/IEC 27001 is allowed, tab your copy: clauses 4 to 10, the SoA requirement in 6.1.3, and the Annex A themes.</li>
+              <li>Do a final full run of the 30 practice questions here and clear your weak list.</li>
+              <li>Sort logistics: location or online proctoring setup, ID, start time, and what devices are permitted.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.15rem; margin-bottom:8px;">During the exam</h3>
+            <ul class="tight">
+              <li>Scenario questions reward auditor judgment: look for the answer that is evidence based and proportionate, not the harshest or the softest option.</li>
+              <li>Watch for absolute words ("always", "never", "all records") in options. The standard rarely works in absolutes.</li>
+              <li>For finding classification questions, ask the two grading questions from Area 5: systemic or isolated, and does it undermine the ISMS's ability to achieve its results?</li>
+              <li>Budget time, flag hard questions, and come back. Do not let one scenario eat the time for five others.</li>
+              <li>If the exam includes written findings, use the three part structure: requirement, objective evidence, statement of nonconformity.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout blue">
+          <h4>During a multi day lead auditor course</h4>
+          <p>Most lead auditor courses run several days with exercises, role play audits, and an exam at the end. The role plays are where the marks and the real learning are: volunteer for the team leader slots, practice running an opening meeting out loud, and take notes on every finding your group writes. Ask the tutor to critique your finding wording early in the week, while there is still time to fix your habits.</p>
+        </div>
+      </section>
+
+      <!-- ================= RESOURCES ================= -->
+      <section class="block" id="resources">
+        <div class="sec-head">
+          <p class="kicker">Resources</p>
+          <h2>The short list of resources that actually exist</h2>
+          <p class="lede">Standards are copyrighted documents. ISO/IEC 27001, ISO 19011, and ISO/IEC 27002 are <strong>purchased</strong> from ISO directly or from your national standards body (for example ANSI in the US or BSI in the UK). There is no legal free full copy; anyone offering one is not offering a legal one. Everything below is a real, verifiable source.</p>
+        </div>
+        <div class="card">
+          <ul class="tight">
+            <li><strong>ISO (iso.org).</strong> The publisher of the standards. Buy ISO/IEC 27001:2022, ISO 19011:2018, and ISO/IEC 27002:2022 from the ISO store, and read ISO's free public overview pages for each standard to confirm scope and edition before you buy.</li>
+            <li><strong>Your national standards body.</strong> ANSI (US), BSI (UK), and their equivalents sell the same standards, sometimes in national adoptions. Prices and bundles differ from ISO's store, so compare.</li>
+            <li><strong>PECB (pecb.com).</strong> A personnel certification body that runs the PECB Certified ISO/IEC 27001 Lead Auditor training course and exam, delivered directly and through partners. Check their site for the current course outline, exam format, and fees.</li>
+            <li><strong>CQI | IRCA (quality.org).</strong> The International Register of Certificated Auditors certifies auditors and approves training partners who deliver IRCA certified ISO 27001 lead auditor courses. Their site lists approved training partners and the certification grades.</li>
+            <li><strong>BSI (bsigroup.com).</strong> The British Standards Institution runs its own ISO 27001 lead auditor training through BSI Learning, and publishes implementation guidance in the BS 7799 and PD series tradition. A solid second training route to compare.</li>
+            <li><strong>ISO/IEC 27002:2022.</strong> Not a website but the single most useful study companion after 27001 itself: it explains every Annex A control with purpose, guidance, and examples. If you buy one extra document, buy this one.</li>
+            <li><strong>ISO/IEC 27005.</strong> ISO's information security risk management guidance. Optional depth for Week 1 and 2 if risk assessment is your weak spot.</li>
+          </ul>
+          <p>Deliberately not listed: random PDF sites, exam dump sites, and "free standard" downloads. Dumps violate exam rules and can cost you the certification; pirated standards are often the wrong edition. Neither is worth it.</p>
+        </div>
+      </section>
+
+      <!-- ================= COMMUNITY ================= -->
+      <section class="block" id="community">
+        <div class="callout mint">
+          <h4>Keep studying with other people</h4>
+          <p>This guide is free, and so is the community behind it. Join the Cyber Compliance Academy Discord to get help when you get stuck, study alongside other people working toward the same certifications, and take part in weekly practice.</p>
+          <p style="margin-top:10px;"><a href="https://discord.gg/VwWMSmDRSH"><strong>Join the free Discord community</strong></a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="fname">Cyber Compliance <span>Academy</span></p>
+        <p>This guide is independent study material created by Cyber Compliance Academy. It is based on ISO/IEC 27001:2022 and ISO 19011:2018 and is not published by, endorsed by, or affiliated with ISO, PECB, CQI | IRCA, or BSI. Certification decisions belong solely to the certification bodies and training providers. Standard names and clause references are used for study and identification purposes.</p>
+      </div>
+    </footer>
+
+    <script>
+      var AREAS = [
+        {
+          id: "clauses", label: "Area 1 · Clauses 4 to 10: The ISMS Requirements",
+          questions: [
+            {
+              q: "A company has never formally identified its internal and external issues or the needs of interested parties such as customers and regulators. Which clause of ISO/IEC 27001:2022 is most directly unmet?",
+              options: ["Clause 4, Context of the organization", "Clause 6, Planning", "Clause 7, Support", "Clause 9, Performance evaluation"],
+              answer: 0,
+              why: "Clause 4 requires the organization to determine external and internal issues (4.1) and the needs and expectations of interested parties (4.2) before setting the ISMS scope. Planning, support, and evaluation all build on that foundation."
+            },
+            {
+              q: "During an audit, the CEO cannot describe the information security policy, has never attended a management review, and no records show top management involvement in the ISMS. Which clause should the finding be raised against?",
+              options: ["Clause 8, Operation", "Clause 5, Leadership", "Clause 10, Improvement", "Clause 7.5, Documented information"],
+              answer: 1,
+              why: "Clause 5 requires top management to demonstrate leadership and commitment to the ISMS, establish the policy, and assign roles and responsibilities. A policy that exists only on paper, with no leadership engagement, is a Clause 5 problem."
+            },
+            {
+              q: "Which statement about the risk assessment process in clause 6.1.2 is correct?",
+              options: ["Risk criteria can be set after scoring, once the results are known", "Only risks above the acceptance level need a named risk owner", "The process must produce consistent, valid, and comparable results when repeated", "Risk assessment is only required once, before initial certification"],
+              answer: 2,
+              why: "Clause 6.1.2 requires risk criteria to be established up front and states that repeated risk assessments must produce consistent, valid, and comparable results. Assessments also recur at planned intervals and after significant change (clause 8.2)."
+            },
+            {
+              q: "Which item is the Statement of Applicability required to contain?",
+              options: ["A list of every Annex A control with a maturity score", "Justification for exclusions of Annex A controls", "The names of staff responsible for each control", "A copy of the risk assessment methodology"],
+              answer: 1,
+              why: "Under 6.1.3, the SoA must contain the necessary controls, justification for inclusions, whether they are implemented, and justification for any exclusions of Annex A controls. Maturity scores and staff lists may be useful, but they are not required content."
+            },
+            {
+              q: "An organization's internal audit program assigns the IT manager to audit the IT department's own controls because he knows them best. What is the problem?",
+              options: ["Internal auditors must be external consultants", "Internal audits must cover every control every month", "Auditors must be selected to ensure objectivity and impartiality, and should not audit their own work", "There is no problem if the manager is competent"],
+              answer: 2,
+              why: "Clause 9.2 requires the organization to select internal auditors and conduct audits in a way that ensures objectivity and the impartiality of the audit process. Knowledge of the area does not cure a conflict of interest."
+            },
+            {
+              q: "After a missed access review was found, a company simply performed the review late and closed the issue. What is missing for this to count as corrective action under clause 10?",
+              options: ["Nothing, performing the review closes the issue", "Evaluation of the root cause and action to eliminate it so the problem does not recur", "A disciplinary process for the person who missed it", "A management review held the same week"],
+              answer: 1,
+              why: "Performing the late review is a correction: it fixes the instance. Clause 10 requires the organization to evaluate the need for action to eliminate the root cause, implement it, and review its effectiveness. Without that, the same miss will happen again."
+            }
+          ]
+        },
+        {
+          id: "annexa", label: "Area 2 · Annex A Controls",
+          questions: [
+            {
+              q: "How is Annex A of ISO/IEC 27001:2022 structured?",
+              options: ["114 controls in 14 clauses", "93 controls in 4 themes", "35 control objectives in 11 sections", "Controls are unnumbered and chosen freely"],
+              answer: 1,
+              why: "The 2022 edition reorganized Annex A into 93 controls across 4 themes: organizational (37), people (8), physical (14), and technological (34). The 114 controls in 14 clauses describes the older 2013 edition."
+            },
+            {
+              q: "A supplier with access to customer data has no security requirements in its contract, and its performance is never reviewed. Which theme and control family applies?",
+              options: ["People controls, A.6", "Physical controls, A.7", "Organizational controls, the supplier family A.5.19 to A.5.22", "Technological controls, A.8"],
+              answer: 2,
+              why: "Supplier relationships are organizational controls. A.5.19 covers security in supplier relationships, A.5.20 security within supplier agreements, and A.5.22 monitoring, review, and change management of supplier services."
+            },
+            {
+              q: "New hires start work with system access before any background screening is done, and no screening policy exists. Which control is most directly involved?",
+              options: ["A.6.1, Screening", "A.6.3, Awareness and training", "A.5.1, Policies for information security", "A.8.5, Secure authentication"],
+              answer: 0,
+              why: "A.6.1 (Screening) requires background verification checks on candidates, carried out in accordance with applicable laws and proportional to the access and risks of the role. It sits in the people theme."
+            },
+            {
+              q: "On a site walk, an auditor finds the server room door propped open with a fire extinguisher and no entry log for the week. Which theme will the resulting findings mostly sit in?",
+              options: ["Organizational, A.5", "People, A.6", "Technological, A.8", "Physical, A.7"],
+              answer: 3,
+              why: "Perimeters, physical entry, and physical security monitoring are physical controls (A.7.1, A.7.2, A.7.4). Direct observation like this is strong evidence, and it usually pairs with a check of entry records."
+            },
+            {
+              q: "An auditee shows you a backup policy and a job schedule claiming nightly backups. What is the strongest test that the backup control (A.8.13) is operating effectively?",
+              options: ["Accept the policy and schedule as sufficient evidence", "Ask the IT manager to confirm backups run", "Review evidence of backup completion over the period and the results of restore tests", "Check that the backup software is a well known brand"],
+              answer: 2,
+              why: "A policy proves design intent, not operation. Operating effectiveness is shown by records across the audit period: backup completion logs and, critically, evidence that restores have been tested successfully. A backup that has never been restored is a hope, not a control."
+            },
+            {
+              q: "Several administrators share one generic admin account with a password that has not changed in two years, and there is no multifactor authentication. Which control is most directly engaged?",
+              options: ["A.8.5, Secure authentication", "A.5.7, Threat intelligence", "A.7.10, Storage media", "A.6.6, Confidentiality agreements"],
+              answer: 0,
+              why: "A.8.5 (Secure authentication) requires secure authentication technologies and procedures based on access restrictions and policy, which shared, stale, single factor privileged credentials violate. A.8.2 on privileged access rights is also relevant."
+            }
+          ]
+        },
+        {
+          id: "fundamentals", label: "Area 3 · Audit Fundamentals (ISO 19011)",
+          questions: [
+            {
+              q: "What is the difference between an audit program and an audit plan?",
+              options: ["They are the same document with different names", "The program covers a set of audits over a period of time; the plan describes one specific audit", "The program is written by the auditee; the plan by the certification body", "The plan covers a year; the program covers one day"],
+              answer: 1,
+              why: "Per ISO 19011, an audit program is the arrangements for a set of audits planned over time for a specific purpose. An audit plan describes the activities and arrangements for a single audit: its scope, criteria, schedule, and team."
+            },
+            {
+              q: "A large retailer sends its own auditors to assess the security of a cloud supplier before signing a contract. What type of audit is this?",
+              options: ["First party audit", "Second party audit", "Third party audit", "Certification audit"],
+              answer: 1,
+              why: "A second party audit is carried out by a party with an interest in the organization, such as a customer auditing a supplier. First party is internal, third party is by an independent body such as a certification body."
+            },
+            {
+              q: "What is the main purpose of a Stage 1 certification audit?",
+              options: ["To issue the certificate if the policies look good", "To test every Annex A control in depth", "To review documented information, evaluate readiness, and confirm the scope before Stage 2", "To replace the need for internal audits"],
+              answer: 2,
+              why: "Stage 1 is a readiness review: documented information, scope confirmation, site conditions, and identification of areas of concern that could be nonconformities at Stage 2. The certificate decision only comes after Stage 2 and the certification body's review."
+            },
+            {
+              q: "An internal auditor is assigned to audit the access management process she runs every day. Which ISO 19011 principle is at risk?",
+              options: ["Confidentiality", "Independence", "Fair presentation", "Due professional care"],
+              answer: 1,
+              why: "The independence principle requires auditors to be independent of the activity being audited wherever practicable and free from bias and conflict of interest. Auditing your own work is the textbook violation, for internal and external auditors alike."
+            },
+            {
+              q: "During a three year certification cycle, how often are surveillance audits normally carried out?",
+              options: ["Only if a complaint is received", "Every three years, at recertification", "At least once a year", "Monthly, by the certification body"],
+              answer: 2,
+              why: "Surveillance audits are conducted at least annually (the first normally within twelve months of the certification decision) to confirm the ISMS is maintained. The fuller recertification audit happens before the certificate expires at the end of the three year cycle."
+            },
+            {
+              q: "An audit report states a department is nonconformant, but the working papers contain no records, samples, or observations supporting that conclusion. Which principle has been breached?",
+              options: ["Evidence based approach", "Integrity", "Confidentiality", "Risk based approach"],
+              answer: 0,
+              why: "The evidence based approach requires audit conclusions to rest on verifiable evidence gathered through a rational sampling method. A conclusion with no evidence behind it cannot be reproduced or defended, whatever the auditor's intentions."
+            }
+          ]
+        },
+        {
+          id: "running", label: "Area 4 · Running the Audit",
+          questions: [
+            {
+              q: "Which of the following is NOT a purpose of the opening meeting?",
+              options: ["Confirm the audit objectives, scope, criteria, and plan", "Agree communication channels and logistics", "Present the audit findings and negotiate their grades", "Explain sampling and how findings will be reported"],
+              answer: 2,
+              why: "Findings do not exist yet at the opening meeting; they are developed during the audit and presented at the closing meeting. The opening meeting sets the frame: scope, plan, methods, communication, and confidentiality."
+            },
+            {
+              q: "Which interview question is a leading question an auditor should avoid?",
+              options: ["Walk me through what happens when an employee leaves.", "You do review privileged access every quarter, correct?", "Show me how a new account gets approved.", "What happens if a restore test fails?"],
+              answer: 1,
+              why: "A leading question supplies the expected answer and invites simple agreement. Open questions and requests to demonstrate or show records produce evidence; yes or no prompts produce politeness."
+            },
+            {
+              q: "While sampling twelve leaver accounts, you find two whose access was never disabled. What is the best next step?",
+              options: ["Ignore it, two out of twelve is a pass", "Immediately grade a major nonconformity and stop sampling", "Expand the sample and evaluate whether the deviations are isolated or systemic before concluding", "Ask the auditee to disable them and record nothing"],
+              answer: 2,
+              why: "Deviations in a sample call for judgment: expand the sample, look for a pattern and a cause, and weigh the effect on the ISMS. Two failures might be an isolated lapse or the visible part of a broken process; the auditor's job is to find out which before grading."
+            },
+            {
+              q: "What is the key limitation of observation as audit evidence?",
+              options: ["It is never acceptable as evidence", "It only shows what happened at the moment observed, and people may behave differently while watched", "It can only be used for physical controls", "It requires the auditee's written permission to be valid"],
+              answer: 1,
+              why: "Observation is direct and strong, but it is a snapshot. It proves behavior at that point in time, and the act of watching can change behavior. Pair observations with records across the period before drawing big conclusions."
+            },
+            {
+              q: "Which statement about the closing meeting is correct?",
+              options: ["Brand new findings should be revealed there for maximum effect", "The audit team leader presents conclusions and findings, and agrees the timeframe for the auditee's corrective action plan", "The audit team issues the certificate at the closing meeting", "The auditee grades its own findings"],
+              answer: 1,
+              why: "The closing meeting is chaired by the audit team leader, presents conclusions and findings with their evidence, and agrees the process and timeframe for correction and corrective action. Findings should already have been raised during the audit, the certification decision belongs to the certification body, and grading is the auditor's job."
+            },
+            {
+              q: "Which of these is a record rather than a document?",
+              options: ["The access control policy, version 3", "The incident response procedure", "The completed access review sign off from last quarter", "The information security objectives statement"],
+              answer: 2,
+              why: "Documents state what should happen (policies, procedures, objectives). Records prove what did happen. A completed, signed access review is evidence of a past event, which makes it a record, controlled under clause 7.5 like other documented information."
+            }
+          ]
+        },
+        {
+          id: "findings", label: "Area 5 · Findings and Corrective Action",
+          questions: [
+            {
+              q: "What makes a nonconformity a major rather than a minor?",
+              options: ["It involves a manager instead of a staff member", "It affects the capability of the ISMS to achieve its intended results, such as an absent or totally broken down element", "It is found during Stage 2 instead of Stage 1", "It is the third finding in the same report"],
+              answer: 1,
+              why: "Grading turns on effect. A major nonconformity raises significant doubt that the ISMS can achieve its intended results: a required element missing or broken down, or a pattern of related minors showing systemic failure. A single isolated lapse is minor."
+            },
+            {
+              q: "Of twelve monthly malware scan reviews due this year, eleven are signed off and one was missed during a holiday period, with no other gaps found. Best classification?",
+              options: ["Major nonconformity", "Minor nonconformity", "Opportunity for improvement", "No finding of any kind"],
+              answer: 1,
+              why: "A single isolated lapse in an otherwise functioning process is the classic minor nonconformity: a requirement was not met, so it is more than an OFI, but the system demonstrably works, so it does not undermine the ISMS. It still needs correction and corrective action."
+            },
+            {
+              q: "An auditor notices a control that fully meets requirements but could be automated to reduce manual effort. How should this be reported?",
+              options: ["As a minor nonconformity", "As a major nonconformity", "As an opportunity for improvement", "It must not be mentioned at all"],
+              answer: 2,
+              why: "An opportunity for improvement is raised where requirements are met but the auditor identifies a possible enhancement or a risk of future nonconformity. It carries no obligation for corrective action and must not be worded as a requirement."
+            },
+            {
+              q: "A finding reads: 'Security awareness is poor and training should be improved.' Why is this finding weak?",
+              options: ["It is too short; findings must be at least a page", "It cites no requirement, presents no objective evidence, and prescribes a solution instead of stating the nonconformity", "It should have been graded major", "Findings must never mention training"],
+              answer: 1,
+              why: "A defensible finding needs three parts: the requirement breached, the objective evidence (records, samples, observations), and a clear statement of nonconformity. This example has none of them and tells the auditee how to fix it, which is the auditee's decision, not the auditor's."
+            },
+            {
+              q: "A Stage 2 audit finds the organization has never performed an internal audit and has no internal audit program. Best classification?",
+              options: ["Opportunity for improvement", "Minor nonconformity", "Major nonconformity", "Not a finding, internal audit is optional"],
+              answer: 2,
+              why: "Internal audit is a mandatory requirement (clause 9.2) and a core check in the ISMS improvement loop. Its complete absence means a required element has broken down entirely, which is the definition of a major nonconformity."
+            },
+            {
+              q: "When can a corrective action for a nonconformity properly be closed?",
+              options: ["As soon as the auditee submits a plan", "When the correction is done, regardless of cause", "When evidence shows the action was implemented and effective at preventing recurrence", "After thirty days have passed with no comment"],
+              answer: 2,
+              why: "Closure requires verification of effectiveness: the root cause was addressed, the action was implemented, and evidence (often the next cycles of the process running correctly) shows it worked. A submitted plan or a one time correction alone does not close a corrective action."
+            }
+          ]
+        }
+      ];
+
+      var state = {};
+      var quizRoot = document.getElementById("quizRoot");
+
+      function letter(i) { return ["A", "B", "C", "D"][i]; }
+
+      function renderQuiz() {
+        quizRoot.innerHTML = "";
+        AREAS.forEach(function (area) {
+          state[area.id] = state[area.id] || {};
+          var head = document.createElement("div");
+          head.className = "quiz-area-head";
+          head.innerHTML = "<h3></h3><span class='area-score'>Score: <b data-area-score='" + area.id + "'>0 / 6</b></span>";
+          head.querySelector("h3").textContent = area.label;
+          quizRoot.appendChild(head);
+
+          area.questions.forEach(function (item, qi) {
+            var card = document.createElement("div");
+            card.className = "q";
+            var qnum = document.createElement("p");
+            qnum.className = "qnum";
+            qnum.textContent = "Question " + (qi + 1) + " of 6";
+            var qtext = document.createElement("p");
+            qtext.className = "qtext";
+            qtext.textContent = item.q;
+            var opts = document.createElement("div");
+            opts.className = "opts";
+            item.options.forEach(function (optText, oi) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt";
+              var lt = document.createElement("span");
+              lt.className = "letter";
+              lt.textContent = letter(oi);
+              var tx = document.createElement("span");
+              tx.textContent = optText;
+              btn.appendChild(lt);
+              btn.appendChild(tx);
+              btn.addEventListener("click", function () { answer(area, item, qi, oi, card); });
+              opts.appendChild(btn);
+            });
+            var verdict = document.createElement("div");
+            verdict.className = "verdict";
+            verdict.setAttribute("aria-live", "polite");
+            card.appendChild(qnum);
+            card.appendChild(qtext);
+            card.appendChild(opts);
+            card.appendChild(verdict);
+            quizRoot.appendChild(card);
+          });
+
+          var resetWrap = document.createElement("div");
+          var rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "reset-btn";
+          rb.textContent = "Reset this area";
+          rb.addEventListener("click", function () { state[area.id] = {}; renderQuiz(); updateScores(); });
+          resetWrap.appendChild(rb);
+          quizRoot.appendChild(resetWrap);
+        });
+      }
+
+      function answer(area, item, qi, oi, card) {
+        if (state[area.id][qi] !== undefined) return;
+        var correct = oi === item.answer;
+        state[area.id][qi] = correct;
+        var buttons = card.querySelectorAll(".opt");
+        buttons.forEach(function (b, bi) {
+          b.disabled = true;
+          if (bi === item.answer) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        var verdict = card.querySelector(".verdict");
+        verdict.classList.add("show", correct ? "good" : "bad");
+        var vh = document.createElement("p");
+        vh.className = "vhead";
+        vh.textContent = correct ? "Correct." : "Incorrect. The correct answer is " + letter(item.answer) + ".";
+        var vw = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = "Why: ";
+        vw.appendChild(strong);
+        vw.appendChild(document.createTextNode(item.why));
+        verdict.appendChild(vh);
+        verdict.appendChild(vw);
+        updateScores();
+      }
+
+      function updateScores() {
+        var totalAnswered = 0, totalCorrect = 0;
+        AREAS.forEach(function (area) {
+          var s = state[area.id] || {};
+          var c = 0, a = 0;
+          Object.keys(s).forEach(function (k) { a++; if (s[k]) c++; });
+          totalAnswered += a; totalCorrect += c;
+          var el = document.getElementById("sc-" + area.id);
+          if (el) el.textContent = c + "/6";
+          var ae = document.querySelector("[data-area-score='" + area.id + "']");
+          if (ae) ae.textContent = c + " / 6 (" + a + " answered)";
+        });
+        document.getElementById("overallScore").textContent = totalCorrect + " / " + totalAnswered + (totalAnswered ? " (" + Math.round(totalCorrect / totalAnswered * 100) + "%)" : "");
+      }
+
+      document.getElementById("resetAll").addEventListener("click", function () {
+        state = {};
+        renderQuiz();
+        updateScores();
+      });
+
+      renderQuiz();
+      updateScores();
+
+      /* Checklists progress (in memory only, for this visit) */
+      document.querySelectorAll("[data-checklist]").forEach(function (list) {
+        var boxes = list.querySelectorAll("input[type='checkbox']");
+        var progress = list.parentElement.querySelector("[data-progress]");
+        function refresh() {
+          var done = 0;
+          boxes.forEach(function (b) { if (b.checked) done++; });
+          progress.innerHTML = "";
+          var b = document.createElement("b");
+          b.textContent = done + " of " + boxes.length;
+          progress.appendChild(b);
+          progress.appendChild(document.createTextNode(" done"));
+        }
+        boxes.forEach(function (b) { b.addEventListener("change", refresh); });
+        refresh();
+      });
+    </script>
+  </body>
+</html>

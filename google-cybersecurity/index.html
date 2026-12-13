@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Google Cybersecurity Full Guide | Cyber Compliance Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08121c; --bg2:#0b1a29; --panel:#0e2236; --panel2:#102a44;
+  --line:#1d3d5c; --ink:#eaf4fc; --muted:#a9c3d9; --faint:#7e9bb5;
+  --blue:#2db1fc; --blue-dark:#0d5f8f; --mint:#5beaac; --mint-ink:#06281a;
+  --bad:#ff7a7a; --bad-bg:#3a1620; --good-bg:#0d2f22;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:var(--blue)}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#07182a;border:1px solid var(--line);border-radius:6px;padding:.08em .4em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button{min-height:44px}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(8,18,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:10px 12px;border-radius:8px}
+.topnav a:hover,.topnav a:focus{color:var(--ink);background:var(--panel)}
+.hero{padding:52px 0 34px;background:radial-gradient(900px 420px at 85% -60px,rgba(45,177,252,.16),transparent 60%),var(--bg)}
+.kicker{color:var(--blue);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;margin:14px 0 16px;max-width:16em}
+.hero p.lede{font-size:1.13rem;color:var(--muted);max-width:44em;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.fact b{display:block;font-family:"Archivo",sans-serif;font-size:1.35rem;color:var(--ink)}
+.fact span{color:var(--faint);font-size:.86rem}
+.checkout{border:2px dashed var(--blue);background:rgba(45,177,252,.07);border-radius:var(--radius);padding:22px;margin:26px 0}
+.checkout h2{font-size:1.15rem;margin-bottom:6px}
+.checkout p{margin:0;color:var(--muted)}
+.checkout .tag{display:inline-block;background:var(--blue);color:#04182b;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 10px;margin-bottom:10px}
+section{padding:44px 0 8px}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.05rem);font-weight:800;margin-bottom:8px}
+.sec-head p{color:var(--muted);max-width:46em;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card h4{font-size:1rem;margin:18px 0 6px;color:var(--blue)}
+.card p{margin:0 0 12px;color:#d7e8f6}
+.card p:last-child{margin-bottom:0}
+.card ul,.card ol{margin:0 0 12px;padding-left:22px;color:#d7e8f6}
+.card li{margin-bottom:6px}
+.callout{border-left:4px solid var(--mint);background:var(--good-bg);border-radius:0 var(--radius) var(--radius) 0;padding:16px 18px;margin:16px 0}
+.callout b{color:var(--mint)}
+.warn{border-left-color:var(--blue);background:var(--panel2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line);font-size:.96rem}
+th{background:var(--panel2);font-family:"Archivo",sans-serif;font-size:.85rem;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+td p{margin:0 0 6px}
+td p:last-child{margin:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#04182b;font-weight:800;font-family:"Archivo",sans-serif;font-size:.9rem;flex:none}
+.topic-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.topic-head h3{font-size:1.35rem}
+.topic-head p{color:var(--muted);margin:4px 0 0}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;margin:2px 4px 2px 0}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{margin:0 0 8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;min-height:48px}
+.checklist input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.checklist label.done span{color:var(--faint);text-decoration:line-through}
+.progress-line{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+.btn{display:inline-block;background:var(--blue);color:#04182b;border:none;font-weight:700;font-family:"Archivo",sans-serif;border-radius:10px;padding:12px 20px;cursor:pointer;font-size:.95rem;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn:hover{filter:brightness(1.1)}
+.scoreboard{position:sticky;top:64px;z-index:40;background:var(--panel2);border:1px solid var(--blue-dark);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.scoreboard .big{font-family:"Archivo",sans-serif;font-size:1.3rem;font-weight:800}
+.scoreboard .per-topic{color:var(--muted);font-size:.86rem}
+.quiz-topic{margin-bottom:30px}
+.quiz-topic>h3{font-size:1.3rem;margin-bottom:4px}
+.quiz-topic>p{color:var(--muted);margin:0 0 14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.q .qtext{font-weight:600;margin:0 0 14px}
+.q .qtext .qn{color:var(--blue);font-family:"Archivo",sans-serif;margin-right:8px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:13px 14px;cursor:pointer;font:inherit;font-size:.97rem;line-height:1.45}
+.opt:hover{border-color:var(--blue)}
+.opt .letter{font-family:"Archivo",sans-serif;font-weight:800;color:var(--blue);flex:none}
+.opt.correct{border-color:var(--mint);background:var(--good-bg)}
+.opt.correct .letter{color:var(--mint)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{display:none;margin-top:14px;border-radius:10px;padding:14px 16px;font-size:.95rem}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);border:1px solid var(--mint)}
+.feedback.badf{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback b.verdict{display:block;margin-bottom:4px}
+.feedback.good b.verdict{color:var(--mint)}
+.feedback.badf b.verdict{color:var(--bad)}
+.res-list{list-style:none;padding:0;margin:0}
+.res-list li{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.res-list b{font-family:"Archivo",sans-serif}
+.res-list p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;color:var(--faint);font-size:.9rem}
+.small{font-size:.88rem;color:var(--faint)}
+@media (max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:7px 15px}
+  .scoreboard{top:58px}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#topics">Topic deep dives</a>
+    <a href="#plan">12 week plan</a>
+    <a href="#checklists">Checklists</a>
+    <a href="#practice">Practice questions</a>
+    <a href="#resources">Resources</a>
+    <a href="#finish">Finish and get hired</a>
+    <a href="#community">Community</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Cyber Compliance Academy &middot; Free Guide</p>
+    <h1>Google Cybersecurity Professional Certificate: The Full Guide</h1>
+    <p class="lede">This free guide is the complete companion to Google&rsquo;s beginner cybersecurity program on Coursera. Every topic taught in plain English, a 12 week plan to actually finish, daily and weekly checklists, and 35 practice questions with explanations so you walk away ready to apply for analyst and SOC roles, not just holding a PDF.</p>
+
+    <div class="checkout" role="note" aria-label="About this guide">
+      <span class="tag">Free guide</span>
+      <h2>This guide is completely free</h2>
+      <p>Everything on this page is the full guide. There is nothing to buy, no paywall, and nothing held back for a paid version.</p>
+    </div>
+
+    <div class="facts" id="overview">
+      <div class="fact"><b>8 courses</b><span>One connected program, taken in order</span></div>
+      <div class="fact"><b>Beginner</b><span>No prior IT or security experience assumed</span></div>
+      <div class="fact"><b>Online, self paced</b><span>On Coursera, on your schedule</span></div>
+      <div class="fact"><b>Under 6 months</b><span>Google&rsquo;s estimate at under 10 hours a week</span></div>
+      <div class="fact"><b>No single exam</b><span>Graded quizzes, labs and projects per course</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section aria-labelledby="ov-h">
+  <div class="sec-head">
+    <h2 id="ov-h">Program overview: what you are actually signing up for</h2>
+    <p>The honest version first, then the details. This certificate teaches you the language and the day to day work of an entry level security analyst. It does not make you an expert, and no honest guide will tell you it does. What it does well is give a total beginner a structured path, real tools, and proof of work you can show an employer.</p>
+  </div>
+
+  <div class="card">
+    <h3>How the program works</h3>
+    <p>The Google Cybersecurity Professional Certificate lives on Coursera and is built and taught by Google security staff. Each course mixes short videos, readings, hands on labs in a virtual environment, quizzes, and written activities. Several activities become portfolio pieces you can show an employer.</p>
+    <p>There is <strong>no single proctored final exam</strong>. You pass each course with its own graded assessments, and finishing all 8 earns the certificate.</p>
+    <p><strong>Time and pace.</strong> Your pace depends on your starting point and how honestly you do the labs instead of clicking through them. If you have less time than the plan in this guide assumes, stretch the same plan. The order matters more than the speed.</p>
+    <p><strong>Cost.</strong> Coursera charges a monthly subscription for the program in most regions, with a short free trial, and financial aid is available through Coursera for learners who qualify. Because the billing is monthly, finishing sooner costs less. Check the Coursera page for the current price in your country before you budget.</p>
+  </div>
+
+  <div class="card">
+    <h3>The 8 courses, in order</h3>
+    <p>The deep dives in the next section follow this same order, grouped the way the work actually groups on the job.</p>
+  </div>
+
+  <table aria-label="The eight courses in the Google Cybersecurity Professional Certificate">
+    <thead><tr><th style="width:44px">#</th><th>Course</th><th>What it builds</th></tr></thead>
+    <tbody>
+      <tr><td><span class="num">1</span></td><td><strong>Foundations of Cybersecurity</strong></td><td>What security teams do, common attacks, core vocabulary, ethics, and the tools you will meet later.</td></tr>
+      <tr><td><span class="num">2</span></td><td><strong>Play It Safe: Manage Security Risks</strong></td><td>Risk, frameworks like NIST CSF and the NIST Risk Management Framework, controls, and how a security audit works.</td></tr>
+      <tr><td><span class="num">3</span></td><td><strong>Connect and Protect: Networks and Network Security</strong></td><td>How networks move data, TCP/IP, firewalls, VPNs, intrusion detection, and hardening.</td></tr>
+      <tr><td><span class="num">4</span></td><td><strong>Tools of the Trade: Linux and SQL</strong></td><td>The Linux command line, file permissions, and SQL queries for pulling evidence out of databases and logs.</td></tr>
+      <tr><td><span class="num">5</span></td><td><strong>Assets, Threats, and Vulnerabilities</strong></td><td>Classifying what you protect, threat actors, vulnerability management, encryption basics, and the OWASP Top 10.</td></tr>
+      <tr><td><span class="num">6</span></td><td><strong>Sound the Alarm: Detection and Response</strong></td><td>The incident response lifecycle, reading logs and packets, and working alerts in SIEM tools like Splunk and Chronicle.</td></tr>
+      <tr><td><span class="num">7</span></td><td><strong>Automate Cybersecurity Tasks with Python</strong></td><td>Writing small Python scripts that sort, filter, and check security data for you.</td></tr>
+      <tr><td><span class="num">8</span></td><td><strong>Put It to Work: Prepare for Cybersecurity Jobs</strong></td><td>Resume, portfolio, interview practice, and how to talk about your skills with employers.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Google also offers an optional short course on using AI in your job search after the main 8. It is a bonus, not a requirement for the certificate.</p>
+
+  <div class="callout">
+    <p style="margin:0"><b>How to use this guide:</b> read the deep dive for a topic before or right after you finish that course, run the practice questions for that topic until you can explain every answer out loud, and keep the daily checklist open while you study. Finishing fast and understanding nothing is the most expensive way to do this program.</p>
+  </div>
+</section>
+
+<section id="topics" aria-labelledby="topics-h">
+  <div class="sec-head">
+    <h2 id="topics-h">Topic deep dives: the whole program in plain English</h2>
+    <p>Seven topic areas cover all 8 courses. Each one explains the idea the way you will need it on the job, with the terms employers expect you to know.</p>
+  </div>
+
+  <article class="card" id="topic-foundations">
+    <div class="topic-head"><span class="num">1</span><div>
+      <h3>Security foundations, frameworks and the CIA triad</h3>
+      <p>Courses 1 and 2: Foundations of Cybersecurity and Play It Safe: Manage Security Risks</p>
+    </div></div>
+    <p>Start with the job itself. A security analyst protects information and the systems that hold it. Most of the work is not chasing hackers in real time. It is monitoring alerts, checking whether something is actually wrong, documenting what you found, and helping the organization fix weak spots before someone exploits them.</p>
+    <h4>The CIA triad: the three promises security keeps</h4>
+    <p>Almost every security decision traces back to three goals. <strong>Confidentiality</strong> means only the right people can see information. A patient&rsquo;s medical record is confidential. <strong>Integrity</strong> means information stays accurate and unchanged by anyone who should not change it. A bank balance that an attacker quietly edits has lost integrity even if nobody outside saw it. <strong>Availability</strong> means systems and data are there when people need them. A ransomware attack that locks every file is mostly an availability failure, and it can hurt as much as a leak.</p>
+    <p>When you read about an incident, ask which leg of the triad broke. That one habit turns a confusing news story into a clear analysis, and interviewers love hearing you reason this way.</p>
+    <h4>Risk, in one sentence</h4>
+    <p>Risk is what could go wrong, how likely it is, and how much it would hurt. Teams manage risk with <strong>controls</strong>: safeguards that lower the chance or the impact. Controls come in flavors worth knowing. <em>Preventive</em> controls stop something, like a firewall rule. <em>Detective</em> controls notice something, like a log alert. <em>Corrective</em> controls fix something after the fact, like restoring from backup. Controls can also be technical (software), administrative (policies and training), or physical (locks and cameras).</p>
+    <h4>Frameworks: borrowed checklists from people who have done this before</h4>
+    <p>A framework is an organized way to run a security program so nothing important gets forgotten. The program leans on two from NIST, the US National Institute of Standards and Technology. The <strong>NIST Cybersecurity Framework (CSF)</strong> organizes security work into functions: Govern, Identify, Protect, Detect, Respond, and Recover. In plain terms: decide who owns security, know what you have, guard it, watch it, act when something happens, and get back to normal. The <strong>NIST Risk Management Framework (RMF)</strong> is a step by step process organizations use to choose, apply, and monitor controls, especially in government settings.</p>
+    <p>You will also meet <strong>security audits</strong>: structured reviews that compare what an organization claims to do against what it actually does, control by control. Course 2 has you run a small internal audit. Keep that work. It becomes a portfolio piece, and GRC roles in particular ask about exactly this skill.</p>
+    <h4>Threats you meet in course 1</h4>
+    <p><strong>Malware</strong> is malicious software, including viruses, worms, and ransomware. <strong>Social engineering</strong> tricks people instead of breaking technology, and <strong>phishing</strong> is its most common form: a fake message that pushes you to click, pay, or hand over a password. <strong>Least privilege</strong> is the rule that every person and program gets only the access their job needs, nothing extra. It limits the damage when any single account gets compromised.</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> beginners often memorize framework names without the plain English meaning. If you can explain the CSF as &ldquo;know what you have, protect it, watch it, respond, recover,&rdquo; you understand it better than someone who can only recite the list.</p></div>
+  </article>
+
+  <article class="card" id="topic-networks">
+    <div class="topic-head"><span class="num">2</span><div>
+      <h3>Networks and network security</h3>
+      <p>Course 3: Connect and Protect: Networks and Network Security</p>
+    </div></div>
+    <p>A network is just computers agreeing on how to talk to each other. Security work happens on networks constantly, because attacks travel across them and evidence lives in their traffic. You do not need to become a network engineer. You need to read traffic the way a nurse reads vital signs.</p>
+    <h4>The vocabulary that unlocks everything else</h4>
+    <p>An <strong>IP address</strong> is a device&rsquo;s address on the network. A <strong>port</strong> is a numbered door on that device for a specific service: web traffic normally arrives on port 443 for HTTPS and 80 for HTTP, email and DNS have their own. A <strong>protocol</strong> is the agreed format for a conversation. Key ones: <strong>TCP</strong> delivers data reliably and in order, <strong>UDP</strong> sends it fast without guarantees, <strong>DNS</strong> translates names like a website address into IP addresses, and <strong>DHCP</strong> hands out IP addresses automatically. The <strong>TCP/IP model</strong> layers these jobs: network access, internet, transport, and application. When something breaks or looks suspicious, naming the layer narrows the search fast.</p>
+    <h4>The defensive lineup</h4>
+    <ul>
+      <li><strong>Firewall:</strong> filters traffic by rules about addresses, ports, and protocols. It is a bouncer with a written list.</li>
+      <li><strong>VPN:</strong> builds an encrypted tunnel across an untrusted network, so remote workers can reach internal systems without exposing traffic.</li>
+      <li><strong>IDS and IPS:</strong> an intrusion detection system watches traffic and raises alerts. An intrusion prevention system sits in the traffic path and can also block. Detection tells you; prevention acts.</li>
+      <li><strong>Network segmentation:</strong> splitting a network into zones so a compromise in one area cannot wander everywhere. The payment systems should not be reachable from the guest Wi-Fi. Ever.</li>
+      <li><strong>Hardening:</strong> shrinking the attack surface by turning off unused services, closing unneeded ports, changing default passwords, and patching.</li>
+    </ul>
+    <p><strong>Encryption on the wire</strong> is why HTTPS matters: it protects data in transit from being read or altered by whoever sits between you and the server. When you analyze a suspicious connection in the labs, the questions are always the same: who talked to whom, on what port, using what protocol, and does that make sense for that device?</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> a port number tells you what service was probably involved, not what really happened. Attackers run traffic on odd ports on purpose. Port plus behavior beats port alone.</p></div>
+  </article>
+
+  <article class="card" id="topic-linux-sql">
+    <div class="topic-head"><span class="num">3</span><div>
+      <h3>Linux and SQL essentials</h3>
+      <p>Course 4: Tools of the Trade: Linux and SQL</p>
+    </div></div>
+    <p>This is the course that makes beginners nervous and employed analysts valuable. Security data lives in text files and databases, and Linux plus SQL is how you get at it quickly.</p>
+    <h4>Linux: the command line is an evidence machine</h4>
+    <p>Linux is an operating system you will meet on servers everywhere. In the labs you work in the shell, typing commands instead of clicking. Core moves: <code>pwd</code> shows where you are, <code>ls</code> lists files, <code>cd</code> moves between folders, <code>cat</code> and <code>less</code> read files, and <code>grep</code> searches text inside files, which is how you find one suspicious line in a million log lines. <code>sudo</code> runs a command with administrator level permission, which is powerful and should always be deliberate.</p>
+    <p><strong>Permissions</strong> decide who can read, write, or execute a file. They are set for the owner, a group, and everyone else, and you change them with <code>chmod</code>. A permission string like 640 means the owner can read and write, the group can read, and everyone else gets nothing. Analysts check permissions because a world readable file full of passwords is a finding, not a detail. Piping, sending one command&rsquo;s output into the next with the <code>|</code> symbol, lets you chain small tools into a real investigation.</p>
+    <h4>SQL: asking a database precise questions</h4>
+    <p>SQL is the language for querying structured data. The pattern you will use daily: <code>SELECT</code> the columns you want, <code>FROM</code> the table, then <code>WHERE</code> to filter rows. Add <code>ORDER BY</code> to sort, <code>LIMIT</code> to cap results, and <code>JOIN</code> to combine tables that share a key, like matching login records to employee records. Aggregates like <code>COUNT</code> summarize, <code>GROUP BY</code> buckets rows, and <code>HAVING</code> filters those buckets. A typical analyst query: pull every failed login for one user in the last day, sorted by time. That is five lines of SQL and the start of half the investigations you will ever run.</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> run read only queries while you learn. A missing <code>WHERE</code> clause on a <code>SELECT</code> just wastes time. On an update or delete, which this program does not ask you to run on real data, it could destroy evidence.</p></div>
+  </article>
+
+  <article class="card" id="topic-detection">
+    <div class="topic-head"><span class="num">4</span><div>
+      <h3>Detection, incident response and SIEM tools</h3>
+      <p>Course 6: Sound the Alarm: Detection and Response</p>
+    </div></div>
+    <p>This is the SOC analyst&rsquo;s core shift work: notice something, decide if it is real, act, and write it down so the next person can follow it.</p>
+    <h4>SIEM: one place for all the logs</h4>
+    <p>A <strong>SIEM</strong> (security information and event management) tool collects logs from computers, servers, firewalls, and cloud apps, lines them up by time, and fires alerts when patterns match rules. The program introduces <strong>Splunk</strong> and Google&rsquo;s <strong>Chronicle</strong> (now part of Google Security Operations). The skill transfers between tools: write a search, filter noise, read the events in order, and decide what happened. An <strong>indicator of compromise (IOC)</strong> is a clue tied to known bad activity, like a malicious IP address, a bad file hash, or a strange domain. Analysts pivot from one IOC to find everything related.</p>
+    <p>Not every alert is real. A <strong>true positive</strong> is a real problem correctly flagged. A <strong>false positive</strong> is a harmless event that tripped a rule. Triage is the sorting work: check the alert, look at the surrounding logs, and either close it with a note or escalate it with evidence.</p>
+    <h4>Incident response: the lifecycle</h4>
+    <ol>
+      <li><strong>Preparation:</strong> plans, tools, and practice in place before anything happens.</li>
+      <li><strong>Detection and analysis:</strong> find the incident and scope it. What is affected, since when, and how badly?</li>
+      <li><strong>Containment:</strong> stop the spread. Isolating an infected laptop from the network is the classic move.</li>
+      <li><strong>Eradication:</strong> remove the cause, like deleting the malware and closing the hole it used.</li>
+      <li><strong>Recovery:</strong> restore systems safely and watch them closely as they return.</li>
+      <li><strong>Lessons learned:</strong> write up what happened and fix the process so it goes better next time.</li>
+    </ol>
+    <p>You will also read <strong>packets</strong> with tools like Wireshark and tcpdump in the labs. Packets are the individual units of network traffic. Reading them at a basic level, source, destination, protocol, and payload, turns &ldquo;the network feels weird&rdquo; into evidence. Every step gets documented in an incident report or journal. In real SOC work, if it is not written down, it did not happen.</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> containment comes before cleanup. Wiping a machine the moment you find it feels decisive, but it can destroy the evidence you need to find every other machine the attacker touched.</p></div>
+  </article>
+
+  <article class="card" id="topic-python">
+    <div class="topic-head"><span class="num">5</span><div>
+      <h3>Python automation for security tasks</h3>
+      <p>Course 7: Automate Cybersecurity Tasks with Python</p>
+    </div></div>
+    <p>Nobody is asking you to become a software developer. Analysts write small scripts that do boring, repetitive checks perfectly every time: read a log, pull out the IP addresses, compare them against an allow list, and print the ones that should not be there. That is the level this course teaches, and it is genuinely useful from your first month on a job.</p>
+    <h4>The building blocks, in the order you will use them</h4>
+    <ul>
+      <li><strong>Variables and data types:</strong> strings for text, integers for numbers, lists for ordered collections, and dictionaries for key and value pairs, like a username matched to an IP address.</li>
+      <li><strong>Conditionals:</strong> <code>if</code> and <code>else</code> let a script make decisions, such as flagging a login outside business hours.</li>
+      <li><strong>Loops:</strong> a <code>for</code> loop repeats an action for every item in a list. Checking 10,000 log lines by hand is a week. A loop does it in seconds.</li>
+      <li><strong>Functions:</strong> named, reusable blocks defined with <code>def</code>, so a check you wrote once can run anywhere.</li>
+      <li><strong>Working with files:</strong> opening a file with <code>with open(...)</code> reads it and closes it automatically when you are done, which keeps scripts tidy and safe.</li>
+      <li><strong>Regular expressions:</strong> pattern matching for text. A regex can find every IP address or email address inside a messy log without you writing fragile string code.</li>
+      <li><strong>Debugging:</strong> reading error messages, checking types, and testing on small inputs first. Every programmer does this daily. It is the job, not a sign you are bad at it.</li>
+    </ul>
+    <p>The portfolio angle: save your best script, add comments that explain what it does in plain English, and keep a short note on what you would improve. Hiring managers consistently say a small, well explained script beats a big copied one.</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> automation amplifies mistakes too. Test a script on a copy of the data and read its output before you trust it on anything real.</p></div>
+  </article>
+
+  <article class="card" id="topic-assets">
+    <div class="topic-head"><span class="num">6</span><div>
+      <h3>Assets, threats and vulnerabilities</h3>
+      <p>Course 5: Assets, Threats, and Vulnerabilities</p>
+    </div></div>
+    <p>You cannot protect what you do not know you have. This topic is the inventory and the threat picture: what matters, who might come after it, and where the weak points are.</p>
+    <h4>Assets and classification</h4>
+    <p>An <strong>asset</strong> is anything of value: laptops, servers, databases, customer records, even the company&rsquo;s reputation. Teams <strong>classify</strong> assets and data by sensitivity, commonly public, internal, confidential, and restricted. Classification drives handling rules: restricted data gets encryption, tight access, and logging, while public data does not need the same spend. This is also where access control models appear: who is allowed to do what, decided by role and need, reviewed on a schedule.</p>
+    <h4>Threats, vulnerabilities, and how they combine</h4>
+    <p>Keep these three words separate, because interviews test them. A <strong>threat</strong> is a potential source of harm, like a ransomware group or a careless insider. A <strong>vulnerability</strong> is a weakness, like unpatched software or a reused password. An <strong>exploit</strong> is the method used to take advantage of a vulnerability. Risk shows up when a threat meets a vulnerability guarding something valuable. <strong>Threat modeling</strong> is the habit of asking, for a given system: what could go wrong, who would do it, and what would stop them?</p>
+    <p>Public systems keep everyone honest. A <strong>CVE</strong> is a standard public ID for a disclosed vulnerability, so &ldquo;CVE-2024&rdquo; plus a number means the same flaw to every vendor and analyst. <strong>Vulnerability scanning</strong> tools check systems against known flaws and report what needs patching, and <strong>patch management</strong> is the unglamorous process that actually closes those holes in priority order. The <strong>OWASP Top 10</strong> lists the most critical web application risks, including broken access control and injection, and it is the shared vocabulary for app security findings.</p>
+    <h4>Cryptography basics you actually need</h4>
+    <p><strong>Encryption</strong> scrambles data so only key holders can read it, protecting confidentiality at rest and in transit. <strong>Hashing</strong> is one way: it turns data into a fixed fingerprint used to check integrity and to store passwords safely, never in plain text. If two files have the same hash, they are almost certainly identical, which is why hashes are used as IOCs for malicious files.</p>
+    <div class="callout warn"><p style="margin:0"><b>Watch out:</b> finding vulnerabilities is the easy half. Prioritizing them by real world risk, what is exposed, what it protects, and whether attackers are actively using it, is the skill teams pay for.</p></div>
+  </article>
+
+  <article class="card" id="topic-jobs">
+    <div class="topic-head"><span class="num">7</span><div>
+      <h3>Preparing for cybersecurity jobs</h3>
+      <p>Course 8: Put It to Work: Prepare for Cybersecurity Jobs</p>
+    </div></div>
+    <p>The target roles for this certificate are entry level: cybersecurity analyst, SOC analyst, and IT security support roles. Employers hiring for them want three things: proof you understand the fundamentals, proof you have touched the tools, and proof you can communicate clearly. Your portfolio and your interview answers carry all three.</p>
+    <h4>The resume</h4>
+    <p>Lead with skills and projects, not a paragraph about being passionate. Each bullet should name an action, a tool, and a result or scope. Weak: &ldquo;Responsible for security labs.&rdquo; Strong: &ldquo;Triaged simulated alerts in Splunk and Chronicle labs, documented findings in incident reports, and escalated confirmed incidents with supporting log evidence.&rdquo; Mirror the language of the job posting where it honestly matches what you did. Many companies filter applications by keywords before a human ever reads them.</p>
+    <h4>The portfolio</h4>
+    <p>The program hands you real pieces: a security audit, an incident response journal and report, SQL and Linux lab work, a Python automation script, and a vulnerability assessment write up. Clean each one up, remove anything that looks like a copied answer key, and add a short introduction in your own words: what the task was, what you did, and what you learned. Host it somewhere simple and link it on your resume and LinkedIn.</p>
+    <h4>The interview</h4>
+    <p>Use the <strong>STAR</strong> method for story questions: Situation, Task, Action, Result. Prepare stories from your labs: a time you investigated an alert, a time a query or script did not work and you debugged it, a time you had to explain a risk in plain language. For technical questions, think out loud. Interviewers for analyst roles are listening for a process: what you would check first, what evidence would change your mind, and when you would escalate. If you have only used a tool in labs, say so plainly and connect it to what you practiced. Honesty plus a plan beats bluffing every time, and experienced interviewers can tell the difference in about ten seconds.</p>
+    <div class="callout"><p style="margin:0"><b>Tanner&rsquo;s rule:</b> apply before you feel fully ready. Job postings describe a wish list, not a minimum. If you meet most of it and can show portfolio work, you are a real candidate.</p></div>
+  </article>
+</section>
+
+<section id="plan" aria-labelledby="plan-h">
+  <div class="sec-head">
+    <h2 id="plan-h">The 12 week study plan</h2>
+    <p>Built for roughly 10 to 14 focused hours a week, which lands you well ahead of Google&rsquo;s estimate with room for a bad week. Short on time? Split any week in two and keep the order. Long on time? Add the practice questions and portfolio cleanup, not extra courses.</p>
+  </div>
+  <table aria-label="Twelve week study plan">
+    <thead><tr><th style="width:78px">Week</th><th>Focus</th><th>Finish line for the week</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Week 1</strong></td><td>Course 1, first half: what security teams do, roles, ethics, common attacks</td><td>Notes page of core terms in your own words. Take Foundations practice questions, round 1.</td></tr>
+      <tr><td><strong>Week 2</strong></td><td>Course 1, second half: tools preview, transferable skills, program roadmap</td><td>Course 1 complete. Set up your portfolio folder and save every activity from here on.</td></tr>
+      <tr><td><strong>Week 3</strong></td><td>Course 2: risk, NIST CSF and RMF, controls, compliance basics</td><td>Explain the CIA triad and the CSF functions out loud without notes.</td></tr>
+      <tr><td><strong>Week 4</strong></td><td>Course 2 finish: run the internal security audit activity</td><td>Audit write up saved to portfolio. Foundations questions at 80 percent or better.</td></tr>
+      <tr><td><strong>Week 5</strong></td><td>Course 3, first half: how networks work, TCP/IP, addressing, protocols and ports</td><td>From memory: what DNS, DHCP, TCP, UDP, HTTP and HTTPS do, and the HTTPS port.</td></tr>
+      <tr><td><strong>Week 6</strong></td><td>Course 3, second half: firewalls, VPNs, IDS and IPS, hardening</td><td>Course 3 complete. Networks practice questions at 80 percent or better.</td></tr>
+      <tr><td><strong>Week 7</strong></td><td>Course 4: Linux shell, permissions, filtering logs with grep</td><td>Comfortable navigating, reading files, and setting permissions without looking up commands.</td></tr>
+      <tr><td><strong>Week 8</strong></td><td>Course 4 finish: SQL queries, filters and joins. Start Course 5</td><td>Write a filtered, sorted, joined query from a blank page. Course 4 complete.</td></tr>
+      <tr><td><strong>Week 9</strong></td><td>Course 5: asset classification, threat actors, vulnerabilities, OWASP Top 10, encryption and hashing</td><td>Vulnerability assessment activity saved to portfolio. Assets questions at 80 percent or better.</td></tr>
+      <tr><td><strong>Week 10</strong></td><td>Course 6: incident lifecycle, logs and packets, Splunk and Chronicle labs</td><td>Incident journal and report saved to portfolio. Detection questions at 80 percent or better.</td></tr>
+      <tr><td><strong>Week 11</strong></td><td>Course 7: Python basics through files, loops, functions and regex</td><td>Best script cleaned up, commented, and saved to portfolio with a short write up.</td></tr>
+      <tr><td><strong>Week 12</strong></td><td>Course 8: resume, portfolio polish, interview practice. Then the full review</td><td>Certificate complete. Resume live, portfolio linked, all 35 practice questions attempted, weak topics retested.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card"><h3>If you fall behind</h3><p>Skip nothing, just slide. The courses build on each other, and the labs assume earlier skills. Cut optional readings before you cut labs, and protect one weekly review session even in a busy week. A two week slip costs a little subscription money. A skipped foundation costs you in interviews.</p></div>
+    <div class="card"><h3>If you finish a week early</h3><p>Redo that topic&rsquo;s practice questions until every explanation makes sense, then spend the extra time on portfolio polish: clearer write ups, better formatting, plain English summaries. Employers read portfolios. Nobody reads your course completion percentages.</p></div>
+  </div>
+</section>
+
+<section id="checklists" aria-labelledby="chk-h">
+  <div class="sec-head">
+    <h2 id="chk-h">Study checklists</h2>
+    <p>Tick these off as you go. They reset when you leave the page.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Daily study session</h3>
+      <ul class="checklist" id="daily-list">
+        <li><label><input type="checkbox"><span>Study in one focused block with phone out of reach, even if it is only 45 minutes</span></label></li>
+        <li><label><input type="checkbox"><span>Before starting, write down where you stopped yesterday and what today&rsquo;s finish line is</span></label></li>
+        <li><label><input type="checkbox"><span>Do every lab with your hands on the keyboard, no watching and nodding along</span></label></li>
+        <li><label><input type="checkbox"><span>Write new terms in your own words in your notes, not copy and paste definitions</span></label></li>
+        <li><label><input type="checkbox"><span>Save any activity, script, or report from today into your portfolio folder</span></label></li>
+        <li><label><input type="checkbox"><span>End with 5 practice questions from the topic you studied today</span></label></li>
+      </ul>
+      <p class="progress-line" id="daily-progress">0 of 6 done</p>
+    </div>
+    <div class="card">
+      <h3>Weekly reset</h3>
+      <ul class="checklist" id="weekly-list">
+        <li><label><input type="checkbox"><span>Compare the week against the 12 week plan and write down any slide honestly</span></label></li>
+        <li><label><input type="checkbox"><span>Retake the practice questions for this week&rsquo;s topic and note every miss and why</span></label></li>
+        <li><label><input type="checkbox"><span>Explain one concept from this week out loud, start to finish, as if teaching it</span></label></li>
+        <li><label><input type="checkbox"><span>Clean up one portfolio piece: title, short intro in your words, tidy formatting</span></label></li>
+        <li><label><input type="checkbox"><span>Back up your notes and portfolio files somewhere besides one laptop</span></label></li>
+        <li><label><input type="checkbox"><span>Schedule next week&rsquo;s study blocks on your calendar like appointments</span></label></li>
+      </ul>
+      <p class="progress-line" id="weekly-progress">0 of 6 done</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="reset-checks" type="button">Reset checklists</button>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <div class="sec-head">
+    <h2 id="practice-h">Practice questions: 35 questions, 7 topics</h2>
+    <p>Five per topic, written for this guide in the style of the program&rsquo;s own assessments. Click an answer to get instant feedback and the explanation. Your score tracks per topic and overall. A question locks once you answer it, so commit, then read the explanation either way.</p>
+  </div>
+  <div class="scoreboard" role="status" aria-live="polite">
+    <span class="big">Score: <span id="score-overall">0 / 0</span></span>
+    <span class="per-topic" id="score-topics">No questions answered yet</span>
+    <button class="btn ghost" id="reset-quiz" type="button" style="margin-left:auto">Reset all questions</button>
+  </div>
+  <div id="quiz-root"></div>
+  <p style="margin:18px 0 0">Stuck on a question? Ask in the free <a href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Cyber Compliance Academy Discord</a>, where other people are studying the same material.</p>
+</section>
+
+<section id="resources" aria-labelledby="res-h">
+  <div class="sec-head">
+    <h2 id="res-h">Resources that are worth your time</h2>
+    <p>Only established, verifiable resources. Use them to go deeper on a weak topic, not to replace finishing the program.</p>
+  </div>
+  <ul class="res-list">
+    <li><b>Coursera: Google Cybersecurity Professional Certificate</b><p>The program itself. All labs, assessments, and the portfolio activities live here. <a href="https://www.coursera.org/professional-certificates/google-cybersecurity" target="_blank" rel="noopener">Open on Coursera</a></p></li>
+    <li><b>NIST Cybersecurity Framework (CSF) 2.0</b><p>NIST publishes the framework for free, with the core functions and plain language guidance. Read the overview once during Course 2 and again before interviews. Available from nist.gov.</p></li>
+    <li><b>NIST SP 800-61, Computer Security Incident Handling Guide</b><p>The source document behind the incident response lifecycle taught in Course 6. Free from NIST. Skim the lifecycle and preparation sections.</p></li>
+    <li><b>OWASP Top 10</b><p>The Open Worldwide Application Security Project publishes the standard list of web application risks, free at owasp.org. Core reading for Course 5 and a frequent interview topic.</p></li>
+    <li><b>Splunk documentation and free training</b><p>Splunk, the SIEM used in the program&rsquo;s labs, publishes full product documentation and introductory training on its own site. Good for practicing search syntax beyond the labs.</p></li>
+    <li><b>Wireshark documentation and sample captures</b><p>Wireshark is the standard packet analysis tool. Its official site offers documentation and sample packet captures you can open and explore safely.</p></li>
+    <li><b>Python official tutorial (docs.python.org)</b><p>The free tutorial from the Python Software Foundation covers exactly the basics Course 7 teaches, with examples you can run in your browser or locally.</p></li>
+    <li><b>CompTIA Security+ (SY0-701) exam objectives</b><p>CompTIA publishes the official objective list for free. When you finish this certificate, compare it against what you learned to plan your Security+ study honestly.</p></li>
+  </ul>
+</section>
+
+<section id="finish" aria-labelledby="finish-h">
+  <div class="sec-head">
+    <h2 id="finish-h">Finish strong: completion, portfolio and the Security+ question</h2>
+    <p>The certificate is the starting line. Here is how to convert it into interviews.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Use the portfolio pieces</h3><p>Your four strongest pieces are the security audit, the incident report, the Python script, and the vulnerability assessment. The jobs deep dive above covers how to write each one up. Link the finished portfolio on your resume, your LinkedIn, and every application that has a website field.</p></div>
+    <div class="card"><h3>Talk about the certificate well</h3><p>In interviews, lead with what you can do, not the credential name: the tools you used, the alerts you triaged, the reports you wrote. The jobs deep dive above has the resume and interview detail, including the STAR method.</p></div>
+    <div class="card"><h3>The honest next step: Security+</h3><p>The Google Cybersecurity Certificate is not a replacement for CompTIA Security+. Security+ is a single proctored exam from CompTIA, and it is the credential many employers and government contractors screen for by name. This certificate prepares you for a good share of it, and per Coursera, graduates can access the Security+ exam and training at a discounted price. The exact offer is shown to you when you finish, so check that offer rather than budgeting around a number from an old blog post. If you want the widest set of doors open, plan on Security+ next and study the official objectives for the gaps.</p></div>
+  </div>
+  <div class="card">
+    <h3>Your first 30 days after finishing</h3>
+    <ol>
+      <li>Week 1: portfolio cleanup, resume rewrite using the action, tool, result format, LinkedIn updated with the certificate and portfolio link.</li>
+      <li>Week 2: apply to analyst, SOC, and security support roles that match most of your skills. Track every application in a simple spreadsheet.</li>
+      <li>Week 3: start Security+ study from the official objectives, focusing first on anything the Google program did not cover.</li>
+      <li>Week 4: mock interview out loud, alone or with a partner, using STAR stories from your labs. Record yourself once. It is uncomfortable and it works.</li>
+    </ol>
+    <p>Keep learning in public if you can: short posts about what you studied, a small home lab write up, or walkthroughs of your own portfolio pieces. Recruiters notice consistent, specific activity far more than a single announcement post.</p>
+  </div>
+</section>
+
+<section id="community" aria-labelledby="community-h">
+  <div class="sec-head">
+    <h2 id="community-h">Join the community</h2>
+  </div>
+  <div class="card">
+    <p>This guide is free, and so is the Cyber Compliance Academy Discord. Come ask questions when you get stuck, study with other people working through the same material, and join the weekly practice.</p>
+    <p><a class="btn" href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Join the free Discord community</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Cyber Compliance Academy. This guide is an independent study companion for the Google Cybersecurity Professional Certificate on Coursera. Google, Coursera, CompTIA, Splunk, and NIST names belong to their owners. Program facts checked against Coursera&rsquo;s published program information, November 2026.</p>
+  </div>
+</footer>
+
+<script>
+var QUIZ = [
+{topic:"Foundations, frameworks and the CIA triad", blurb:"Courses 1 and 2. Risk, controls, and the language every security job shares.", qs:[
+ {q:"An attacker quietly changes account balances inside a bank database. Nobody outside the bank sees the data. Which leg of the CIA triad is hit most directly?", opts:["Confidentiality","Integrity","Availability","Authentication"], a:1, why:"The data was altered by someone who should not have changed it. That is a loss of integrity. Confidentiality is about who can view data, and availability is about systems being usable when needed."},
+ {q:"In the NIST Cybersecurity Framework, which function covers restoring systems and services after an incident?", opts:["Identify","Protect","Detect","Recover"], a:3, why:"Recover is the function focused on restoring capabilities and services after an incident. Detect finds problems, Protect puts safeguards in place, and Identify builds the inventory and risk picture."},
+ {q:"A system records every access to a sensitive file so the team can review it later. What type of control is the logging?", opts:["Preventive","Detective","Corrective","Physical"], a:1, why:"Logging notices and records activity so it can be spotted and reviewed. That makes it a detective control. A preventive control would block the access, and a corrective control would repair damage afterward."},
+ {q:"What does the principle of least privilege actually require?", opts:["Every user gets the same standard access","Users get only the access their job requires","Admins review access once a year","Passwords must change every 30 days"], a:1, why:"Least privilege means each person and program holds only the permissions needed to do their work, nothing extra. It limits the damage when any one account is compromised."},
+ {q:"A fake email from \u201Cthe help desk\u201D pressures an employee to click a link and enter their password. What kind of attack is this?", opts:["A denial of service attack","Social engineering, specifically phishing","A SQL injection","A man in the middle attack"], a:1, why:"Phishing is social engineering: it manipulates a person into acting, rather than breaking the technology directly. It remains one of the most common ways attackers get in."}
+]},
+{topic:"Networks and network security", blurb:"Course 3. How traffic moves, and how you guard the roads it moves on.", qs:[
+ {q:"Which port does HTTPS use by default?", opts:["Port 80","Port 25","Port 443","Port 53"], a:2, why:"HTTPS runs on port 443 by default. Port 80 is plain HTTP, port 53 is DNS, and port 25 is email sending with SMTP."},
+ {q:"What is the main job of DNS on a network?", opts:["Encrypting web traffic","Assigning IP addresses automatically","Translating domain names into IP addresses","Filtering traffic by rules"], a:2, why:"DNS is the phone book of the network: it turns names people remember into the IP addresses computers use. DHCP is the one that assigns addresses automatically."},
+ {q:"What is the key difference between an IDS and an IPS?", opts:["An IDS is hardware and an IPS is software","An IPS can block traffic in line, while an IDS only watches and alerts","An IDS works on Wi-Fi and an IPS works on cables","There is no real difference"], a:1, why:"An intrusion detection system monitors and raises alerts. An intrusion prevention system sits in the traffic path and can actively block malicious traffic."},
+ {q:"A remote employee connects to internal systems over cafe Wi-Fi using a VPN. What does the VPN mainly provide?", opts:["Faster internet speeds","An encrypted tunnel across an untrusted network","A new IP address for the office","Automatic malware removal"], a:1, why:"A VPN encrypts traffic between the employee and the organization, so it can cross an untrusted network like public Wi-Fi without being readable in transit."},
+ {q:"Why do security teams segment a network into zones?", opts:["To make the network diagram look organized","So every device gets the same IP range","So a compromise in one zone cannot easily spread to the others","To remove the need for firewalls"], a:2, why:"Segmentation contains damage. If a guest device or one workstation is compromised, segmentation and the rules between zones keep the attacker away from sensitive systems like payment data."}
+]},
+{topic:"Linux and SQL essentials", blurb:"Course 4. The two tools you will use to pull evidence out of systems.", qs:[
+ {q:"A file has permissions set to 640. What can the file owner do?", opts:["Read only","Read and write","Execute only","Nothing at all"], a:1, why:"In 640, the first digit 6 is the owner: 4 for read plus 2 for write. The group gets 4, read only, and everyone else gets 0, no access."},
+ {q:"Which Linux command searches for lines of text inside a file, such as finding one IP address in a huge log?", opts:["ls","cd","grep","chmod"], a:2, why:"grep filters text by pattern and is the analyst workhorse for log review. ls lists files, cd changes folders, and chmod changes permissions."},
+ {q:"What does this query return? SELECT * FROM logins WHERE result = 'failed';", opts:["Every row in the logins table","All columns for rows where the result is failed","A count of failed logins","Only the result column"], a:1, why:"The WHERE clause filters rows to those where result equals failed, and the star selects all columns for those rows. Without the WHERE clause it would return the entire table."},
+ {q:"In SQL, which clause filters the groups created by GROUP BY?", opts:["WHERE","ORDER BY","HAVING","LIMIT"], a:2, why:"HAVING filters after grouping, for example keeping only users with more than 10 failed logins. WHERE filters individual rows before any grouping happens."},
+ {q:"What does running a command with sudo do?", opts:["Runs it in the background","Runs it with elevated, administrator level permission","Runs it twice to verify the result","Schedules it for later"], a:1, why:"sudo temporarily elevates your permission to administrator level for that command. It is powerful, so analysts use it deliberately and only when the task requires it."}
+]},
+{topic:"Detection, incident response and SIEM tools", blurb:"Course 6. Finding real problems in the noise and handling them in order.", qs:[
+ {q:"In the incident response lifecycle, which phase comes first?", opts:["Containment","Eradication","Preparation","Recovery"], a:2, why:"Preparation comes first: plans, tools, contacts, and practice in place before anything happens. Every later phase goes better when preparation was done honestly."},
+ {q:"What is the main job of a SIEM tool like Splunk or Chronicle?", opts:["Patching operating systems","Collecting logs from many sources, correlating them, and alerting on patterns","Blocking all unknown IP addresses","Backing up databases"], a:1, why:"A SIEM centralizes log data, lines it up by time, and fires alerts when events match rules or patterns. Analysts then search and triage inside it."},
+ {q:"An analyst unplugs a malware infected laptop from the network so it cannot reach other machines. Which response phase is this?", opts:["Lessons learned","Detection","Containment","Preparation"], a:2, why:"Isolating the machine stops the spread, which is containment. Eradication, removing the malware and closing the hole, comes after the scope is understood."},
+ {q:"Which of these is an indicator of compromise (IOC)?", opts:["A scheduled software update","A known malicious IP address communicating with a company server","An employee logging in at 9 in the morning","A full disk on a file server"], a:1, why:"An IOC is evidence tied to malicious activity. A known bad IP address talking to your server is a classic IOC, and analysts pivot from it to find related activity."},
+ {q:"A SIEM alert fires for a login script that the IT team runs every night on schedule. After checking, the activity is expected and harmless. How is this alert classified?", opts:["True positive","False positive","True negative","Zero day"], a:1, why:"A false positive is an alert that fired on benign activity. Tuning rules to reduce these is real SOC work, because noise hides genuine incidents."}
+]},
+{topic:"Python automation for security tasks", blurb:"Course 7. Small scripts that do repetitive checks perfectly.", qs:[
+ {q:"Which Python data type stores key and value pairs, like a username matched to an IP address?", opts:["List","String","Dictionary","Integer"], a:2, why:"A dictionary maps keys to values, so you can look up the IP for a given username directly. A list stores ordered items without that key based lookup."},
+ {q:"Why do analysts open files using \u201Cwith open(...)\u201D in Python?", opts:["It makes the script run faster","It guarantees the file is closed automatically when the block ends","It encrypts the file while reading","It is required for printing"], a:1, why:"The with statement manages the file for you and closes it when you are done, even if an error occurs. That prevents locked or half written files."},
+ {q:"What are regular expressions used for in security scripts?", opts:["Encrypting passwords","Finding patterns in text, like every IP address in a log","Drawing network diagrams","Compiling Python into an app"], a:1, why:"Regular expressions describe text patterns. A single regex can pull all IP addresses or email addresses out of a messy log file reliably."},
+ {q:"A script checks each of 5,000 log lines against an allow list, one by one. Which language feature makes that practical?", opts:["A variable","A loop","A comment","A string"], a:1, why:"A for loop repeats the check for every item in a collection. That repetition is the whole point of automation: the computer does not get tired at line 4,999."},
+ {q:"Which keyword defines a function in Python?", opts:["func","define","def","make"], a:2, why:"Functions are defined with def, followed by the name and inputs. Defining a check once as a function lets you reuse it across scripts."}
+]},
+{topic:"Assets, threats and vulnerabilities", blurb:"Course 5. Knowing what you protect, what threatens it, and where it is weak.", qs:[
+ {q:"What is a vulnerability, in plain terms?", opts:["Any person who wants to cause harm","A weakness that could be exploited","A completed attack","A type of firewall rule"], a:1, why:"A vulnerability is a weakness, like unpatched software or a reused password. A threat is the potential source of harm, and an exploit is the method used against the weakness."},
+ {q:"What is the purpose of a CVE identifier?", opts:["It is a password standard for databases","It gives a publicly disclosed vulnerability one standard ID everyone can reference","It certifies that a product is secure","It encrypts vulnerability reports"], a:1, why:"CVE IDs let vendors, researchers, and analysts talk about the exact same flaw without confusion. When a scanner reports a CVE, everyone can look up the same issue."},
+ {q:"Encryption protects which leg of the CIA triad most directly?", opts:["Availability","Integrity","Confidentiality","Accountability"], a:2, why:"Encryption scrambles data so only key holders can read it, which is confidentiality. Hashing, by contrast, is the tool most tied to checking integrity."},
+ {q:"What is the OWASP Top 10?", opts:["A list of the ten largest security companies","A standard list of the most critical web application security risks","A ranking of antivirus products","Ten password rules for employees"], a:1, why:"The OWASP Top 10 is the shared industry list of top web application risks, including broken access control and injection. It gives teams a common vocabulary for findings."},
+ {q:"Why do organizations classify data into levels like public, internal, and restricted?", opts:["To make file names shorter","So protection can match sensitivity, with the strongest controls on the most sensitive data","Because auditors enjoy paperwork","To decide which data to delete first"], a:1, why:"Classification drives handling rules. Restricted data earns encryption, tight access, and logging. Public data does not need the same spend, and treating everything the same wastes both money and attention."}
+]},
+{topic:"Preparing for cybersecurity jobs", blurb:"Course 8. Turning coursework into applications, interviews, and offers.", qs:[
+ {q:"Which resume bullet is strongest for an entry level analyst application?", opts:["Responsible for security labs and various tools","Passionate about cybersecurity and a fast learner","Triaged simulated alerts in Splunk labs and documented findings in incident reports","Completed a cybersecurity certificate in 2026"], a:2, why:"It names an action, a tool, and real work product: triage, Splunk, incident reports. That is the action, tool, result pattern hiring managers scan for."},
+ {q:"What does STAR stand for in interview answers?", opts:["Skills, Tools, Actions, Results","Situation, Task, Action, Result","Start, Test, Assess, Report","Security, Threats, Access, Risk"], a:1, why:"STAR structures a story: the Situation, the Task you owned, the Action you took, and the Result. It keeps lab and project stories focused and complete."},
+ {q:"An interviewer asks about a tool you have only used in course labs. What is the best response?", opts:["Claim two years of production experience with it","Say you have never used it and change the subject","Be honest it was lab based, and describe what you actually did with it and how you practiced","Decline to answer"], a:2, why:"Honesty plus specifics wins. Interviewers can spot bluffing quickly, and describing real lab work shows both integrity and a working process."},
+ {q:"What is the core daily work of a SOC analyst?", opts:["Designing company logos","Monitoring alerts, triaging them, and escalating real incidents with evidence","Selling security software","Writing marketing reports"], a:1, why:"SOC analysts watch the alert queue, separate real problems from noise, investigate with logs and tools, and escalate confirmed incidents with documentation."},
+ {q:"Which item belongs in the portfolio you build during this program?", opts:["A screenshot of your certificate only","Your security audit write up, incident report, and Python script, each with a short intro in your own words","Copies of the course answer keys","A list of courses you plan to take someday"], a:1, why:"Portfolio pieces prove you can do the work. The audit, incident report, and script are exactly that proof, and your own introductions show you understand them. Answer keys prove nothing and do not belong there."}
+]}
+];
+
+var state = {};
+function topicKey(i){ return "t"+i; }
+function renderQuiz(){
+  var root = document.getElementById("quiz-root");
+  root.innerHTML = "";
+  QUIZ.forEach(function(block, ti){
+    var sec = document.createElement("div");
+    sec.className = "quiz-topic";
+    var h = document.createElement("h3");
+    h.textContent = block.topic;
+    var p = document.createElement("p");
+    p.textContent = block.blurb;
+    sec.appendChild(h); sec.appendChild(p);
+    block.qs.forEach(function(item, qi){
+      var id = ti + "-" + qi;
+      var card = document.createElement("div");
+      card.className = "q";
+      var qt = document.createElement("p");
+      qt.className = "qtext";
+      var qn = document.createElement("span");
+      qn.className = "qn";
+      qn.textContent = "Q" + (qi+1);
+      qt.appendChild(qn);
+      qt.appendChild(document.createTextNode(item.q));
+      card.appendChild(qt);
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      var fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.setAttribute("role","status");
+      item.opts.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        var letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = "ABCD"[oi];
+        b.appendChild(letter);
+        b.appendChild(document.createTextNode(text));
+        b.addEventListener("click", function(){ answer(id, ti, oi, item, opts, fb); });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      card.appendChild(fb);
+      sec.appendChild(card);
+    });
+    root.appendChild(sec);
+  });
+  updateScore();
+}
+function answer(id, ti, chosen, item, opts, fb){
+  if (state[id]) return;
+  var correct = chosen === item.a;
+  state[id] = {topic: ti, correct: correct};
+  var buttons = opts.querySelectorAll(".opt");
+  buttons.forEach(function(b, oi){
+    b.disabled = true;
+    if (oi === item.a) b.classList.add("correct");
+    else if (oi === chosen) b.classList.add("wrong");
+  });
+  fb.className = "feedback show " + (correct ? "good" : "badf");
+  fb.innerHTML = "";
+  var v = document.createElement("b");
+  v.className = "verdict";
+  v.textContent = correct ? "Correct." : "Not quite. The correct answer is " + "ABCD"[item.a] + ".";
+  fb.appendChild(v);
+  fb.appendChild(document.createTextNode(item.why));
+  updateScore();
+}
+function updateScore(){
+  var total = 0, right = 0, per = {};
+  Object.keys(state).forEach(function(k){
+    total++;
+    var s = state[k];
+    if (!per[s.topic]) per[s.topic] = {r:0, t:0};
+    per[s.topic].t++;
+    if (s.correct){ right++; per[s.topic].r++; }
+  });
+  document.getElementById("score-overall").textContent = right + " / " + total;
+  var el = document.getElementById("score-topics");
+  if (total === 0){ el.textContent = "No questions answered yet"; return; }
+  var parts = [];
+  QUIZ.forEach(function(block, ti){
+    if (per[ti]) parts.push(block.topic.split(",")[0].split(" and ")[0] + ": " + per[ti].r + "/" + per[ti].t);
+  });
+  el.textContent = parts.join("  |  ");
+}
+document.getElementById("reset-quiz").addEventListener("click", function(){
+  state = {};
+  renderQuiz();
+  document.getElementById("practice").scrollIntoView({behavior:"smooth"});
+});
+function wireChecklist(listId, progId){
+  var list = document.getElementById(listId);
+  var boxes = list.querySelectorAll("input[type=checkbox]");
+  var prog = document.getElementById(progId);
+  function refresh(){
+    var done = 0;
+    boxes.forEach(function(b){
+      if (b.checked) done++;
+      b.closest("label").classList.toggle("done", b.checked);
+    });
+    prog.textContent = done + " of " + boxes.length + " done";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change", refresh); });
+  return refresh;
+}
+var refreshDaily = wireChecklist("daily-list","daily-progress");
+var refreshWeekly = wireChecklist("weekly-list","weekly-progress");
+document.getElementById("reset-checks").addEventListener("click", function(){
+  document.querySelectorAll(".checklist input[type=checkbox]").forEach(function(b){ b.checked = false; });
+  refreshDaily(); refreshWeekly();
+});
+renderQuiz();
+</script>
+</body>
+</html>

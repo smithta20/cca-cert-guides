@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>CRISC Full Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3f8;
+        --bg-deep: #e2ebf3;
+        --panel: #ffffff;
+        --panel-2: #f4f8fb;
+        --ink: #0a1a29;
+        --ink-soft: #3d556c;
+        --ink-faint: #63798f;
+        --line: #cfdde9;
+        --blue: #0f7fc4;
+        --blue-bright: #2db1fc;
+        --blue-soft: #dceffb;
+        --mint: #0d9d6c;
+        --mint-bright: #5beaac;
+        --mint-soft: #d9f6e9;
+        --red: #c22f3d;
+        --red-soft: #fbe3e6;
+        --amber: #a86a08;
+        --amber-soft: #fbeecd;
+        --hero-bg: #08121c;
+        --hero-ink: #eef6fd;
+        --hero-soft: #a9c4da;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(8, 24, 40, 0.06), 0 8px 24px rgba(8, 24, 40, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08121c;
+          --bg-deep: #060d14;
+          --panel: #0d1d2d;
+          --panel-2: #0a1826;
+          --ink: #e9f2fa;
+          --ink-soft: #b3c9dc;
+          --ink-faint: #7e97ad;
+          --line: #1e3449;
+          --blue: #2db1fc;
+          --blue-bright: #2db1fc;
+          --blue-soft: #12314d;
+          --mint: #5beaac;
+          --mint-bright: #5beaac;
+          --mint-soft: #0e2f26;
+          --red: #ff7a86;
+          --red-soft: #3a1620;
+          --amber: #f5c86e;
+          --amber-soft: #38300f;
+          --hero-bg: #060d14;
+          --hero-ink: #eef6fd;
+          --hero-soft: #a9c4da;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.18; margin: 0; letter-spacing: -0.01em; }
+      p { margin: 0 0 1rem; }
+      a { color: var(--blue); }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--hero-bg); color: var(--hero-ink); padding: 3.25rem 0 2.75rem; border-bottom: 3px solid var(--blue-bright); }
+      .hero .brand { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 1.1rem; }
+      .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); font-weight: 800; max-width: 22ch; }
+      .hero h1 .accent { color: var(--blue-bright); }
+      .hero .lede { color: var(--hero-soft); font-size: 1.16rem; max-width: 62ch; margin-top: 1.1rem; }
+      .hero .lede strong { color: var(--hero-ink); }
+      /* ---------- Free guide note ---------- */
+      .buy-box { border: 2px dashed var(--blue); background: var(--blue-soft); border-radius: var(--radius); padding: 1.4rem 1.5rem; margin: 2rem 0 0; }
+      .buy-box .tag { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--blue); color: #ffffff; padding: 0.28rem 0.6rem; border-radius: 6px; margin-bottom: 0.7rem; }
+      @media (prefers-color-scheme: dark) { .buy-box .tag { color: #04101d; font-weight: 600; } }
+      .buy-box h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+      .buy-box p { margin: 0; color: var(--ink-soft); max-width: 65ch; }
+
+      /* ---------- Nav ---------- */
+      .toc { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .toc .wrap { display: flex; gap: 0.25rem; flex-wrap: wrap; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+      .toc a { color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 0.5rem 0.7rem; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center; }
+      .toc a:hover { color: var(--blue); background: var(--panel); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 3rem 0 0.5rem; }
+      .kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 0.6rem; }
+      h2.sec { font-size: clamp(1.65rem, 3.6vw, 2.3rem); font-weight: 800; margin-bottom: 0.8rem; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; font-size: 1.08rem; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; margin-top: 1.25rem; }
+      .card h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 0.6rem; }
+      .card h4 { font-size: 1.02rem; font-weight: 700; margin: 1.1rem 0 0.35rem; }
+      .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+      ul.tight { margin: 0 0 1rem; padding-left: 1.25rem; }
+      ul.tight li { margin-bottom: 0.45rem; }
+      ul.tight li::marker { color: var(--blue); }
+      .callout { border-radius: var(--radius); padding: 1.15rem 1.3rem; margin-top: 1.25rem; background: var(--blue-soft); border: 1px solid var(--line); }
+      .callout .ttl { font-family: "Archivo", sans-serif; font-weight: 700; margin-bottom: 0.3rem; }
+      .callout p { margin: 0; color: var(--ink-soft); }
+      .callout.mint { background: var(--mint-soft); }
+      .callout.amber { background: var(--amber-soft); }
+      .grid2 { display: grid; gap: 1.25rem; }
+      @media (min-width: 820px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid2 .card { margin-top: 1.25rem; } }
+      table.facts { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+      table.facts th, table.facts td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.facts th { font-family: "Archivo", sans-serif; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+      table.facts td:first-child { font-weight: 600; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.facts th, table.facts td { padding: 0.55rem 0.5rem; }
+        table.facts td:first-child { white-space: normal; }
+      }
+      .small { font-size: 0.9rem; color: var(--ink-faint); }
+      .src { font-size: 0.88rem; color: var(--ink-faint); margin-top: 0.8rem; }
+
+      /* ---------- Domain headers ---------- */
+      .domain-head { display: flex; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; }
+      .domain-num { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 12px; background: var(--blue); color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.5rem; }
+      @media (prefers-color-scheme: dark) { .domain-num { color: #04101d; } }
+      .domain-head h3 { font-size: 1.45rem; font-weight: 800; }
+      .domain-head .weight { font-family: "IBM Plex Mono", monospace; color: var(--blue); font-weight: 600; font-size: 0.92rem; }
+      .exam-tip { display: flex; gap: 0.7rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.05rem; margin-top: 1rem; font-size: 0.98rem; }
+      .exam-tip .badge { flex: none; font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint); border: 1px solid var(--mint); border-radius: 6px; padding: 0.2rem 0.45rem; height: fit-content; margin-top: 0.15rem; font-weight: 600; }
+      .exam-tip p { margin: 0; color: var(--ink-soft); }
+      .exam-tip p strong { color: var(--ink); }
+
+      /* ---------- Study plan ---------- */
+      .week { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 1.25rem; background: var(--panel); box-shadow: var(--shadow); }
+      .week-row { display: grid; grid-template-columns: 1fr; padding: 1.1rem 1.3rem; border-bottom: 1px solid var(--line); gap: 0.3rem; }
+      .week-row:last-child { border-bottom: none; }
+      @media (min-width: 760px) { .week-row { grid-template-columns: 9.5rem 1fr 1fr; gap: 1.2rem; } }
+      .week-row .wk { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.02rem; }
+      .week-row .wk span { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.78rem; color: var(--blue); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.15rem; }
+      .week-row .focus { font-weight: 600; }
+      .week-row .pace { color: var(--ink-soft); font-size: 0.97rem; }
+      .week-row.final { background: var(--mint-soft); }
+
+      /* ---------- Checklists ---------- */
+      .check-card ul { list-style: none; margin: 0; padding: 0; }
+      .check-card li { border-bottom: 1px solid var(--line); }
+      .check-card li:last-child { border-bottom: none; }
+      .check-card label { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0.2rem; cursor: pointer; min-height: 2.75rem; }
+      .check-card input[type="checkbox"] { width: 1.35rem; height: 1.35rem; margin-top: 0.2rem; flex: none; accent-color: var(--blue); cursor: pointer; }
+      .check-card label span { flex: 1; }
+      .check-card input[type="checkbox"]:checked + span { color: var(--ink-faint); text-decoration: line-through; }
+      .check-progress { font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; color: var(--blue); font-weight: 600; margin-top: 0.9rem; }
+
+      /* ---------- Practice ---------- */
+      .scoreboard { position: sticky; top: 3.4rem; z-index: 30; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.2rem; margin-top: 1.5rem; }
+      .scoreboard .sb-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1.4rem; }
+      .scoreboard .overall { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.35rem; }
+      .scoreboard .overall span { color: var(--blue); }
+      .sb-grid { display: flex; flex-wrap: wrap; gap: 0.45rem 1.3rem; margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-soft); }
+      .sb-grid b { color: var(--ink); font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .sb-bar { height: 0.55rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; margin-top: 0.8rem; overflow: hidden; }
+      .sb-bar i { display: block; height: 100%; width: 0%; background: var(--blue-bright); transition: width 0.35s ease; }
+      .reset-btn { margin-top: 0.8rem; background: transparent; border: 1px solid var(--blue); color: var(--blue); font: inherit; font-weight: 600; font-size: 0.92rem; border-radius: 9px; padding: 0.45rem 1rem; cursor: pointer; min-height: 2.5rem; }
+      .reset-btn:hover { background: var(--blue-soft); }
+      .qset-title { display: flex; align-items: baseline; gap: 0.8rem; margin: 2.4rem 0 0.4rem; flex-wrap: wrap; }
+      .qset-title h3 { font-size: 1.35rem; font-weight: 800; }
+      .qset-title .qset-score { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--blue); font-weight: 600; }
+      .q { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.5rem; margin-top: 1.1rem; }
+      .q .qnum { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+      .q .qtext { font-weight: 600; font-size: 1.08rem; margin: 0.5rem 0 1rem; line-height: 1.55; }
+      .opts { display: grid; gap: 0.6rem; }
+      .opt { display: flex; gap: 0.75rem; align-items: flex-start; text-align: left; width: 100%; background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; font: inherit; font-size: 1rem; color: var(--ink); cursor: pointer; line-height: 1.5; min-height: 3rem; transition: border-color 0.15s ease, background 0.15s ease; }
+      .opt:hover:not(:disabled) { border-color: var(--blue); }
+      .opt .letter { flex: none; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 6px; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; background: var(--panel); margin-top: 0.05rem; }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.correct { border-color: var(--mint); background: var(--mint-soft); }
+      .opt.correct .letter { border-color: var(--mint); color: var(--mint); }
+      .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+      .opt.wrong .letter { border-color: var(--red); color: var(--red); }
+      .opt.dim { opacity: 0.55; }
+      .feedback { display: none; margin-top: 1rem; border-radius: 10px; padding: 0.95rem 1.1rem; font-size: 0.99rem; }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--mint-soft); border: 1px solid var(--mint); }
+      .feedback.bad { background: var(--red-soft); border: 1px solid var(--red); }
+      .feedback .verdict { font-family: "Archivo", sans-serif; font-weight: 800; margin-bottom: 0.25rem; }
+      .feedback.good .verdict { color: var(--mint); }
+      .feedback.bad .verdict { color: var(--red); }
+      .feedback p { margin: 0; color: var(--ink-soft); }
+      .feedback p strong { color: var(--ink); }
+
+      footer { margin-top: 4rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--ink-faint); font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand">Cyber Compliance Academy · Free Full Guide</div>
+        <h1>CRISC, explained like a person <span class="accent">actually talks.</span></h1>
+        <p class="lede">CRISC (Certified in Risk and Information Systems Control) is ISACA's certification for people who identify, assess, and respond to IT risk. It is not a hacking cert and it is not an audit cert. It tests whether you can think about technology risk <strong>the way a business leader needs you to</strong>: what could happen, what it would cost the business, and what we should do about it. This free guide teaches you all four domains in plain English, then makes you prove it with practice questions.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="buy-box" role="note" aria-label="About this guide">
+        <span class="tag">Free guide</span>
+        <h2>This guide is completely free</h2>
+        <p>Everything is on this page: every domain taught in depth, the 8 week study plan, the daily and weekly checklists, exam day prep, and the full set of interactive practice questions with explanations and scoring. No checkout, no paywall, nothing held back for a paid version.</p>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <div class="wrap">
+        <a href="#overview">Exam overview</a>
+        <a href="#mindset">How CRISC thinks</a>
+        <a href="#domain1">Domain 1</a>
+        <a href="#domain2">Domain 2</a>
+        <a href="#domain3">Domain 3</a>
+        <a href="#domain4">Domain 4</a>
+        <a href="#plan">8 week plan</a>
+        <a href="#checklists">Checklists</a>
+        <a href="#resources">Resources</a>
+        <a href="#examday">Exam day</a>
+        <a href="#practice">Practice questions</a>
+        <a href="#community">Community</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="block" id="overview">
+        <div class="kicker">Start here</div>
+        <h2 class="sec">The exam at a glance</h2>
+        <p class="sec-intro">Before you study anything, know exactly what you are walking into. CRISC rewards judgment, not memorization. Almost every question drops you into a workplace situation and asks what the risk practitioner should do, usually with the words BEST, FIRST, or MOST important doing a lot of heavy lifting.</p>
+
+        <div class="card">
+          <h3>The facts</h3>
+          <table class="facts">
+            <tr><th scope="row">Format</th><td>150 multiple choice questions, one correct answer each, taken at a testing center or by remote proctoring</td></tr>
+            <tr><th scope="row">Time</th><td>4 hours (240 minutes). No scheduled breaks, so build your pacing around that</td></tr>
+            <tr><th scope="row">Scoring</th><td>Scaled score from 200 to 800. You need 450 or higher to pass. It is not a percentage, and there is no penalty for guessing, so never leave a question blank</td></tr>
+            <tr><th scope="row">Exam fee</th><td>US$575 for ISACA members, US$760 for non-members, per attempt. Fees are nonrefundable, so do not book until your practice scores say you are ready</td></tr>
+            <tr><th scope="row">After you pass</th><td>A US$50 application fee when you apply for certification, then an annual maintenance fee (US$45 for members, US$85 for non-members) plus continuing education hours to keep the credential active</td></tr>
+            <tr><th scope="row">Experience</th><td>3 years of verified IT risk and information systems control experience, gained within the 10 years before you apply (or within 5 years after passing), spread across at least 2 of the 4 CRISC domains. A supervisor or client has to verify it, so keep records of the risk work you do</td></tr>
+            <tr><th scope="row">Order of events</th><td>You can sit the exam before you have all 3 years. Passing the exam is step one; the credential itself is granted once your verified experience and application are approved</td></tr>
+          </table>
+          <p class="src">Fees checked against ISACA's Certification Exam Candidate Guide and the official ISACA CRISC page on 28 November 2026. ISACA changes fees from time to time, so confirm the current numbers on isaca.org before you register.</p>
+        </div>
+
+        <div class="card">
+          <h3>Where the questions come from</h3>
+          <p>The exam follows ISACA's current content outline, effective 3 November 2025. Domain 3 is the heavyweight at nearly a third of the exam, and Domains 1 and 3 together make up 58 percent of your score. Study time should roughly follow these weights.</p>
+          <table class="facts">
+            <tr><th>Domain</th><th>Share of exam</th><th>Roughly how many questions</th></tr>
+            <tr><td>1 · Governance</td><td>26%</td><td>About 39</td></tr>
+            <tr><td>2 · IT Risk Assessment</td><td>22%</td><td>About 33</td></tr>
+            <tr><td>3 · Risk Response and Reporting</td><td>32%</td><td>About 48</td></tr>
+            <tr><td>4 · Information Technology and Security</td><td>20%</td><td>About 30</td></tr>
+          </table>
+          <p class="small" style="margin-top:0.8rem;">Question counts are estimates based on the published weights. ISACA does not publish an exact per domain count.</p>
+        </div>
+
+        <div class="callout amber">
+          <div class="ttl">The mistake that fails good people</div>
+          <p>Most failed candidates studied CRISC like a vocabulary test. The exam does not ask "what is a key risk indicator." It shows you a messy situation, gives you four defensible sounding actions, and asks which one a good risk practitioner does first or best. If your studying is all flashcards and no scenarios, fix that now. The practice questions at the bottom of this page are built the way the real exam thinks.</p>
+        </div>
+      </section>
+
+      <!-- ================= MINDSET ================= -->
+      <section class="block" id="mindset">
+        <div class="kicker">The whole game</div>
+        <h2 class="sec">Think in business impact, not in technology</h2>
+        <p class="sec-intro">If you take one idea from this entire guide, take this one. CRISC questions are graded on business thinking. The technically impressive answer is often the wrong answer. The right answer is the one that protects the business objective.</p>
+
+        <div class="card">
+          <h3>The translation habit</h3>
+          <p>Every risk eventually has to be said out loud to someone who does not care about servers. Practice translating everything into business language:</p>
+          <ul class="tight">
+            <li>"The database is unpatched" becomes "a known hole in the system that holds customer payment data could shut down online sales and trigger fines."</li>
+            <li>"We need MFA" becomes "one stolen password currently opens the door to payroll. A second check cuts that risk down for very little money."</li>
+            <li>"The vendor had an incident" becomes "our claims processing depends on this vendor, so their outage is our outage."</li>
+          </ul>
+          <p>When two answer choices both sound right, pick the one that talks about impact to objectives, money, customers, safety, or legal exposure.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>How to attack a scenario question</h3>
+            <ul class="tight">
+              <li><strong>Find the actual problem.</strong> Ignore the decoration. What is at risk, and for whom?</li>
+              <li><strong>Watch for FIRST, BEST, MOST.</strong> Several options may be things you would eventually do. The question wants the one that comes first or matters most.</li>
+              <li><strong>Ask who owns it.</strong> Risk decisions belong to the business owner, not to IT, not to security, and not to you. Answers where the risk practitioner personally approves or accepts business risk are almost always wrong.</li>
+              <li><strong>Ask what it costs.</strong> A control that costs more than the loss it prevents is a bad answer, no matter how secure it sounds.</li>
+              <li><strong>Stay inside appetite.</strong> If a scenario puts risk above the stated appetite or tolerance, the answer involves escalation, not quiet acceptance.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Words ISACA uses precisely</h3>
+            <ul class="tight">
+              <li><strong>Risk owner:</strong> the business leader accountable for a risk and its response. Not the risk team.</li>
+              <li><strong>Risk practitioner:</strong> you. You identify, assess, advise, and monitor. You do not own the risk.</li>
+              <li><strong>Appetite:</strong> how much risk the organization is willing to take in pursuit of its goals, set at the top.</li>
+              <li><strong>Tolerance:</strong> the acceptable variation around a specific objective or metric. Appetite is the big picture; tolerance is the tripwire.</li>
+              <li><strong>Inherent risk:</strong> risk before controls. <strong>Residual risk:</strong> what is left after controls do their job.</li>
+              <li><strong>Assurance:</strong> independent checking, usually internal audit, that controls actually work.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DOMAIN 1 ================= -->
+      <section class="block" id="domain1">
+        <div class="kicker">Domain 1 · 26% of the exam</div>
+        <h2 class="sec">Governance</h2>
+        <p class="sec-intro">Governance is the system that decides who gets to make risk decisions, how much risk is acceptable, and how everyone knows the rules. Think of it as the constitution of risk management. Nothing else in CRISC works without it, because assessment and response only matter if somebody with authority set the boundaries first.</p>
+
+        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk governance: who decides what</h3><div class="weight">The foundation everything else stands on</div></div></div>
+        <div class="card">
+          <p>Risk governance is the structure of roles, responsibilities, and decision rights around risk. The board and senior leadership sit at the top. They set strategy, approve the risk appetite, and hold management accountable. Below them, business leaders own the risks in their areas. The risk management function supports, challenges, and reports. Internal audit independently checks that the whole thing works.</p>
+          <p>You will see this tested as the <strong>three lines model</strong>:</p>
+          <ul class="tight">
+            <li><strong>First line:</strong> the business and IT operations teams who own and manage risk day to day. They run the controls.</li>
+            <li><strong>Second line:</strong> risk management and compliance functions. They set the framework, advise the first line, and monitor. This is where most CRISC holders sit.</li>
+            <li><strong>Third line:</strong> internal audit. Fully independent assurance. Audit does not design controls or own risk, because you cannot independently check your own work.</li>
+          </ul>
+          <p>The exam loves a scenario where someone steps outside their line: an auditor asked to design a control, a risk manager asked to accept a business risk, a security team making a business decision. The right answer almost always puts the decision back with the accountable owner and keeps audit independent.</p>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p><strong>Ownership is the most tested idea in this domain.</strong> If an answer has the risk practitioner, the CISO, or IT accepting a business risk on behalf of the business, it is wrong. The risk owner is a business leader with the authority and the budget to live with the consequences.</p></div>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk appetite and tolerance</h3><div class="weight">How much risk is too much risk</div></div></div>
+        <div class="card">
+          <p><strong>Risk appetite</strong> is the amount and type of risk the organization is willing to pursue or accept in order to meet its objectives. It is set by the board or senior leadership, because only they can trade risk against strategy. A startup chasing growth has a big appetite. A hospital or a bank usually has a small one.</p>
+          <p><strong>Risk tolerance</strong> is narrower: the acceptable variation around a specific target. Appetite might say "we accept moderate risk in launching new digital products." Tolerance makes it measurable: "no new product launches with a projected annual loss exposure above a set amount," or "payment system downtime tolerance is under a set number of hours per quarter."</p>
+          <ul class="tight">
+            <li>Appetite without tolerance is a slogan. Tolerance turns it into something you can measure, monitor, and escalate against.</li>
+            <li>When assessed risk exceeds tolerance, that is not a paperwork issue. It triggers escalation to the level of management that can either fund a response, change the plan, or formally accept the risk.</li>
+            <li>Appetite should be reviewed when strategy, the market, or the threat landscape changes, not just once a year out of habit.</li>
+          </ul>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>When a scenario says risk is <strong>above tolerance</strong> and asks what to do, look for <strong>escalate and inform senior management</strong>. Quietly accepting it, or having the risk team accept it, fails the question every time.</p></div>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk culture</h3><div class="weight">What people actually do when nobody is watching</div></div></div>
+        <div class="card">
+          <p>Risk culture is the shared behavior around risk: whether people speak up, report incidents early, and treat risk as part of their job or as the risk team's problem. Policies do not create culture. Leadership behavior does. This is called <strong>tone at the top</strong>, and the exam treats it as a real control.</p>
+          <ul class="tight">
+            <li>If employees get punished for reporting incidents, incidents stop getting reported. The risk does not go away; your visibility does.</li>
+            <li>A healthy culture rewards early escalation. Hearing bad news early is cheaper than hearing it from a regulator or a headline.</li>
+            <li>Training, clear reporting channels, and leaders visibly following the same rules they set are how culture gets built.</li>
+            <li>Watch for culture in scenarios: workarounds, shadow IT, and ignored procedures are usually symptoms of culture or communication failure, not technology failure.</li>
+          </ul>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">1</div><div><h3>Policies, standards, procedures, and guidelines</h3><div class="weight">Four document types the exam expects you to separate</div></div></div>
+        <div class="card">
+          <p>These four get confused constantly, and ISACA knows it. Learn the ladder:</p>
+          <ul class="tight">
+            <li><strong>Policy:</strong> high level, mandatory, approved by senior management. States intent and direction. "Access to systems must be restricted to authorized users." Policies change slowly and do not name specific technologies.</li>
+            <li><strong>Standard:</strong> mandatory specifics that support a policy. "Passwords must be at least 12 characters." Standards say exactly what must be done.</li>
+            <li><strong>Procedure:</strong> step by step instructions for carrying out a standard. "To reset a password, open the admin console, then..." Procedures are how, standards are what, policies are why.</li>
+            <li><strong>Guideline:</strong> recommended but not mandatory. Best practice advice people can adapt.</li>
+          </ul>
+          <p>Policies connect to risk through governance: they are approved at the top, communicated to everyone, reviewed regularly, and enforced with real consequences. A policy nobody has read controls nothing. The exam also likes <strong>exceptions</strong>: when a policy cannot be followed, the path is a documented, approved, time limited exception with compensating controls, not a quiet workaround.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">1</div><div><h3>Enterprise risk management (ERM)</h3><div class="weight">Seeing the whole board, not one square at a time</div></div></div>
+        <div class="card">
+          <p>ERM means managing risk across the whole organization as one connected picture instead of letting every department keep its own separate list. IT risk, financial risk, operational risk, legal risk, and reputational risk interact. A vendor outage is an IT event, an operations problem, a customer problem, and a revenue problem at the same time.</p>
+          <ul class="tight">
+            <li>ERM gives leadership an aggregated view: the organization's overall <strong>risk profile</strong>, so the biggest risks get attention and money first.</li>
+            <li>It aligns risk work with strategy. The point is not to eliminate risk; it is to take the right risks on purpose.</li>
+            <li>IT risk management plugs into ERM. Your risk register and reporting should roll up into the enterprise picture, using consistent scales so risks can be compared across departments.</li>
+            <li>Frameworks such as COSO ERM and ISO 31000 shape how organizations structure this. You do not need to memorize them cover to cover; know what they are for.</li>
+          </ul>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>When a scenario describes departments each tracking risk in isolation while leadership cannot see total exposure, the answer is an <strong>enterprise wide, integrated approach</strong>: common framework, common scales, aggregated reporting.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= DOMAIN 2 ================= -->
+      <section class="block" id="domain2">
+        <div class="kicker">Domain 2 · 22% of the exam</div>
+        <h2 class="sec">IT Risk Assessment</h2>
+        <p class="sec-intro">Assessment is where risk becomes visible and measurable. You find what could go wrong, work out how likely it is and how bad it would be, and write it down in a form the business can act on.</p>
+
+        <div class="domain-head"><div class="domain-num">2</div><div><h3>Threats and vulnerabilities</h3><div class="weight">Two halves of every risk</div></div></div>
+        <div class="card">
+          <p>Keep these two straight, because the exam will happily swap them in answer choices:</p>
+          <ul class="tight">
+            <li><strong>Threat:</strong> something with the potential to cause harm. A ransomware group, a flood, a disgruntled employee, a competitor, a power failure. Threats are mostly outside your control.</li>
+            <li><strong>Vulnerability:</strong> a weakness a threat can exploit. An unpatched server, a shared admin password, no backups, an untrained employee. Vulnerabilities are mostly inside your control.</li>
+          </ul>
+          <p>Risk shows up where a threat meets a vulnerability and an asset worth harming. Remove any one of the three and the specific risk mostly disappears. That is why control work focuses on vulnerabilities: you cannot delete ransomware groups from the internet, but you can patch, segment, back up, and train.</p>
+          <p>Practitioners track threats through threat intelligence, incident history, and industry reporting, and track vulnerabilities through scanning, assessments, audits, and penetration tests. Both sides change constantly, which is why assessment is a cycle, not a one time project.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">2</div><div><h3>Risk identification</h3><div class="weight">Finding the risks before they find you</div></div></div>
+        <div class="card">
+          <p>Identification starts with understanding the business: its processes, the assets those processes depend on, and what "bad" looks like for each one. You cannot spot risk in a process you do not understand, which is why good risk practitioners spend real time with business owners before writing anything down.</p>
+          <p>The core tool is the <strong>risk scenario</strong>: a short, concrete story of how harm could happen. A usable scenario names the threat, the asset or process, the vulnerability, and the business impact. Compare:</p>
+          <ul class="tight">
+            <li><strong>Useless:</strong> "Cyberattack." Too vague to assess, respond to, or price.</li>
+            <li><strong>Usable:</strong> "A phishing email tricks a payroll employee into entering credentials on a fake login page, giving an attacker access to the payroll system and exposing employee banking details."</li>
+          </ul>
+          <p>Sources for identification include interviews and workshops with process owners, past incidents, audit findings, threat catalogs, vulnerability scans, and changes in the business (new systems, new vendors, mergers, new regulations). Change is a trigger: any significant change to a process, system, or vendor should prompt a fresh look at risk.</p>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>For identification questions, the strongest answers usually involve <strong>the business process owners</strong>. They know where the value and the pain are. Purely technical answers miss the business half of the scenario.</p></div>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">2</div><div><h3>Assessment and analysis</h3><div class="weight">How likely, how bad, and how sure are we</div></div></div>
+        <div class="card">
+          <p>Analysis estimates two things for each scenario: <strong>likelihood</strong> (how probable it is in a given period) and <strong>impact</strong> (how much harm, in money, downtime, legal exposure, or reputation). Two styles:</p>
+          <ul class="tight">
+            <li><strong>Qualitative:</strong> ratings like high, medium, low, often on a heat map. Fast and useful, but subjective. Two people can call the same risk "high" and mean different things, so define your scales.</li>
+            <li><strong>Quantitative:</strong> real numbers. The classic math: single loss expectancy (SLE) is asset value times exposure factor; annualized loss expectancy (ALE) is SLE times the annualized rate of occurrence (ARO). Use it when you have credible data and need to justify control spending in dollars.</li>
+          </ul>
+          <p>A worked example worth memorizing: a system worth $200,000 would lose 25 percent of its value in one incident (SLE = $50,000), and the incident is expected once every two years (ARO = 0.5). ALE = $50,000 × 0.5 = <strong>$25,000 per year</strong>. Any control costing far more than the ALE reduction it buys needs a hard second look.</p>
+          <p>Impact should come from a <strong>business impact analysis (BIA)</strong> mindset: what does downtime cost per hour, what data is involved, what obligations apply. Likelihood should use evidence: incident history, threat activity, control strength, exposure. Analysis is also where you rate the risk and compare it against appetite and tolerance, which decides what happens next in Domain 3.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">2</div><div><h3>The risk register: quality matters</h3><div class="weight">The document leadership actually reads</div></div></div>
+        <div class="card">
+          <p>The risk register is the living record of identified risks. A quality register entry includes, at minimum:</p>
+          <ul class="tight">
+            <li>A clear risk scenario and description, in business language</li>
+            <li>The affected asset, process, or business objective</li>
+            <li>Likelihood and impact ratings, and the resulting risk level</li>
+            <li>Inherent risk, existing controls, and residual risk</li>
+            <li>A named <strong>risk owner</strong> accountable for the response</li>
+            <li>The chosen response, action plan, target dates, and status</li>
+            <li>Review dates, because risks and controls change</li>
+          </ul>
+          <p>The classic exam trap is a register full of technical detail but missing owners, ratings, or review dates. A register without an owner is a list of worries, not a management tool. Registers also need maintenance: risks get added after incidents and changes, closed when they no longer apply, and re-rated when controls or threats change.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">2</div><div><h3>Inherent versus residual risk</h3><div class="weight">The before and after picture</div></div></div>
+        <div class="card">
+          <p><strong>Inherent risk</strong> is the level of risk before any controls are considered: the raw exposure. <strong>Residual risk</strong> is what remains after controls are applied. The gap between them is what your controls are buying you.</p>
+          <ul class="tight">
+            <li>Example: online banking fraud has high inherent risk. MFA, transaction monitoring, and limits reduce it. What remains, the fraud that still gets through, is residual risk.</li>
+            <li>Residual risk is the number that gets compared to appetite. If residual risk sits above tolerance, you need more response or a formal acceptance by the risk owner.</li>
+            <li>Residual risk is never zero. Anyone claiming a control eliminated a risk entirely is selling something.</li>
+            <li>Assessing residual risk requires honestly assessing control effectiveness. A control that exists on paper but fails in testing reduces nothing.</li>
+          </ul>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>Sequence questions are common: identify, analyze inherent risk, evaluate controls, determine residual risk, compare to appetite, then respond. If an answer skips straight to buying a control before assessing, it is usually out of order.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= DOMAIN 3 ================= -->
+      <section class="block" id="domain3">
+        <div class="kicker">Domain 3 · 32% of the exam</div>
+        <h2 class="sec">Risk Response and Reporting</h2>
+        <p class="sec-intro">This is the biggest domain on the exam, and it is where risk work turns into action. You assessed the risk; now somebody has to decide what to do about it, build the controls, watch whether they work, and tell leadership the truth about where things stand.</p>
+
+        <div class="domain-head"><div class="domain-num">3</div><div><h3>The four response options</h3><div class="weight">Accept, mitigate, transfer, avoid</div></div></div>
+        <div class="card">
+          <p>Every risk response is some version of four choices. Learn what each one really means, because the exam tests the fine print:</p>
+          <ul class="tight">
+            <li><strong>Mitigate (treat):</strong> reduce likelihood or impact with controls. Patch the server, add MFA, train the staff. The most common response, and the right one when the cost of the control is justified by the risk it removes.</li>
+            <li><strong>Transfer (share):</strong> shift some of the financial impact to another party, usually through insurance or outsourcing. Here is the part the exam cares about: <strong>you can transfer financial consequences, but you cannot transfer accountability.</strong> If your vendor leaks your customers' data, your customers and your regulators come to you.</li>
+            <li><strong>Avoid:</strong> stop or never start the activity that creates the risk. Do not store the data, do not launch the product, exit the market. Avoidance removes the risk by removing the exposure, at the cost of whatever the activity was worth.</li>
+            <li><strong>Accept:</strong> consciously live with the risk because it sits within appetite, or because treatment costs more than the risk justifies. Acceptance must be a decision by the risk owner, documented, and revisited. "We never got around to it" is not acceptance; it is neglect wearing a costume.</li>
+          </ul>
+          <p>Real responses often combine options: mitigate what you can, insure the financial tail, and formally accept the small residual that remains. Cost benefit drives the choice. The response should bring residual risk within tolerance at a cost the business can defend.</p>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>Two traps live here. First: <strong>transfer never removes accountability</strong>. Second: <strong>acceptance above tolerance requires approval at the proper level</strong>, documented with a review or expiry date. Any answer where a risk is silently accepted by the wrong person is wrong.</p></div>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">3</div><div><h3>Control design and ownership</h3><div class="weight">Building safeguards that actually safeguard</div></div></div>
+        <div class="card">
+          <p>A control is any safeguard that reduces risk: a process, a policy in action, a technology, or a behavior. When you design or select controls, sort them three ways:</p>
+          <ul class="tight">
+            <li><strong>By timing:</strong> preventive controls stop the event (access approval before the account exists), detective controls spot it (log review, alerts), corrective controls fix the aftermath (backups, incident response).</li>
+            <li><strong>By nature:</strong> administrative (policies, training, segregation of duties), technical (encryption, MFA, firewalls), physical (locks, badges, cameras).</li>
+            <li><strong>By cost:</strong> a control should be cost effective. Spending $100,000 a year to prevent a $25,000 annual loss is not security; it is waste, unless legal or safety obligations say otherwise.</li>
+          </ul>
+          <p>Every control needs a <strong>control owner</strong>: the person responsible for the control being designed properly, operating consistently, and producing evidence that it worked. The control owner is not the same as the risk owner. The risk owner owns the risk; the control owner owns one of the safeguards against it. Controls also need testing. Design effectiveness asks "would this control work if performed as designed?" Operating effectiveness asks "did it actually work, consistently, over time?" A beautifully designed control that staff bypass daily has an operating problem, and the exam will make you tell the difference.</p>
+          <p>Good control design habits: map each control to the specific risk it addresses, prefer controls that address multiple risks, automate where volume makes manual checks unreliable, and build the evidence trail in from the start instead of reconstructing it at audit time.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">3</div><div><h3>Monitoring</h3><div class="weight">Controls drift. Monitoring catches it.</div></div></div>
+        <div class="card">
+          <p>Controls decay. People leave, systems change, workarounds creep in, and last year's perfect process quietly stops happening. Monitoring is how you find out before an incident or an auditor does.</p>
+          <ul class="tight">
+            <li><strong>Control self-assessments:</strong> control owners periodically evaluate and attest to their own controls. Useful and scalable, but pair them with independent testing for the controls that matter most.</li>
+            <li><strong>Continuous monitoring:</strong> automated checks on key controls and metrics, so failures surface in days instead of at the annual review.</li>
+            <li><strong>Issues and exceptions:</strong> when monitoring finds a failed control or an approved policy exception, it goes on the record with an owner, a remediation plan, and a due date. Overdue remediation is itself a risk to escalate.</li>
+            <li><strong>Reassessment triggers:</strong> incidents, audit findings, big changes, and new threats should all feed back into the risk register and, where needed, a fresh assessment.</li>
+          </ul>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">3</div><div><h3>Key risk indicators and reporting to leadership</h3><div class="weight">Turning risk data into decisions</div></div></div>
+        <div class="card">
+          <p>A <strong>key risk indicator (KRI)</strong> is a metric that signals how exposed you are to a risk, ideally before the loss happens. Good KRIs are leading indicators: they move early enough for you to act. Examples:</p>
+          <ul class="tight">
+            <li>Percentage of critical systems past their patch deadline, trending up</li>
+            <li>Number of privileged accounts that have not been reviewed this quarter</li>
+            <li>Phishing simulation failure rate by department</li>
+            <li>Percentage of vendors with expired security assessments</li>
+          </ul>
+          <p>Know the family: <strong>KRIs</strong> measure risk exposure, <strong>KCIs</strong> (key control indicators) measure whether controls are performing, and <strong>KPIs</strong> measure how well a process or function is performing overall. Each KRI needs a threshold tied back to tolerance. A metric without a threshold is trivia. A metric crossing its threshold is an escalation trigger with a name attached.</p>
+          <p>Reporting to leadership is a translation job. Executives do not need 40 pages of scan output. They need: the top risks in business terms, how each compares to appetite and tolerance, the trend (better or worse), what is being done, what decisions are needed, and by when. Report residual risk, not just inherent risk, and report honestly. A dashboard that is always green teaches leadership to ignore the one time it turns red.</p>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>For reporting questions, the best answer is almost always the one that is <strong>aggregated, in business impact terms, compared against appetite, and aimed at a decision</strong>. Raw technical detail sent upward is a classic wrong answer.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= DOMAIN 4 ================= -->
+      <section class="block" id="domain4">
+        <div class="kicker">Domain 4 · 20% of the exam</div>
+        <h2 class="sec">Information Technology and Security</h2>
+        <p class="sec-intro">You do not need to be an engineer to pass this domain. You need to understand the technology landscape well enough to spot where risk lives in it: the frameworks that organize security, the operations that run every day, and the outside parties and new technologies that keep adding risk faster than most organizations can assess it.</p>
+
+        <div class="domain-head"><div class="domain-num">4</div><div><h3>Control frameworks</h3><div class="weight">Shared maps for organizing the work</div></div></div>
+        <div class="card">
+          <p>A framework gives you a structured, recognized way to organize governance and controls so you are not inventing your program from scratch. Know what each of the big ones is for:</p>
+          <ul class="tight">
+            <li><strong>COBIT</strong> (ISACA's own): governance and management of enterprise information and technology. The framework most aligned with CRISC thinking, because it starts from enterprise goals and stakeholder needs, then cascades down to governance and management objectives.</li>
+            <li><strong>NIST Cybersecurity Framework (CSF):</strong> organizes security outcomes around functions (govern, identify, protect, detect, respond, recover). Widely used to structure and communicate a security program.</li>
+            <li><strong>ISO/IEC 27001:</strong> the international standard for an information security management system (ISMS). Organizations can be certified against it, which is why vendors wave it around in sales calls.</li>
+            <li><strong>NIST SP 800-53:</strong> a deep catalog of security and privacy controls, common in government and regulated environments.</li>
+            <li><strong>ITIL:</strong> IT service management practices: incidents, changes, problems, service levels. Relevant because weak change management is a risk factory.</li>
+          </ul>
+          <p>The practitioner's skill is mapping: taking a risk, finding which framework controls address it, and spotting the gaps where no control exists. Frameworks also give you a common language with auditors and vendors, which is half their value.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">4</div><div><h3>Security operations basics a risk practitioner needs</h3><div class="weight">Enough operations to assess the risk honestly</div></div></div>
+        <div class="card">
+          <p>You will not configure a firewall in this job, but you must understand the operational safeguards well enough to judge whether they reduce risk. Core concepts:</p>
+          <ul class="tight">
+            <li><strong>Identity and access management:</strong> least privilege (only the access a job needs), segregation of duties (no single person can complete and conceal a harmful act), joiner mover leaver processes, and periodic access reviews. Stale and excessive access is one of the most common findings in all of risk work.</li>
+            <li><strong>Vulnerability and patch management:</strong> scan, prioritize by risk (exposure and asset criticality, not just a severity score), patch within defined timeframes, and report what is overdue.</li>
+            <li><strong>Change management:</strong> changes are tested, approved, documented, and reversible. Emergency changes still get reviewed after the fact. A large share of outages and incidents trace back to unmanaged change.</li>
+            <li><strong>Logging, monitoring, and incident response:</strong> detect quickly, respond from a rehearsed plan, and feed lessons learned back into the risk register.</li>
+            <li><strong>Data protection:</strong> classification drives protection. Know what data you have, how sensitive it is, and match encryption, retention, and disposal to that sensitivity. Privacy obligations attach to personal data wherever it travels.</li>
+            <li><strong>Resilience:</strong> backups that are tested, recovery objectives (how much data loss and downtime the business can tolerate), and continuity plans that get exercised, not just written.</li>
+            <li><strong>Security awareness and training:</strong> people are a control. Phishing simulations and role based training reduce the human vulnerabilities that Domain 2 scenarios love to describe.</li>
+          </ul>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>Domain 4 questions are usually Domain 2 or 3 questions wearing a technical costume. Strip the technology off, find the risk, the control, and the owner, and answer that.</p></div>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">4</div><div><h3>Third party risk</h3><div class="weight">Your vendor's problem becomes your problem</div></div></div>
+        <div class="card">
+          <p>Outsourcing a service never outsources the risk. The moment a vendor stores your data, processes your transactions, or connects to your network, their security posture is part of yours. The lifecycle the exam expects:</p>
+          <ul class="tight">
+            <li><strong>Before signing:</strong> risk based due diligence proportionate to what the vendor will touch. A vendor holding customer data gets deep scrutiny; a vendor supplying office snacks does not. Review their controls, certifications, financial stability, and subcontractors.</li>
+            <li><strong>In the contract:</strong> security requirements, breach notification timelines, right to audit or receive independent reports, data return and destruction at exit. If it is not in the contract, it is a hope, not a control.</li>
+            <li><strong>During the relationship:</strong> ongoing monitoring, periodic reassessments, and attention to concentration risk (one vendor whose failure would hurt many processes at once).</li>
+            <li><strong>At exit:</strong> a plan to get your data back, revoke access, and transition without disruption.</li>
+          </ul>
+          <p>Supply chain risk is the same idea one level deeper: your vendor's vendors. You cannot assess the whole chain, so prioritize by criticality and build contractual flow down requirements for the parties that matter most.</p>
+        </div>
+
+        <div class="domain-head"><div class="domain-num">4</div><div><h3>Emerging technology risk</h3><div class="weight">New capability always arrives before new governance</div></div></div>
+        <div class="card">
+          <p>Cloud, artificial intelligence, IoT, and every future shiny thing follow the same pattern: the business adopts fast, the risk assessment lags, and the risk practitioner gets asked to catch up. Your approach stays constant even when the technology is brand new:</p>
+          <ul class="tight">
+            <li><strong>Understand the business case first.</strong> What objective does it serve, what data does it touch, and what breaks if it fails or is abused?</li>
+            <li><strong>Identify the new risk surface.</strong> For cloud: shared responsibility confusion and misconfiguration. For AI: sensitive data fed into models, unreliable outputs driving decisions, and unclear accountability. For IoT: unpatchable devices on your network.</li>
+            <li><strong>Check it against appetite and policy.</strong> New technology that pushes risk beyond tolerance needs governance attention before scale, not after an incident.</li>
+            <li><strong>Pilot, measure, then expand.</strong> Limited rollouts with monitoring give you evidence about real risk instead of opinions about theoretical risk.</li>
+            <li><strong>Watch shadow adoption.</strong> If the official path is too slow, staff will route around it with personal tools. Discoverability and a usable approved alternative are controls, not just rules.</li>
+          </ul>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>For emerging tech scenarios, the best first move is nearly always <strong>assess before you scale</strong>: understand the use case and data, run the risk assessment, and involve governance early. "Ban it outright" and "approve it fully" are both usually wrong.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= STUDY PLAN ================= -->
+      <section class="block" id="plan">
+        <div class="kicker">The roadmap</div>
+        <h2 class="sec">The 8 week study plan</h2>
+        <p class="sec-intro">Eight weeks, roughly 8 to 10 focused hours a week, gets most working professionals to ready. The plan front loads the two heaviest domains, builds in question practice from week 1 (not as a reward at the end), and ends with full timed rehearsal. If your baseline is stronger in one area, trade hours toward your weakest domain instead of following the split blindly.</p>
+
+        <div class="week" role="table" aria-label="8 week study plan">
+          <div class="week-row"><div class="wk">Week 1<span>Foundations</span></div><div class="focus">Domain 1: governance structure, three lines, roles and ownership</div><div class="pace">Read the Domain 1 sections above, then take the Domain 1 practice set below cold. Your score is a baseline, not a verdict. Start a running list of terms you cannot explain out loud.</div></div>
+          <div class="week-row"><div class="wk">Week 2<span>Appetite and culture</span></div><div class="focus">Domain 1 finished: appetite and tolerance, culture, policies and standards, ERM</div><div class="pace">Write a one page risk appetite statement for a pretend company. Making one teaches the concept faster than reading five. Retake Domain 1 questions and review every miss by reading the explanation, not just the answer.</div></div>
+          <div class="week-row"><div class="wk">Week 3<span>Finding risk</span></div><div class="focus">Domain 2: threats, vulnerabilities, identification, risk scenarios</div><div class="pace">Practice writing risk scenarios for your own workplace or a business you know. Five good scenarios this week. If you cannot write one, you cannot spot the right answer about one.</div></div>
+          <div class="week-row"><div class="wk">Week 4<span>Measuring risk</span></div><div class="focus">Domain 2 finished: analysis methods, ALE math, the risk register, inherent versus residual</div><div class="pace">Do the ALE calculation by hand until it is boring. Build a sample register entry with every field from this guide. Take the Domain 2 practice set.</div></div>
+          <div class="week-row"><div class="wk">Week 5<span>Responding</span></div><div class="focus">Domain 3 part 1: the four responses, control design, control ownership</div><div class="pace">This is the heaviest domain, so it gets two weeks. For every control you study, name its type, its owner, and how you would test it. Take the first half of your Domain 3 question practice.</div></div>
+          <div class="week-row"><div class="wk">Week 6<span>Monitoring and reporting</span></div><div class="focus">Domain 3 part 2: monitoring, KRIs, KCIs, reporting to leadership</div><div class="pace">Draft three KRIs with thresholds for a risk you know well. Finish the Domain 3 practice set. By now your wrong answers should cluster somewhere; that cluster is your week 7 priority.</div></div>
+          <div class="week-row"><div class="wk">Week 7<span>Technology and repair</span></div><div class="focus">Domain 4: frameworks, security operations, third party and emerging tech risk, plus targeted review of your weakest domain</div><div class="pace">Split the week: half on Domain 4, half re-studying your weakest area from your practice scores. Take the Domain 4 set, then the mixed review set below.</div></div>
+          <div class="week-row final"><div class="wk">Week 8<span>Rehearsal</span></div><div class="focus">Full timed practice, weak spot patching, exam logistics</div><div class="pace">Sit at least one full length, timed practice session under real conditions: 150 questions if you have access to a question bank, no pausing, no phone. Review misses by concept, not by question. Light review only in the final two days. Book nothing stressful for exam morning.</div></div>
+        </div>
+
+        <div class="callout">
+          <div class="ttl">Pacing rules that keep people honest</div>
+          <p>Questions every week, not just reading. Every missed question gets logged with the concept it tested, and that log drives the next week's review. If two weeks in a row your practice scores in a domain sit below roughly 70 percent, move hours from your strongest domain to that one. And protect one full rest day a week; tired studying has a terrible return on investment.</p>
+        </div>
+      </section>
+
+      <!-- ================= CHECKLISTS ================= -->
+      <section class="block" id="checklists">
+        <div class="kicker">Stay on track</div>
+        <h2 class="sec">Daily and weekly study checklists</h2>
+        <p class="sec-intro">Small repeatable habits beat weekend cramming. Tick these off as you go. The daily list is built for a 60 to 90 minute session; scale the minutes, not the structure, on busy days. A short session done fully beats a long one done halfway.</p>
+
+        <div class="grid2">
+          <div class="card check-card">
+            <h3>Daily study checklist</h3>
+            <ul id="daily-list">
+              <li><label><input type="checkbox" data-check="daily" /><span>Review yesterday's missed questions before opening anything new</span></label></li>
+              <li><label><input type="checkbox" data-check="daily" /><span>Study one focused topic block (about 30 to 40 minutes) with notes in my own words</span></label></li>
+              <li><label><input type="checkbox" data-check="daily" /><span>Answer at least 10 practice questions, timed</span></label></li>
+              <li><label><input type="checkbox" data-check="daily" /><span>Read the explanation for every miss and log the concept it tested</span></label></li>
+              <li><label><input type="checkbox" data-check="daily" /><span>Say one key concept out loud as if explaining it to a manager</span></label></li>
+              <li><label><input type="checkbox" data-check="daily" /><span>Write down tomorrow's topic before closing the books</span></label></li>
+            </ul>
+            <div class="check-progress" id="daily-progress">0 of 6 done</div>
+          </div>
+          <div class="card check-card">
+            <h3>Weekly study checklist</h3>
+            <ul id="weekly-list">
+              <li><label><input type="checkbox" data-check="weekly" /><span>Hit this week's domain target from the 8 week plan</span></label></li>
+              <li><label><input type="checkbox" data-check="weekly" /><span>Take one timed mixed set and record the score by domain</span></label></li>
+              <li><label><input type="checkbox" data-check="weekly" /><span>Re-study the weakest domain for at least one full session</span></label></li>
+              <li><label><input type="checkbox" data-check="weekly" /><span>Review the full miss log and retire concepts I now get right twice in a row</span></label></li>
+              <li><label><input type="checkbox" data-check="weekly" /><span>Write or refine one risk scenario, one register entry, or one KRI from real world observation</span></label></li>
+              <li><label><input type="checkbox" data-check="weekly" /><span>Plan next week's sessions on the calendar, with one full rest day protected</span></label></li>
+            </ul>
+            <div class="check-progress" id="weekly-progress">0 of 6 done</div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:1rem;">Ticks reset when you reload the page. Treat the lists as a per session ritual: open the page, work the list, close the page.</p>
+      </section>
+
+      <!-- ================= RESOURCES ================= -->
+      <section class="block" id="resources">
+        <div class="kicker">Study materials</div>
+        <h2 class="sec">Resources worth your time</h2>
+        <p class="sec-intro">CRISC has one source of truth, ISACA itself, and everything else is a supplement. Build your study stack in this order and you will not waste money.</p>
+
+        <div class="card">
+          <h3>The official core</h3>
+          <ul class="tight">
+            <li><strong>CRISC Review Manual (ISACA):</strong> the official study text, organized by the four domains and written to the current exam content outline. Dense in places, but it defines the vocabulary and positions the exam tests. If a third party source disagrees with the manual, the manual wins.</li>
+            <li><strong>CRISC Questions, Answers and Explanations database (ISACA):</strong> the official practice question bank, available as a subscription. This is the closest legal approximation of real exam questions and the single highest value purchase after the manual. Use it for your timed rehearsals in weeks 7 and 8.</li>
+            <li><strong>CRISC Online Review Course (ISACA):</strong> ISACA's own on demand course covering the domains, for people who learn better from structured lessons than from a book.</li>
+            <li><strong>ISACA CRISC Exam Content Outline and Candidate Guide (ISACA, free):</strong> the outline tells you exactly what is in scope per domain, and the candidate guide covers exam rules, registration, and scoring. Read both before you spend anything.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How to use them together</h3>
+          <ul class="tight">
+            <li>Use this guide for the plain English understanding, the review manual to deepen and verify, and the question database to test yourself under exam conditions.</li>
+            <li>Framework primers: skim the public summaries of COBIT, the NIST Cybersecurity Framework, and ISO 31000 risk management principles. You need working familiarity, not certification level depth.</li>
+            <li>Be careful with unofficial question dumps. Sites selling "real exam questions" violate ISACA policy, are frequently wrong, and can cost you the credential. Official and reputable practice questions only.</li>
+            <li>Your own workplace counts as a resource. Every real risk assessment, vendor review, or incident you can observe is a scenario the exam writers would love. Study with your eyes open at work.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= EXAM DAY ================= -->
+      <section class="block" id="examday">
+        <div class="kicker">The final stretch</div>
+        <h2 class="sec">Exam day prep</h2>
+        <p class="sec-intro">You have done the studying. Exam day is about protecting that work with good logistics and a calm, mechanical approach to the 4 hours.</p>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Before the day</h3>
+            <ul class="tight">
+              <li>Confirm your exam appointment details, testing location or remote proctoring requirements, and the exact name match between your registration and your government ID. A name mismatch can turn you away.</li>
+              <li>If testing remotely, run ISACA's system checks early, clear the room you will use, and plan for a quiet 4 hours with no interruptions.</li>
+              <li>Sleep properly the two nights before. Last minute cramming trades recall for exhaustion at a terrible exchange rate.</li>
+              <li>Lay out what you need the night before: ID, confirmation details, and a plan for food and travel that leaves a wide buffer.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>During the exam</h3>
+            <ul class="tight">
+              <li><strong>Pace:</strong> 150 questions in 240 minutes is 96 seconds each. Check the clock at question 50 (about 80 minutes in) and question 100 (about 160 minutes in). Behind pace means speed up slightly, not panic.</li>
+              <li><strong>Flag and move:</strong> stuck questions get flagged and revisited. One hard question is worth exactly as much as one easy one.</li>
+              <li><strong>Never blank:</strong> there is no penalty for wrong answers. Every question gets an answer, even if it is your best guess in the final minute.</li>
+              <li><strong>Read the qualifier:</strong> BEST, FIRST, MOST, PRIMARY. Underline it mentally before looking at the options.</li>
+              <li><strong>Eliminate, then decide:</strong> most questions have two clearly weaker options. Cut them, then choose between the final two using ownership, appetite, and business impact.</li>
+              <li><strong>Trust your preparation on reviews:</strong> change a flagged answer only when you spot a concrete mistake, not because of a vague feeling.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout mint">
+          <div class="ttl">After the exam</div>
+          <p>You get a preliminary result at the end of the session, with the official result following from ISACA. Pass or fail, write down the domains that felt weakest while they are fresh. If you passed, start your certification application and line up your experience verification while the details are easy to gather. If you did not, that domain breakdown is your study plan for the retake, and it is far more common than people admit.</p>
+        </div>
+      </section>
+
+      <!-- ================= PRACTICE ================= -->
+      <section class="block" id="practice">
+        <div class="kicker">Prove it</div>
+        <h2 class="sec">Practice questions</h2>
+        <p class="sec-intro">29 scenario questions: 6 per domain, then a 5 question mixed final review. Click an answer to get instant feedback and an explanation. Your score tracks per domain and overall as you go. Answer them cold, read every explanation, and treat your misses as the most valuable part of this page.</p>
+
+        <div class="scoreboard" aria-live="polite">
+          <div class="sb-top">
+            <div class="overall">Overall score: <span id="sb-overall">0 / 0</span></div>
+            <div class="mono" id="sb-pct" style="color:var(--ink-faint); font-size:0.95rem;">No questions answered yet</div>
+          </div>
+          <div class="sb-grid">
+            <div>Domain 1 · Governance <b id="sb-d1">0/0</b></div>
+            <div>Domain 2 · Assessment <b id="sb-d2">0/0</b></div>
+            <div>Domain 3 · Response <b id="sb-d3">0/0</b></div>
+            <div>Domain 4 · Tech and Security <b id="sb-d4">0/0</b></div>
+            <div>Mixed review <b id="sb-mix">0/0</b></div>
+          </div>
+          <div class="sb-bar"><i id="sb-fill"></i></div>
+          <button class="reset-btn" id="reset-btn" type="button">Reset all answers</button>
+        </div>
+
+        <div id="quiz-root"></div>
+
+        <p class="small" style="margin-top:1.5rem;">Want to talk through a question you missed? Bring it to the free Cyber Compliance Academy Discord, where other people are studying for the same exam: <a href="https://discord.gg/VwWMSmDRSH">discord.gg/VwWMSmDRSH</a></p>
+      </section>
+
+      <!-- ================= COMMUNITY ================= -->
+      <section class="block" id="community">
+        <div class="kicker">Free community</div>
+        <h2 class="sec">Study with people, not just a page</h2>
+        <p class="sec-intro">This guide is free, and so is the Cyber Compliance Academy Discord. It is where readers of these guides ask questions, get help on the parts they are stuck on, and study alongside other people preparing for the same exams. There is fresh practice every week, so the questions do not run out when this page ends.</p>
+        <p style="margin-top:1.25rem;"><a class="reset-btn" style="display:inline-block; text-decoration:none;" href="https://discord.gg/VwWMSmDRSH">Join the free Discord community</a></p>
+      </section>
+
+      <footer>
+        <p>Cyber Compliance Academy · CRISC Full Guide. This guide is an independent study resource and is not affiliated with or endorsed by ISACA. CRISC is a registered trademark of ISACA.</p>
+      </footer>
+    </main>
+
+    <script>
+      var SETS = [
+        { id: "d1", title: "Domain 1 · Governance", sub: "Questions 1 to 6" },
+        { id: "d2", title: "Domain 2 · IT Risk Assessment", sub: "Questions 7 to 12" },
+        { id: "d3", title: "Domain 3 · Risk Response and Reporting", sub: "Questions 13 to 18" },
+        { id: "d4", title: "Domain 4 · Information Technology and Security", sub: "Questions 19 to 24" },
+        { id: "mix", title: "Mixed Final Review", sub: "Questions 25 to 29 · All domains" }
+      ];
+
+      var QUESTIONS = [
+        // ---------- Domain 1 ----------
+        { set: "d1",
+          q: "A project team wants to launch a customer app that would push the company's data breach exposure well above the level the board said it is willing to accept. The project sponsor asks the risk practitioner to sign off so the launch date holds. What should happen FIRST?",
+          opts: [
+            "The risk practitioner signs off, since the sponsor owns the project deadline",
+            "The risk is escalated to senior management, because it exceeds the stated tolerance",
+            "The launch proceeds and the risk register is updated afterward",
+            "The security team adds extra monitoring so the launch can go ahead quietly"
+          ],
+          answer: 1,
+          why: "Risk above the board approved tolerance cannot be quietly absorbed at project level. <strong>Escalation to the level of management with authority over that exposure is the first move.</strong> The risk practitioner advises and escalates; they never approve business risk beyond tolerance, and extra monitoring does not change the fact that the exposure exceeds what leadership agreed to accept." },
+        { set: "d1",
+          q: "A company's risk register shows a high risk in the payments process. The CISO offers to formally accept the risk so the team can move on. Who is the RIGHT person to accept it?",
+          opts: [
+            "The CISO, as the most senior security leader",
+            "The risk practitioner who documented the risk",
+            "The business process owner accountable for payments",
+            "Internal audit, since they are independent"
+          ],
+          answer: 2,
+          why: "Risk acceptance is a business decision, so it belongs to the <strong>business risk owner</strong> who lives with the consequences and controls the budget. The CISO and the risk practitioner advise; internal audit must stay independent and accepts nothing. This ownership question appears on the exam constantly, in many costumes." },
+        { set: "d1",
+          q: "After a phishing incident, an employee is publicly disciplined for clicking the link. Over the next two quarters, reported incidents across the company drop sharply, while help desk staff quietly hear about more problems than ever. What is the MOST likely root cause?",
+          opts: [
+            "The phishing problem has been solved by the training program",
+            "Employees have stopped reporting because they fear punishment, damaging the risk culture",
+            "The incident reporting tool is probably broken",
+            "Attackers have shifted to targeting other companies"
+          ],
+          answer: 1,
+          why: "Falling reports alongside rising informal chatter is the classic signature of a <strong>broken reporting culture</strong>. Punishing the reporter taught everyone to stay silent, so leadership lost visibility while the actual risk stayed the same or grew. Tone at the top and blame free reporting are governance controls, not soft extras." },
+        { set: "d1",
+          q: "A document states: \"All laptops must use full disk encryption with a minimum of AES-256.\" It is mandatory, names a specific technical requirement, and supports the information security policy. What type of document is this?",
+          opts: [
+            "A policy",
+            "A guideline",
+            "A standard",
+            "A procedure"
+          ],
+          answer: 2,
+          why: "Mandatory specifics that support a policy are a <strong>standard</strong>. A policy states high level intent and is approved by senior management. A procedure would list the step by step instructions for turning the encryption on. A guideline is recommended rather than mandatory, and this document is clearly mandatory." },
+        { set: "d1",
+          q: "Every department in a large company keeps its own risk list in its own format. Executives complain they cannot see the organization's total exposure or compare risks between departments. What is the BEST improvement?",
+          opts: [
+            "Ask each department to report more often",
+            "Implement enterprise risk management with a common framework, scales, and aggregated reporting",
+            "Hire more auditors to review each department's list",
+            "Move all risk decisions to the IT department"
+          ],
+          answer: 1,
+          why: "The problem is fragmentation, not frequency. <strong>ERM</strong> fixes it with one framework, consistent rating scales, and an aggregated enterprise risk profile so leadership can compare risks and fund the biggest ones first. More reports in incompatible formats and more audits leave the core problem untouched." },
+        { set: "d1",
+          q: "Internal audit has been asked to design a new control for the finance system and then test its effectiveness next year. Why should audit leadership push back?",
+          opts: [
+            "Designing controls is too technical for auditors",
+            "Audit would lose its independence by later evaluating its own work",
+            "Control design is the risk practitioner's job alone",
+            "Finance controls do not need independent testing"
+          ],
+          answer: 1,
+          why: "In the three lines model, internal audit is the <strong>third line: independent assurance</strong>. Designing a control and then assuring it destroys that independence. Design belongs to the first line (management and operations) with advice from the second line. Audit can advise during design in some models, but it cannot own the design and still grade it." },
+
+        // ---------- Domain 2 ----------
+        { set: "d2",
+          q: "A web application faces a high level of attack attempts. Before any safeguards, its risk is rated high. After adding a web application firewall, input validation, and monthly patching, the remaining risk is rated medium. What is the medium rating?",
+          opts: [
+            "Inherent risk",
+            "Residual risk",
+            "Risk appetite",
+            "Compensating risk"
+          ],
+          answer: 1,
+          why: "Risk before controls is inherent risk. What remains <strong>after controls do their work is residual risk</strong>, and residual risk is the figure you compare against appetite and tolerance to decide whether more response is needed." },
+        { set: "d2",
+          q: "A risk entry reads only: \"Hackers might attack us.\" The register has no affected process, no likelihood, no impact, and no named owner. What is the MOST serious weakness of this entry?",
+          opts: [
+            "It is too short compared to other entries",
+            "It cannot be assessed, owned, or acted on, so it fails as a management tool",
+            "It should have been written by the security team instead",
+            "It uses plain language instead of technical terms"
+          ],
+          answer: 1,
+          why: "A risk register entry exists so someone can <strong>assess, own, and respond</strong> to the risk. A vague one liner with no scenario detail, ratings, or owner supports none of that. Register quality questions are really asking whether the entry can drive a decision, and this one cannot." },
+        { set: "d2",
+          q: "A server is missing a critical security patch. A criminal group is actively exploiting that exact weakness across the industry. In risk terms, the missing patch is the:",
+          opts: [
+            "Threat",
+            "Threat agent",
+            "Vulnerability",
+            "Impact"
+          ],
+          answer: 2,
+          why: "The criminal group is the threat; the missing patch is the <strong>vulnerability</strong>, the internal weakness the threat can exploit. Keeping these straight matters because controls mostly work on the vulnerability side: you cannot remove the criminal group, but you can patch the server." },
+        { set: "d2",
+          q: "A risk practitioner is identifying risks for a hospital's patient scheduling process. Which approach will produce the MOST useful risk scenarios?",
+          opts: [
+            "Copy scenarios from a generic internet threat list",
+            "Interview the scheduling process owners and clinical staff about what could disrupt care, then combine that with threat and incident data",
+            "Run a vulnerability scan on the scheduling servers and list every finding as a risk",
+            "Ask the vendor of the scheduling software what risks to include"
+          ],
+          answer: 1,
+          why: "Useful scenarios need the business half and the technical half. <strong>Process owners know the impact on care and operations</strong>; threat and incident data ground the scenarios in reality. A scan produces vulnerabilities, not business risk scenarios, and generic lists miss everything specific to this hospital." },
+        { set: "d2",
+          q: "An asset is valued at $200,000. A single incident would destroy 25 percent of its value, and such an incident is expected once every two years. What is the annualized loss expectancy (ALE)?",
+          opts: [
+            "$12,500",
+            "$25,000",
+            "$50,000",
+            "$100,000"
+          ],
+          answer: 1,
+          why: "SLE = $200,000 × 25% = $50,000 per incident. ARO = 0.5 (once every two years). <strong>ALE = $50,000 × 0.5 = $25,000.</strong> This number is what justifies control spending: a safeguard costing far more than the ALE it removes needs another justification, such as a legal requirement." },
+        { set: "d2",
+          q: "A company's last risk assessment of its core banking platform was 14 months ago. Since then, the platform was moved to a new cloud provider and a major feature was launched. What should the risk practitioner recommend?",
+          opts: [
+            "Wait for the next annual assessment cycle to keep the schedule consistent",
+            "Perform a fresh risk assessment now, because significant change invalidates the old one",
+            "Only update the risk register dates to show the assessment is current",
+            "Ask the cloud provider to confirm the platform is secure and file their response"
+          ],
+          answer: 1,
+          why: "Risk assessment is a cycle, and <strong>significant change is a trigger</strong>. A platform migration and a major launch changed the threat surface, the controls, and possibly the impact. The old assessment describes a system that no longer exists. Updating dates without assessing is falsifying the record, and a vendor's assurance is an input, not an assessment." },
+
+        // ---------- Domain 3 ----------
+        { set: "d3",
+          q: "A company buys cyber insurance and the CFO announces that the breach risk has been \"fully transferred to the insurer.\" What is the MOST accurate correction?",
+          opts: [
+            "He is right; insurance removes both the cost and the accountability",
+            "Insurance transfers part of the financial impact, but the company keeps accountability, regulatory exposure, and reputational harm",
+            "Insurance only works if the company has no controls of its own",
+            "The risk should be reclassified as accepted once insurance is purchased"
+          ],
+          answer: 1,
+          why: "This is one of the most reliable exam themes: <strong>transfer shares financial consequences; it never transfers accountability</strong>. Regulators fine the company, customers blame the company, and headlines name the company. The risk still needs assessment, controls, and monitoring alongside the policy." },
+        { set: "d3",
+          q: "A department head wants to accept a risk that sits above the organization's tolerance because fixing it this year is inconvenient. What makes an acceptance like this legitimate?",
+          opts: [
+            "The department head mentions it in a team meeting",
+            "The risk practitioner documents it in the register on the department head's behalf",
+            "Formal approval by a risk owner with authority at that level, documented with justification and a review or expiry date",
+            "Acceptance is never legitimate above tolerance"
+          ],
+          answer: 2,
+          why: "Acceptance above tolerance is possible, but only as a <strong>formal, documented decision by someone with authority over that level of exposure</strong>, with a business justification and a date to revisit it. Verbal acceptance and quiet register edits are how organizations end up owning risks nobody approved. Acceptance is a decision, not an oversight." },
+        { set: "d3",
+          q: "A proposed control would cost $180,000 per year to operate. The risk it addresses has an annualized loss expectancy of $60,000, and the control would cut that roughly in half. There are no legal requirements involved. What is the BEST recommendation?",
+          opts: [
+            "Implement it; more security is always better",
+            "Implement it, but only for half the systems to halve the cost",
+            "Do not implement it as designed; look for a more cost effective control or formally accept the risk",
+            "Transfer the decision to the vendor supplying the control"
+          ],
+          answer: 2,
+          why: "The control spends $180,000 to save about $30,000 a year. <strong>Controls must be cost effective relative to the risk they reduce.</strong> The professional move is to redesign, find a cheaper control that captures most of the benefit, or take the risk to the owner for a documented acceptance. Blindly implementing it wastes resources that could reduce bigger risks." },
+        { set: "d3",
+          q: "Which of the following is the BEST key risk indicator for the risk of unauthorized access through stale accounts?",
+          opts: [
+            "Number of security awareness training sessions held last year",
+            "Percentage of user accounts not reviewed in the last 90 days, tracked against a set threshold",
+            "Total number of employees in the IT department",
+            "Number of access related incidents reported two years ago"
+          ],
+          answer: 1,
+          why: "A good KRI is <strong>measurable, current, tied to the specific risk, and compared against a threshold</strong> so it can trigger action. The percentage of unreviewed accounts moves before an incident happens, which makes it a leading indicator. Training counts and old incident totals tell you little about today's exposure." },
+        { set: "d3",
+          q: "A key control over payment approvals was tested in January and worked perfectly. By October, staff turnover and an informal workaround mean the control is barely happening, but nobody noticed until an audit. What is the PRIMARY lesson for the risk program?",
+          opts: [
+            "The control was badly designed in January",
+            "Control monitoring was too weak; effectiveness must be checked on an ongoing basis, not once a year",
+            "Audits should happen every month instead",
+            "Staff should be disciplined for the workaround"
+          ],
+          answer: 1,
+          why: "The control's design was fine; its <strong>operation drifted and nothing was watching</strong>. Controls decay through turnover, change, and workarounds, which is why monitoring, self-assessments, and key control indicators exist. The finding is a monitoring failure first, and it should also feed a reassessment of the underlying risk." },
+        { set: "d3",
+          q: "A CISO sends the executive team a 60 page report of vulnerability scan results sorted by severity score. Executives ignore it for the third quarter in a row. What change would MOST improve the reporting?",
+          opts: [
+            "Add more technical detail so executives understand the severity",
+            "Report the top risks in business impact terms, compared against appetite and tolerance, with trends and the decisions needed",
+            "Send the report more frequently so it stays top of mind",
+            "Copy the board of directors on every report"
+          ],
+          answer: 1,
+          why: "Executive reporting is a translation and prioritization job. Leadership needs <strong>residual risk in business terms, how it compares to appetite, which way it is trending, and what decision is being asked of them</strong>. Raw scan output answers none of those questions, so it gets ignored no matter how often it is sent." },
+
+        // ---------- Domain 4 ----------
+        { set: "d4",
+          q: "An organization wants a framework focused on the governance and management of enterprise information and technology, starting from enterprise goals and stakeholder needs. Which framework fits BEST?",
+          opts: [
+            "ITIL",
+            "COBIT",
+            "NIST SP 800-53",
+            "PCI DSS"
+          ],
+          answer: 1,
+          why: "<strong>COBIT</strong> is ISACA's framework for governance and management of enterprise I and T, built around cascading enterprise goals down to governance and management objectives. SP 800-53 is a control catalog, ITIL covers service management, and PCI DSS is a payment card compliance standard. Knowing what each framework is for is core Domain 4 knowledge." },
+        { set: "d4",
+          q: "A developer writes code for the payroll system, tests their own changes, and moves them directly into production using a personal admin account. Which control principle is MOST clearly violated?",
+          opts: [
+            "Defense in depth",
+            "Segregation of duties",
+            "Data classification",
+            "Business continuity"
+          ],
+          answer: 1,
+          why: "One person creating, approving in effect, and deploying their own change breaks <strong>segregation of duties</strong>: no single individual should control every step of a sensitive process, because errors and fraud both become invisible. The shared personal admin account also breaks accountability, but segregation of duties is the headline violation the question is built on." },
+        { set: "d4",
+          q: "A company is about to sign with a cloud provider that will store sensitive customer data. Which step is MOST important before the contract is signed?",
+          opts: [
+            "Negotiating the lowest possible price",
+            "Risk based due diligence on the provider's security controls, plus contract terms covering breach notification and audit rights",
+            "Asking peer companies whether they like the provider",
+            "Planning the data migration schedule"
+          ],
+          answer: 1,
+          why: "Once the data moves, your leverage is gone. <strong>Due diligence proportionate to the data's sensitivity, locked into contract language</strong> (security requirements, notification timelines, right to audit, exit and data return terms), is the control. Price and migration planning matter, but neither reduces the third party risk the exam is asking about." },
+        { set: "d4",
+          q: "Staff across a company have started pasting customer information into a free public AI chatbot to draft emails faster. IT only finds out months later. What is the BEST first response from the risk practitioner?",
+          opts: [
+            "Immediately discipline everyone who used the tool",
+            "Assess the risk: what data was exposed, how the tool handles it, and how widespread the use is, while arranging a governed alternative",
+            "Ignore it, since the tool is free and widely used",
+            "Block all internet access for staff who handle customer data"
+          ],
+          answer: 1,
+          why: "Emerging technology risk starts with <strong>assessment, not punishment or panic</strong>. You need to know what data left the building and under what terms before deciding on response, and shadow adoption usually signals an unmet business need, so a sanctioned alternative with guardrails prevents the workaround from going further underground." },
+        { set: "d4",
+          q: "A vulnerability scan of a large estate returns 4,000 findings. The security team can only remediate a fraction each month. How should remediation be prioritized from a risk perspective?",
+          opts: [
+            "Oldest findings first, to be fair to every system",
+            "By severity score alone, highest first",
+            "By combined risk: exposure, exploitability, and the business criticality of the affected asset",
+            "Alphabetically by system name so nothing is missed"
+          ],
+          answer: 2,
+          why: "A severity score does not know your business. <strong>Risk based prioritization</strong> weighs how exposed the system is, whether the flaw is actually being exploited, and how much the business depends on that asset. A medium flaw on the internet facing payment system can outrank a critical flaw on an isolated test box." },
+        { set: "d4",
+          q: "A company classifies data as public, internal, and confidential, but applies the same storage, encryption, and retention rules to all three to \"keep things simple.\" What is the main problem?",
+          opts: [
+            "Three classification levels are too few",
+            "Classification only creates value when protection is matched to sensitivity; uniform rules overspend on low risk data and can still underprotect the most sensitive data",
+            "Confidential data should never be stored electronically",
+            "Classification is an audit requirement, not a security control"
+          ],
+          answer: 1,
+          why: "Classification is the input; <strong>differentiated handling is the control</strong>. Treating everything the same wastes money protecting public data like crown jewels while giving the business a false sense that confidential data is getting special protection. Classification drives encryption, access, retention, and disposal decisions." },
+
+        // ---------- Mixed ----------
+        { set: "mix",
+          q: "Two risks have identical likelihood and impact scores. Risk A threatens a side reporting tool used monthly. Risk B threatens the order processing system that generates most of the company's revenue during its busiest season. Both cannot be treated this quarter. Which should be treated FIRST?",
+          opts: [
+            "Risk A, because it was identified first",
+            "Risk B, because the business impact in context is greater",
+            "Neither; equal scores mean equal priority",
+            "Whichever the security team prefers to work on"
+          ],
+          answer: 1,
+          why: "Scores are a starting point, not the decision. <strong>CRISC thinking weighs business context</strong>: revenue dependence and timing make Risk B the bigger threat to enterprise objectives even with identical numbers. This is exactly the kind of judgment the exam's scenario questions are built to test." },
+        { set: "mix",
+          q: "A business unit cannot meet a security policy requirement before a regulatory deadline and asks for an exception. What should a proper exception include?",
+          opts: [
+            "A verbal agreement from the security team",
+            "Documented justification, risk owner approval, compensating controls where possible, and an expiry date",
+            "A note in the risk register with no further action",
+            "Automatic renewal each year until the unit complies"
+          ],
+          answer: 1,
+          why: "Exceptions are governed risk acceptance in miniature: <strong>justified, approved by the accountable owner, softened by compensating controls, and time limited</strong>. An open ended or verbal exception is just an unmanaged risk with paperwork nearby. Expiry forces the conversation to happen again with fresh facts." },
+        { set: "mix",
+          q: "After a ransomware incident, leadership asks what the risk function should do differently. Which action BEST closes the loop between the incident and the risk program?",
+          opts: [
+            "Close the incident ticket once systems are restored",
+            "Feed the lessons learned into the risk register: update scenarios, likelihood ratings, and control assessments based on what actually happened",
+            "Increase the IT security budget by a fixed percentage",
+            "Replace the incident response vendor"
+          ],
+          answer: 1,
+          why: "An incident is real world evidence about your risks and controls. <strong>Updating scenarios, ratings, and control effectiveness in the register</strong> turns a painful event into a more accurate risk picture and better responses. Restoration ends the incident; it does not finish the risk work." },
+        { set: "mix",
+          q: "A key risk indicator for vendor risk crosses its threshold: 30 percent of critical vendors now have expired security assessments, against a tolerance of 10 percent. What is the MOST appropriate next step?",
+          opts: [
+            "Adjust the threshold to 30 percent so the dashboard turns green",
+            "Escalate through the defined governance path with an action plan to complete the overdue assessments, prioritizing the most critical vendors",
+            "Wait for the annual vendor review cycle",
+            "Remove the expired vendors from the KRI calculation"
+          ],
+          answer: 1,
+          why: "A breached threshold is an <strong>escalation trigger, not a reporting inconvenience</strong>. The defined response is to escalate with a remediation plan, sequenced by vendor criticality. Quietly moving the threshold or editing the metric destroys the entire point of tolerance and teaches leadership that red dashboards get repainted." },
+        { set: "mix",
+          q: "A risk practitioner discovers that a high residual risk was accepted last year by a team manager, with no documentation and no review date, and the risk has since grown. What is the BEST course of action?",
+          opts: [
+            "Leave it; the acceptance decision was already made",
+            "Reopen the risk: reassess it at its current level, and take it to a risk owner with the authority to accept, treat, or escalate it properly",
+            "Accept it again personally to keep the paperwork moving",
+            "Delete the risk from the register since it was mishandled"
+          ],
+          answer: 1,
+          why: "An undocumented acceptance by someone without clear authority, for a risk that has since changed, is not a valid acceptance. The practitioner <strong>reassesses the risk as it stands today and routes it to the proper owner</strong> for a real decision. Practitioners never accept business risk themselves, and deleting the entry would hide exactly the exposure governance exists to surface." }
+      ];
+
+      var state = {};
+      SETS.forEach(function (s) { state[s.id] = { answered: 0, correct: 0 }; });
+      var LETTERS = ["A", "B", "C", "D"];
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+
+      function buildQuiz() {
+        var root = document.getElementById("quiz-root");
+        var counters = {};
+        SETS.forEach(function (s) { counters[s.id] = 0; });
+        var globalNum = 0;
+
+        SETS.forEach(function (s) {
+          var head = el("div", "qset-title");
+          head.appendChild(el("h3", null, s.title));
+          var sc = el("span", "qset-score", "Score: 0 / 0");
+          sc.id = "qset-score-" + s.id;
+          head.appendChild(sc);
+          var sub = el("div", "small", s.sub);
+          var wrapDiv = document.createElement("div");
+          wrapDiv.appendChild(head);
+          wrapDiv.appendChild(sub);
+          root.appendChild(wrapDiv);
+
+          QUESTIONS.filter(function (q) { return q.set === s.id; }).forEach(function (q) {
+            globalNum += 1;
+            counters[s.id] += 1;
+            var card = el("div", "q");
+            card.appendChild(el("div", "qnum", "Question " + globalNum + " of " + QUESTIONS.length));
+            card.appendChild(el("p", "qtext", q.q));
+            var opts = el("div", "opts");
+            var feedback = el("div", "feedback");
+            feedback.setAttribute("aria-live", "polite");
+
+            q.opts.forEach(function (optText, idx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt";
+              var letter = el("span", "letter", LETTERS[idx]);
+              var txt = el("span", null, optText);
+              btn.appendChild(letter);
+              btn.appendChild(txt);
+              btn.addEventListener("click", function () {
+                answer(q, idx, opts, feedback);
+              });
+              opts.appendChild(btn);
+            });
+
+            card.appendChild(opts);
+            card.appendChild(feedback);
+            root.appendChild(card);
+          });
+        });
+      }
+
+      function answer(q, chosen, optsContainer, feedback) {
+        var buttons = optsContainer.querySelectorAll(".opt");
+        if (buttons[0].disabled) return;
+        var isRight = chosen === q.answer;
+        var st = state[q.set];
+        st.answered += 1;
+        if (isRight) st.correct += 1;
+
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add("correct");
+          else if (i === chosen) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+
+        feedback.className = "feedback show " + (isRight ? "good" : "bad");
+        var verdict = el("div", "verdict", isRight ? "Correct." : "Not quite. The correct answer is " + LETTERS[q.answer] + ".");
+        var body = document.createElement("p");
+        body.innerHTML = q.why;
+        feedback.appendChild(verdict);
+        feedback.appendChild(body);
+        updateScores();
+      }
+
+      function updateScores() {
+        var totalA = 0, totalC = 0;
+        SETS.forEach(function (s) {
+          var st = state[s.id];
+          totalA += st.answered;
+          totalC += st.correct;
+          document.getElementById("sb-" + s.id).textContent = st.correct + "/" + st.answered;
+          var qs = document.getElementById("qset-score-" + s.id);
+          if (qs) qs.textContent = "Score: " + st.correct + " / " + st.answered;
+        });
+        document.getElementById("sb-overall").textContent = totalC + " / " + totalA;
+        var pctEl = document.getElementById("sb-pct");
+        if (totalA === 0) {
+          pctEl.textContent = "No questions answered yet";
+          document.getElementById("sb-fill").style.width = "0%";
+        } else {
+          var pct = Math.round((totalC / totalA) * 100);
+          pctEl.textContent = pct + "% correct · " + (QUESTIONS.length - totalA) + " questions left";
+          document.getElementById("sb-fill").style.width = Math.round((totalA / QUESTIONS.length) * 100) + "%";
+        }
+      }
+
+      function resetQuiz() {
+        SETS.forEach(function (s) { state[s.id] = { answered: 0, correct: 0 }; });
+        var root = document.getElementById("quiz-root");
+        root.innerHTML = "";
+        buildQuiz();
+        updateScores();
+      }
+
+      // ---------- Checklists ----------
+      function wireChecklist(name) {
+        var boxes = document.querySelectorAll('input[data-check="' + name + '"]');
+        var label = document.getElementById(name + "-progress");
+        function refresh() {
+          var done = 0;
+          boxes.forEach(function (b) { if (b.checked) done += 1; });
+          label.textContent = done + " of " + boxes.length + " done" + (done === boxes.length ? " · Full list complete. Nice work." : "");
+        }
+        boxes.forEach(function (b) { b.addEventListener("change", refresh); });
+        refresh();
+      }
+
+      buildQuiz();
+      updateScores();
+      wireChecklist("daily");
+      wireChecklist("weekly");
+      document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+    </script>
+  </body>
+</html>

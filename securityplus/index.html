@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Security+ Free Guide (SY0-801) | Cyber Compliance Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f2f6fa;
+        --bg-deep: #e7eef5;
+        --panel: #ffffff;
+        --panel-2: #eef3f8;
+        --ink: #0b1c2c;
+        --ink-soft: #3d556b;
+        --line: #cfdce8;
+        --accent: #0d7cc2;
+        --accent-strong: #2db1fc;
+        --accent-ink: #075a8f;
+        --mint: #0d9d68;
+        --mint-bg: #e2f7ee;
+        --bad: #b3261e;
+        --bad-bg: #fbeae8;
+        --navy: #08121c;
+        --navy-2: #0d1d2e;
+        --on-navy: #eaf3fb;
+        --on-navy-soft: #a9c4da;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08121c;
+          --bg-deep: #060d15;
+          --panel: #0d1d2e;
+          --panel-2: #122639;
+          --ink: #eaf3fb;
+          --ink-soft: #a9c4da;
+          --line: #1e3a52;
+          --accent: #2db1fc;
+          --accent-strong: #2db1fc;
+          --accent-ink: #7ecbfb;
+          --mint: #5beaac;
+          --mint-bg: #0e2f26;
+          --bad: #ff9d94;
+          --bad-bg: #3a1713;
+          color-scheme: dark;
+        }
+      }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      h1, h2, h3, h4 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.2; margin: 0; }
+      p { margin: 0 0 1em; }
+      a { color: var(--accent-ink); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- top jump nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy);
+        border-bottom: 1px solid #1e3a52;
+      }
+      .topnav .wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; scrollbar-width: none; }
+      .topnav .wrap::-webkit-scrollbar { display: none; }
+      .topnav .brand { color: #fff; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 0.92rem; white-space: nowrap; margin-right: 10px; }
+      .topnav .brand span { color: var(--accent-strong); }
+      .topnav a {
+        color: var(--on-navy-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+        padding: 8px 10px; border-radius: 6px; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: #fff; background: var(--navy-2); }
+
+      /* ---------- hero ---------- */
+      .hero { background: var(--navy); color: var(--on-navy); padding: 52px 0 44px; border-bottom: 4px solid var(--accent-strong); }
+      .hero .kicker { color: var(--accent-strong); font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+      .hero h1 { font-size: clamp(2rem, 5.4vw, 3.3rem); font-weight: 800; color: #fff; max-width: 16ch; }
+      .hero h1 .hl { color: var(--accent-strong); }
+      .hero .lede { color: var(--on-navy-soft); font-size: 1.13rem; max-width: 62ch; margin-top: 16px; }
+      .hero .lede strong { color: #fff; }
+      .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 30px; }
+      .stat { background: var(--navy-2); border: 1px solid #1e3a52; border-radius: 10px; padding: 14px 16px; }
+      .stat .num { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.55rem; color: #fff; line-height: 1.1; }
+      .stat .lbl { color: var(--on-navy-soft); font-size: 0.86rem; margin-top: 2px; }
+
+      /* ---------- purchase placeholder ---------- */
+      .buybox {
+        margin: 28px 0 0; border: 2px dashed var(--accent); border-radius: 12px;
+        background: var(--panel); padding: 22px 24px;
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .buybox .tag { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
+      .buybox h2 { font-size: 1.25rem; margin: 4px 0 6px; }
+      .buybox p { margin: 0; color: var(--ink-soft); max-width: 58ch; }
+      .buybox .slot {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--panel-2); text-align: center;
+      }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 46px 0 8px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head .kicker { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+      .sec-head h2 { font-size: clamp(1.55rem, 3.6vw, 2.15rem); font-weight: 800; margin-top: 6px; }
+      .sec-head p { color: var(--ink-soft); max-width: 68ch; margin-top: 8px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+      .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+      .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+      ul.tight { margin: 0 0 1em; padding-left: 1.25em; }
+      ul.tight li { margin-bottom: 0.45em; }
+      ul.tight li:last-child { margin-bottom: 0; }
+      .note { border-left: 4px solid var(--accent); background: var(--panel-2); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 18px 0; }
+      .note p:last-child { margin-bottom: 0; }
+
+      /* ---------- domain weight bars ---------- */
+      .weights { display: grid; gap: 12px; }
+      .wrow { display: grid; grid-template-columns: 240px 1fr 52px; gap: 14px; align-items: center; }
+      .wrow .wname { font-weight: 600; font-size: 0.97rem; }
+      .wrow .wname small { display: block; color: var(--ink-soft); font-weight: 400; font-size: 0.83rem; }
+      .wtrack { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; height: 18px; overflow: hidden; }
+      .wfill { height: 100%; background: var(--accent-strong); border-radius: 999px; }
+      .wfill.big { background: var(--mint); }
+      .wpct { font-family: "IBM Plex Mono", monospace; font-weight: 600; text-align: right; }
+      @media (max-width: 640px) {
+        .wrow { grid-template-columns: 1fr 52px; }
+        .wtrack { grid-column: 1 / -1; order: 3; }
+      }
+
+      /* ---------- domain chapters ---------- */
+      .domain { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 22px; overflow: hidden; }
+      .domain-head { background: var(--navy); color: var(--on-navy); padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+      .domain-head h3 { color: #fff; font-size: 1.4rem; }
+      .domain-head h3 .dnum { color: var(--accent-strong); }
+      .domain-head .share { font-family: "IBM Plex Mono", monospace; color: var(--mint); font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+      .domain-body { padding: 24px 26px 8px; }
+      .domain-body h4 { font-size: 1.05rem; margin: 20px 0 6px; color: var(--accent-ink); }
+      .domain-body h4:first-child { margin-top: 0; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 20px; }
+      @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .domain-body { padding: 20px 18px 4px; } .domain-head { padding: 18px; } }
+      .cold { background: var(--mint-bg); border-radius: 10px; padding: 16px 18px; }
+      .cold h4 { color: var(--mint); margin: 0 0 8px; }
+      @media (prefers-color-scheme: light) { .cold h4 { color: #0b7a52; } }
+      .traps { background: var(--bad-bg); border-radius: 10px; padding: 16px 18px; }
+      .traps h4 { color: var(--bad); margin: 0 0 8px; }
+      .cold ul, .traps ul { margin: 0; padding-left: 1.2em; }
+      .cold li, .traps li { margin-bottom: 0.4em; }
+      .cold li:last-child, .traps li:last-child { margin-bottom: 0; }
+
+      /* ---------- study plan ---------- */
+      .week { display: grid; grid-template-columns: 108px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .week:last-child { border-bottom: none; }
+      .week .wnum { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--accent-ink); }
+      .week .wnum small { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.76rem; color: var(--ink-soft); margin-top: 2px; }
+      .week h3 { font-size: 1.05rem; margin-bottom: 4px; }
+      .week p { margin-bottom: 0.4em; color: var(--ink-soft); }
+      .week p strong { color: var(--ink); }
+      @media (max-width: 560px) { .week { grid-template-columns: 1fr; gap: 4px; } }
+
+      /* ---------- checklists ---------- */
+      .checklist { list-style: none; margin: 0; padding: 0; }
+      .checklist li { border-bottom: 1px solid var(--line); }
+      .checklist li:last-child { border-bottom: none; }
+      .checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; cursor: pointer; min-height: 44px; }
+      .checklist input[type="checkbox"] { width: 21px; height: 21px; margin-top: 2px; flex: none; accent-color: var(--accent); cursor: pointer; }
+      .checklist input[type="checkbox"]:checked + span { color: var(--ink-soft); text-decoration: line-through; }
+      .check-progress { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); margin-top: 12px; }
+
+      /* ---------- quiz ---------- */
+      .scorebar {
+        position: sticky; top: 53px; z-index: 40;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between;
+        box-shadow: 0 6px 18px rgba(4, 12, 20, 0.12);
+      }
+      .scorebar .overall { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.15rem; }
+      .scorebar .overall .mono { color: var(--accent-ink); }
+      .scorebar .per { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.86rem; color: var(--ink-soft); font-family: "IBM Plex Mono", monospace; }
+      .btn {
+        font-family: "Public Sans", sans-serif; font-weight: 700; font-size: 0.92rem;
+        background: var(--accent); color: #fff; border: none; border-radius: 8px;
+        padding: 10px 18px; cursor: pointer; min-height: 40px;
+      }
+      .btn:hover { filter: brightness(1.1); }
+      @media (prefers-color-scheme: light) { .btn { background: #0d7cc2; } }
+      .qgroup-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 30px 0 4px; }
+      .qgroup-head h3 { font-size: 1.3rem; }
+      .qgroup-head .gscore { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--ink-soft); }
+      .q {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 22px; margin-top: 14px;
+      }
+      .q .qnum { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+      .q .qtext { font-weight: 600; font-size: 1.04rem; margin: 6px 0 14px; }
+      .opts { display: grid; gap: 9px; }
+      .opt {
+        display: flex; gap: 11px; align-items: flex-start; text-align: left; width: 100%;
+        background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 9px;
+        padding: 12px 14px; font: inherit; font-size: 0.98rem; color: var(--ink); cursor: pointer; min-height: 48px;
+      }
+      .opt .letter {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; flex: none;
+        width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line);
+        display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; background: var(--panel);
+      }
+      .opt:hover:not(:disabled) { border-color: var(--accent); }
+      .opt:disabled { cursor: default; opacity: 0.75; }
+      .opt.correct { border-color: var(--mint); background: var(--mint-bg); opacity: 1; }
+      .opt.correct .letter { border-color: var(--mint); color: var(--mint); }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-bg); opacity: 1; }
+      .opt.wrong .letter { border-color: var(--bad); color: var(--bad); }
+      .feedback { display: none; margin-top: 14px; border-radius: 9px; padding: 13px 16px; font-size: 0.97rem; }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--mint-bg); border: 1px solid var(--mint); }
+      .feedback.bad { background: var(--bad-bg); border: 1px solid var(--bad); }
+      .feedback .verdict { font-family: "Archivo", sans-serif; font-weight: 800; display: block; margin-bottom: 3px; }
+      .feedback.good .verdict { color: var(--mint); }
+      @media (prefers-color-scheme: light) { .feedback.good .verdict { color: #0b7a52; } }
+      .feedback.bad .verdict { color: var(--bad); }
+      .feedback p { margin: 0; }
+
+      footer { margin-top: 56px; background: var(--navy); color: var(--on-navy-soft); padding: 30px 0 38px; font-size: 0.92rem; }
+      footer strong { color: #fff; }
+      footer p { margin-bottom: 0.5em; }
+    </style>
+  </head>
+  <body>
+
+    <nav class="topnav" aria-label="Page sections">
+      <div class="wrap">
+        <span class="brand">Cyber Compliance <span>Academy</span></span>
+        <a href="#overview">Exam overview</a>
+        <a href="#domains">Domains</a>
+        <a href="#plan">8 week plan</a>
+        <a href="#checklists">Checklists</a>
+        <a href="#resources">Resources</a>
+        <a href="#examday">Exam day</a>
+        <a href="#practice">Practice questions</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">Cyber Compliance Academy · Free Guide</p>
+        <h1>Pass Security+ <span class="hl">SY0-801</span>, one domain at a time</h1>
+        <p class="lede">This is the complete guide, and it is completely free: every domain taught in plain English, an 8 week study plan, daily and weekly checklists, exam day strategy, and <strong>30 interactive practice questions</strong> with explanations. Work through it in order, or jump to the domain that is giving you trouble.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="buybox" role="note" aria-label="Free guide">
+        <div>
+          <span class="tag">Free guide</span>
+          <h2>This guide is free</h2>
+          <p>The full guide, including all 30 practice questions, is free to read and use. There is no price and no checkout. If it helps you, come study with us in the <a href="https://discord.gg/VwWMSmDRSH">Cyber Compliance Academy Discord</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <!-- ============ EXAM OVERVIEW ============ -->
+      <section class="block" id="overview">
+        <div class="sec-head">
+          <span class="kicker">Start here</span>
+          <h2>The exam, in plain English</h2>
+          <p>Security+ is CompTIA's baseline cybersecurity certification. It proves you understand how attacks happen, how systems are secured, and how security teams actually operate day to day. It is the cert most entry level security job postings ask for by name, and it satisfies the US Department of Defense baseline requirement for many IT roles.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>How the test works</h3>
+            <ul class="tight">
+              <li><strong>Format:</strong> Up to 90 questions in 90 minutes. That is about one minute per question, so pacing matters as much as knowledge.</li>
+              <li><strong>Question types:</strong> Mostly multiple choice, plus a handful of performance based questions (PBQs). PBQs are hands on tasks: reading a log, matching terms to a diagram, configuring a firewall rule set, or sorting an incident into the right order.</li>
+              <li><strong>Scoring:</strong> Scored on a scale of 100 to 900. You need <strong>750</strong> to pass. Some questions are unscored trial questions, and you will never know which ones, so answer everything.</li>
+              <li><strong>Delivery:</strong> Take it at a Pearson VUE testing center or online from home with a remote proctor. Online sounds easier, but the room rules are strict and a proctor can end your exam for looking away too long.</li>
+              <li><strong>No penalty for guessing:</strong> A blank answer is always wrong. A guess is sometimes right. Never leave anything empty.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Cost and booking facts</h3>
+            <ul class="tight">
+              <li><strong>Voucher price:</strong> $439 USD for one attempt from CompTIA's US store, checked December 2026. A voucher with Retake Assurance (one free retake) is $579.</li>
+              <li><strong>Voucher life:</strong> Vouchers expire 12 months after purchase and are not refundable. Buy yours when you are about 4 to 6 weeks from ready, not on day one of studying.</li>
+              <li><strong>Ways to pay less:</strong> Students with a school email can get academic pricing through CompTIA's academic store. Authorized resellers also discount vouchers, but only buy from sellers CompTIA lists as authorized partners.</li>
+              <li><strong>Retake policy:</strong> No waiting period between your first and second attempt. If you need a third, you wait at least 14 days.</li>
+              <li><strong>Renewal:</strong> The certification lasts 3 years. Renew with continuing education credits or a higher level CompTIA cert before it lapses.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <p><strong>One version note before you buy anything:</strong> This guide teaches SY0-801, the current version, launched November 17, 2026. The older SY0-701 stays bookable until it retires on June 11, 2027, and either version earns you the same certification. If you already started on 701 material, most of it still applies. The gaps to close for 801 are listed in each domain below, starting with the new AI objective in Domain 2. Whatever version you book, make sure your study materials and practice exams match it.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3 style="margin-bottom:14px;">Where the points live: domain weights</h3>
+          <div class="weights">
+            <div class="wrow"><div class="wname">Domain 1 · General Security Concepts<small>Controls, change management, and cryptography basics</small></div><div class="wtrack"><div class="wfill" style="width:16%"></div></div><div class="wpct">16%</div></div>
+            <div class="wrow"><div class="wname">Domain 2 · Threats, Vulnerabilities and Attacks<small>Attackers, malware, vulnerabilities, and AI threats</small></div><div class="wtrack"><div class="wfill" style="width:24%"></div></div><div class="wpct">24%</div></div>
+            <div class="wrow"><div class="wname">Domain 3 · Security Architecture<small>Designing networks, cloud, and data protection</small></div><div class="wtrack"><div class="wfill" style="width:19%"></div></div><div class="wpct">19%</div></div>
+            <div class="wrow"><div class="wname">Domain 4 · Security Operations<small>The biggest slice: mitigations, identity, monitoring, incident response</small></div><div class="wtrack"><div class="wfill big" style="width:27%"></div></div><div class="wpct">27%</div></div>
+            <div class="wrow"><div class="wname">Domain 5 · Program Management and Oversight<small>Risk, governance, compliance, and audits, now a smaller slice</small></div><div class="wtrack"><div class="wfill" style="width:14%"></div></div><div class="wpct">14%</div></div>
+          </div>
+          <p style="margin-top:16px; color:var(--ink-soft);">Read the weights like a budget. Domains 4 and 2 together are just over half the exam. Domain 1 grew to 16% on 801, and Domain 5 shrank from 20% to 14%, the biggest single change.</p>
+        </div>
+      </section>
+
+      <!-- ============ DOMAINS ============ -->
+      <section class="block" id="domains">
+        <div class="sec-head">
+          <span class="kicker">The teaching content</span>
+          <h2>Every domain, taught properly</h2>
+          <p>Each domain below covers the ideas in plain English first, then the two lists that matter most the week before your exam: what to know cold, and the traps CompTIA sets on purpose.</p>
+        </div>
+
+        <!-- DOMAIN 1 -->
+        <article class="domain">
+          <div class="domain-head"><h3><span class="dnum">Domain 1</span> · General Security Concepts</h3><span class="share">16% of the exam</span></div>
+          <div class="domain-body">
+            <p>This domain is the vocabulary of the whole field, and on SY0-801 it carries more weight than it used to: 16%, up from 12%. It now holds three objectives: security concepts and controls, change management (moved here from Domain 5), and cryptography. Nothing here is deeply technical, but everything later assumes you speak this language.</p>
+
+            <h4>The CIA triad and AAA</h4>
+            <p>Almost every security decision protects one of three things. <strong>Confidentiality</strong> means only the right people see the data. <strong>Integrity</strong> means the data has not been changed without permission. <strong>Availability</strong> means the data and systems are there when people need them. When a question describes a scenario, ask which leg of the triad is under attack and the answer usually follows. Paired with it is <strong>AAA</strong>: Authentication (prove you are who you claim), Authorization (what you are allowed to do), and Accounting (a record of what you did). Accounting is just logging with a fancier name.</p>
+
+            <h4>Zero trust</h4>
+            <p>The old model built a hard wall around the network and trusted everyone inside it. Zero trust throws that out: never trust, always verify, every request, every time. Know the two halves. The <strong>control plane</strong> makes the decisions, and its policy engine is the brain that says yes or no to each access request based on identity, device health, and context. The <strong>data plane</strong> carries out the decision and moves the actual traffic. On the exam, when a question asks what evaluates and decides in zero trust, the answer is the policy engine.</p>
+
+            <h4>Control types and categories</h4>
+            <p>Controls are safeguards, and CompTIA sorts them two ways. By category: <strong>technical</strong> (firewalls, encryption), <strong>managerial</strong> (policies, risk assessments), <strong>operational</strong> (training, guards following procedures), and <strong>physical</strong> (locks, fences, cameras). By function: <strong>preventive</strong> stops it, <strong>detective</strong> spots it, <strong>corrective</strong> fixes it after, <strong>deterrent</strong> scares attackers off, <strong>compensating</strong> stands in when the real control is not possible, and <strong>directive</strong> tells people what to do. A camera is the classic test case: it records, so its main function is detective, even though it may also deter.</p>
+
+            <h4>Cryptography basics</h4>
+            <p>You do not need math here, you need the map. <strong>Symmetric encryption</strong> uses one shared key (AES is the standard) and is fast. <strong>Asymmetric encryption</strong> uses a key pair, public and private (RSA and ECC), and solves the problem of sharing keys safely. <strong>Hashing</strong> is a one way fingerprint: it proves data has not changed, and it never decrypts back. <strong>Salting</strong> adds random data to passwords before hashing so identical passwords produce different hashes and rainbow tables fail. <strong>Digital signatures</strong> combine hashing and asymmetric keys to prove who sent something and that it was not altered. <strong>Certificates</strong> bind a public key to an identity, signed by a certificate authority (CA) so others can trust it. Know the certificate family too: DV, OV, and EV validation levels, wildcard certificates for subdomains, and certificate pinning in apps.</p>
+
+            <h4>Change management (new home on 801)</h4>
+            <p>Objective 1.2 is a scenario objective, and it is all change management. Know the process cold: a change is requested, reviewed by a <strong>change advisory board (CAB)</strong>, tested, and approved before it touches production. Every change needs an owner, an <strong>impact analysis</strong> (what could break, and the security risk of making the change and of not making it), a scheduled <strong>maintenance window</strong>, and a tested <strong>backout plan</strong> for returning to the last working state if it fails. When rollback is impossible or riskier, the alternative is to <strong>fail forward</strong> with a further fix. After the change, diagrams, policies, and procedures get updated, and configurations stay under <strong>version control</strong> so any change can be tracked and reverted. Technical side effects get tested too: allow and deny lists, service and application restarts, downtime, dependencies, and legacy apps that cannot tolerate the change. An emergency change still gets documented and reviewed, just after the fact.</p>
+
+            <h4>Gap analysis and security basics</h4>
+            <p>A <strong>gap analysis</strong> compares where your security is today against where it needs to be, so you can fund the difference in the right order. Also know the physical layer cold: bollards stop vehicles, Faraday cages block wireless signals, air gaps isolate a system from every network, and sensors (motion, pressure, infrared) feed the alarms.</p>
+
+            <div class="cols">
+              <div class="cold">
+                <h4>Know it cold</h4>
+                <ul>
+                  <li>CIA triad and which leg each scenario attacks</li>
+                  <li>AAA: authentication, authorization, accounting</li>
+                  <li>Zero trust: policy engine decides, data plane enforces</li>
+                  <li>All six control functions with one example each</li>
+                  <li>Symmetric vs asymmetric, AES vs RSA/ECC, and what hashing proves</li>
+                  <li>Salting defeats rainbow tables; key stretching (bcrypt) slows guessing</li>
+                  <li>PKI chain: CA signs, certificate binds key to identity; CRL lists revoked certs, OCSP checks one cert in real time</li>
+                  <li>Change management: CAB approval, impact analysis, backout plan, maintenance window, version control</li>
+                </ul>
+              </div>
+              <div class="traps">
+                <h4>Common traps</h4>
+                <ul>
+                  <li>Hashing is not encryption. Hashes do not decrypt, ever.</li>
+                  <li>Authentication is not authorization. Proving who you are and what you may do are separate steps.</li>
+                  <li>A camera is detective first, deterrent second. Pick the primary function.</li>
+                  <li>Obfuscation is not real protection. Hiding code or data is not the same as encrypting it.</li>
+                  <li>Non-repudiation needs digital signatures, not just encryption.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOMAIN 2 -->
+        <article class="domain">
+          <div class="domain-head"><h3><span class="dnum">Domain 2</span> · Threats, Vulnerabilities and Attacks</h3><span class="share">24% of the exam</span></div>
+          <div class="domain-body">
+            <p>This is the attacker domain, renamed on SY0-801: it ends in Attacks now, not Mitigations, because the mitigation toolbox moved to Domain 4. Who attacks, how they get in, the malware they use, and how you spot each one. Scenario questions dominate here, and objective 2.5 is a scenario objective: CompTIA describes an attack in two or three sentences and asks you to name it from its indicators.</p>
+
+            <h4>Threat actors</h4>
+            <p>Sort actors by resources and motivation. <strong>Nation state</strong> groups have huge budgets and patience, and they run advanced persistent threats (APTs) that sit quietly for months. <strong>Hacktivists</strong> chase a cause. <strong>Insider threats</strong> already have access, which is why least privilege matters. <strong>Organized crime</strong> follows the money, which is why ransomware is everywhere. <strong>Shadow IT</strong> is not an actor but a risk: employees using unapproved tools the security team cannot see or protect.</p>
+
+            <h4>Social engineering</h4>
+            <p>The cheapest way into any company is asking a human. <strong>Phishing</strong> is mass email bait. <strong>Spear phishing</strong> targets one person with researched details. <strong>Whaling</strong> targets executives. <strong>Business email compromise</strong> impersonates a boss or vendor to redirect payments. Add the channels: <strong>vishing</strong> (voice), <strong>smishing</strong> (text), and in person tricks like <strong>pretexting</strong> (a made up story), <strong>tailgating</strong> (walking in behind a badge holder), and <strong>typosquatting</strong> (a lookalike domain waiting for your typo). Influence levers show up too: authority, urgency, scarcity, fear, and social proof. Two additions are named on 801: <strong>quishing</strong>, phishing delivered by QR code, and <strong>deepfakes</strong>, synthetic audio or video impersonating a real person.</p>
+
+            <h4>Malware and attacks</h4>
+            <p>Know each by its behavior. <strong>Ransomware</strong> encrypts and extorts. A <strong>trojan</strong> hides inside something you wanted. A <strong>worm</strong> spreads by itself. A <strong>keylogger</strong> records keystrokes. A <strong>RAT</strong> hands the attacker remote control. <strong>Rootkits</strong> hide deep in the system, and <strong>fileless malware</strong> lives in memory and legit tools, which is why it dodges signature based antivirus. On the network side: <strong>DDoS</strong> floods a service until it falls over, <strong>DNS poisoning</strong> redirects victims to fake sites, <strong>on-path attacks</strong> sit between two parties relaying traffic, and <strong>credential replay</strong> reuses stolen hashes (pass the hash). Application attacks to know: SQL injection, cross site scripting (XSS), privilege escalation, and directory traversal.</p>
+
+            <h4>AI threats (new objective 2.6)</h4>
+            <p>SY0-801 adds a whole objective on threats tied to AI usage, and it is the most likely place to lose easy points if you studied from 701 material. Know these by name. <strong>Prompt injection</strong>: crafted input tricks a model or chatbot into ignoring its instructions or leaking data it should not share. <strong>Jailbreaking</strong>: coaxing a model past its built in safety limits. <strong>Model poisoning</strong>: corrupting training data or the model itself so its outputs shift in the attacker's favor. <strong>Evasion</strong>: shaping inputs so a model misclassifies them. Then the data risks: sensitive information pasted into public AI tools is <strong>data loss</strong> you caused yourself, models can produce <strong>biased</strong> or simply wrong output (<strong>hallucinations</strong>) that staff act on, and a hijacked chat <strong>session</strong> can expose everything in that conversation. The defense side of AI, using it for automation, sits in Domain 4.</p>
+
+            <h4>Vulnerability management</h4>
+            <p>The cycle is: scan, prioritize, patch, verify. A <strong>vulnerability scan</strong> finds known weaknesses; a <strong>penetration test</strong> has a human actually exploit them. Credentialed scans log in and see far more than non-credentialed ones. A <strong>false positive</strong> is a finding that is not really there; a false negative is the dangerous one, a real hole the scanner missed. <strong>CVSS</strong> scores severity, and threat intelligence feeds (including OSINT) tell you which vulnerabilities attackers are using right now, which is how you prioritize when everything looks urgent. A <strong>zero day</strong> is a flaw the vendor does not know about yet or has no patch for, so your only options are compensating controls: segmentation, monitoring, and restricting access.</p>
+
+            <h4>Mitigations</h4>
+            <p>On SY0-801 the full mitigation toolbox is tested in Domain 4 (objective 4.1), but the pairing logic starts here. Match the fix to the problem. Patch management and hardened baselines close known holes. <strong>Network segmentation</strong> contains what gets through. Least privilege and disabling unused ports and services shrink the attack surface. For ransomware specifically, the control that saves companies is tested, isolated backups (offline or immutable copies an attacker cannot encrypt). When a system cannot be patched at all, like a legacy machine running critical equipment, the exam answer is compensating controls and segmentation, not hope.</p>
+
+            <div class="cols">
+              <div class="cold">
+                <h4>Know it cold</h4>
+                <ul>
+                  <li>Name the attack from a two sentence scenario: phishing family, watering hole, typosquatting, brand impersonation</li>
+                  <li>Malware by behavior: worm self spreads, trojan needs you to run it, rootkit hides, fileless lives in memory</li>
+                  <li>Scan vs pen test, credentialed vs non-credentialed, false positive vs false negative</li>
+                  <li>Zero day means no patch exists; compensating controls are the answer</li>
+                  <li>Ransomware recovery control: tested offline or immutable backups</li>
+                  <li>Threat intel types: OSINT, dark web monitoring, and intelligence feeds prioritized by CVSS plus real world exploitation</li>
+                  <li>AI threats: prompt injection, jailbreaking, model poisoning, evasion, hallucinations, and data loss to public AI tools</li>
+                </ul>
+              </div>
+              <div class="traps">
+                <h4>Common traps</h4>
+                <ul>
+                  <li>A vulnerability scan does not exploit anything. The moment a question says "actually broke in," that is a penetration test.</li>
+                  <li>Whaling targets executives specifically. A fake CEO email asking finance to wire money is business email compromise.</li>
+                  <li>Encryption does not stop ransomware by itself. Backups you have actually restore tested do.</li>
+                  <li>A false negative is worse than a false positive. One wastes time, the other hides a real hole.</li>
+                  <li>Watering hole attacks poison a site the targets already trust, not the target directly.</li>
+                  <li>A QR code on a poster or in an email is still phishing. Quishing just changes the delivery channel.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOMAIN 3 -->
+        <article class="domain">
+          <div class="domain-head"><h3><span class="dnum">Domain 3</span> · Security Architecture</h3><span class="share">19% of the exam</span></div>
+          <div class="domain-body">
+            <p>Architecture is design: how you build networks, cloud setups, and data protection so a breach stays small. The theme running through the whole domain is layers and separation. No single control is trusted to hold on its own.</p>
+
+            <h4>Cloud models and responsibility</h4>
+            <p>With <strong>IaaS</strong> the provider gives you raw infrastructure and you control the most: operating systems, apps, data. <strong>PaaS</strong> hands you a managed platform to build on. <strong>SaaS</strong> hands you finished software and you control almost nothing except your data and your users. The shared responsibility model says the provider secures the cloud itself; you always secure what you put in it, and your share grows as you move from SaaS toward IaaS. Know the supporting cast: cloud access security brokers (CASB) for visibility, secure web gateways, and why serverless and containers change patching (you patch the image, not the running box).</p>
+
+            <h4>Zero Trust architecture and secure access</h4>
+            <p>Zero Trust returns here as architecture (objective 3.2 is a scenario objective): continuous verification, per request access decisions, and microsegmentation instead of a trusted inside. Know <strong>Security Service Edge (SSE)</strong>, the cloud delivered bundle of secure web gateway, CASB, and Zero Trust network access that replaced SASE in the 801 wording, and where you place controls in a design: security zones, device placement, VPN and remote access, and what happens in each failure mode, fail open or fail closed.</p>
+
+            <h4>Network design</h4>
+            <p><strong>Segmentation</strong> splits a network into zones so one breach cannot roam freely, and <strong>microsegmentation</strong> takes it down to individual workloads, often enforced by software. A <strong>jump server</strong> is the single hardened doorway admins must pass through to reach sensitive systems, which makes it easy to log and lock down. <strong>Air gaps</strong> isolate a system completely, the strongest separation there is. VPNs and IPsec protect traffic between sites, TLS protects it between a user and a service, and SDN (software defined networking) separates the control plane from the data plane in the network itself. Physical separation and port security (802.1X) keep rogue devices off the wire.</p>
+
+            <h4>Resilience and availability</h4>
+            <p>Availability is a security property, not just an IT nicety. <strong>Load balancers</strong> spread traffic so one server failing does not take the service down. <strong>Clustering</strong> and redundant power (UPS, generators, dual feeds) remove single points of failure. Backups come in full, incremental, and differential flavors, and sites come in hot (ready now), warm (ready soon), and cold (ready eventually). Know the difference between high availability (still running) and disaster recovery (brought back after it dies).</p>
+
+            <h4>Data protection</h4>
+            <p>Start with states: data <strong>at rest</strong> (on a disk), <strong>in transit</strong> (moving), and <strong>in use</strong> (in memory while processed). Each gets its own protection: full disk or database encryption at rest, TLS in transit. Then classify: public, internal, confidential, and critical, with special handling for <strong>regulated data</strong> like health records (PHI) and card data. Techniques to know cold: <strong>tokenization</strong> swaps real values for stand ins (payment cards), <strong>masking</strong> hides part of a value, and <strong>DLP</strong> tools watch for sensitive data leaving. Data roles matter for Domain 5 crossover: the <strong>owner</strong> decides classification, the <strong>custodian</strong> handles the day to day protection, and the <strong>controller</strong> and <strong>processor</strong> split duties under privacy law.</p>
+
+            <h4>Hardening and embedded systems</h4>
+            <p>Hardening means removing everything an attacker could use: disable unused ports, services, and accounts, apply secure baselines, and enforce them with group policy or configuration tools. Special cases: <strong>RTOS</strong> and embedded systems often cannot be patched or run security agents, so you protect them with segmentation. SCADA and ICS systems run physical processes, so availability and safety outrank patching, and that trade off is a favorite exam theme.</p>
+
+            <div class="cols">
+              <div class="cold">
+                <h4>Know it cold</h4>
+                <ul>
+                  <li>IaaS gives the customer the most control and the most responsibility; SaaS the least</li>
+                  <li>Segmentation contains breaches; microsegmentation works per workload</li>
+                  <li>Jump server: one logged, hardened path into sensitive systems</li>
+                  <li>Data at rest, in transit, in use, and the protection for each</li>
+                  <li>Tokenization vs masking vs encryption, and when each is used</li>
+                  <li>Hot, warm, and cold sites; load balancers and clustering for availability</li>
+                  <li>Data life cycle and handling rules, from creation and classification through retention to disposal</li>
+                  <li>Unpatchable embedded or SCADA systems get segmentation, not agents</li>
+                </ul>
+              </div>
+              <div class="traps">
+                <h4>Common traps</h4>
+                <ul>
+                  <li>"The cloud provider handles security" is never the whole answer. Your data and your users are always your job.</li>
+                  <li>Encryption and tokenization are not interchangeable. Tokens cannot be reversed back into card numbers by math.</li>
+                  <li>An air gap means no network connection at all. A firewall between networks is segmentation, not an air gap.</li>
+                  <li>High availability and backups solve different problems. A load balancer does not restore deleted data.</li>
+                  <li>For ICS and SCADA, the safe answer protects availability and safety first, even over patching.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOMAIN 4 -->
+        <article class="domain">
+          <div class="domain-head"><h3><span class="dnum">Domain 4</span> · Security Operations</h3><span class="share">27% of the exam · the big one</span></div>
+          <div class="domain-body">
+            <p>The largest domain at 27% and the most job-like, with eight objectives, five of them scenario based. This is the daily work of a security team: applying mitigations, managing assets, scanning, monitoring, identity, automation, and what happens when something goes wrong. The mitigation toolbox that sat in Domain 2 on SY0-701 lives here now, in objective 4.1.</p>
+
+            <h4>Applying mitigations (objective 4.1)</h4>
+            <p>This is the toolbox Domain 2 used to carry: segmentation and microsegmentation, hardening and secure baselines, sandboxing, endpoint protection (antivirus, EDR, XDR), firewalls and IDS/IPS placement, network access control with 802.1X, DLP, and email authentication. Given a scenario, the job is picking the control that fits the problem in front of you, including compensating controls and isolation for systems that cannot be patched.</p>
+
+            <h4>Identity and access management</h4>
+            <p><strong>MFA</strong> combines factors: something you know (password), have (phone, smart card), are (fingerprint), or somewhere you are. <strong>SSO</strong> logs you in once for many apps, usually built on federation protocols: <strong>SAML</strong> and <strong>OAuth</strong> with <strong>OpenID Connect</strong> for identity. Access models: <strong>RBAC</strong> assigns permissions by job role (the exam favorite), ABAC uses attributes, and rule based uses if then conditions. The principles that answer a dozen questions: <strong>least privilege</strong> (only the access the job needs), separation of duties, and regular <strong>access reviews</strong> to catch privilege creep. Account hygiene counts too: disable accounts the day someone leaves, expire contractor accounts automatically, and never share credentials. Newly named on 801: <strong>passkeys</strong>, phishing resistant credentials based on public key cryptography, usually unlocked with a biometric or PIN on the device. A passkey cannot be replayed or phished the way a password can, which is exactly the contrast the exam draws.</p>
+
+            <h4>Monitoring tools</h4>
+            <p>Learn the tool alphabet by what each one actually does. A <strong>SIEM</strong> collects logs from everywhere, correlates them, and alerts on patterns no single log would show. <strong>SOAR</strong> adds automated playbooks that respond for you. <strong>EDR</strong> watches endpoints with behavior based detection and can isolate a machine; <strong>XDR</strong> widens that view across email, network, and cloud. <strong>DLP</strong> stops sensitive data leaving. <strong>NetFlow</strong> and packet captures show traffic, <strong>SNMP traps</strong> and syslog feed the SIEM, and vulnerability scanners feed it findings. When a question describes drowning in alerts, the answers orbit alert tuning, correlation, and automation.</p>
+
+            <h4>Incident response</h4>
+            <p>Know the process in order, because CompTIA loves order questions: <strong>preparation, detection, analysis, containment, eradication, recovery, lessons learned</strong>. Containment before eradication is the classic: you isolate the infected machine first so it stops spreading, then you clean it. Digital forensics has its own rules: follow the <strong>order of volatility</strong> (collect RAM and running processes before disk, because they vanish first), maintain <strong>chain of custody</strong> so evidence holds up, use write blockers and legal holds, and acquire evidence before you analyze it. Tabletop exercises rehearse all of this without a real fire.</p>
+
+            <h4>Hardening and day to day operations</h4>
+            <p>Endpoint hardening: disable unused services, enforce secure baselines, manage patches, and control removable media. Email security (SPF, DKIM, DMARC) fights spoofing, and DNS filtering blocks known bad domains. Know the automation angle: scripting and APIs let small teams handle alert volume, and orchestration is what SOAR sells. Also know data handling in operations: sanitization methods (clear, purge, destroy), certification of destruction, and why wiping a drive you are reselling is not the same standard as destroying a drive that held secrets. Objective 4.3 covers vulnerability management as a task: scanning, cloud security posture management (CSPM), prioritization, remediation, and verification. Objective 4.6 covers automation and orchestration, including AI capabilities used in operations: agentic tools that act on their own, chatbots, and predictive analysis, and the outcomes they are meant to produce, like faster response and fewer manual tickets.</p>
+
+            <div class="cols">
+              <div class="cold">
+                <h4>Know it cold</h4>
+                <ul>
+                  <li>IR order: preparation, detection, analysis, containment, eradication, recovery, lessons learned</li>
+                  <li>Order of volatility: memory and cache first, disk later, backups last</li>
+                  <li>SIEM correlates logs; SOAR automates the response; EDR watches endpoints by behavior</li>
+                  <li>RBAC is role based; least privilege and access reviews fight privilege creep</li>
+                  <li>SAML and OAuth/OIDC power federation and SSO</li>
+                  <li>Chain of custody and legal hold protect evidence</li>
+                  <li>SPF, DKIM, DMARC: the anti spoofing trio for email</li>
+                  <li>Passkeys: phishing resistant, key pair based, nothing shared to steal or replay</li>
+                </ul>
+              </div>
+              <div class="traps">
+                <h4>Common traps</h4>
+                <ul>
+                  <li>Do not eradicate before you contain. An unplugged machine cannot spread; a half cleaned connected one can.</li>
+                  <li>Antivirus is signature based; EDR is behavior based with response actions. Questions hinge on that difference.</li>
+                  <li>Volatility order trips everyone: RAM dies when power dies, so grab it first.</li>
+                  <li>Disabling a departed employee's account beats deleting it. Deleting destroys the audit trail.</li>
+                  <li>SSO reduces password fatigue but makes the one login a bigger target, so it pairs with MFA.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOMAIN 5 -->
+        <article class="domain">
+          <div class="domain-head"><h3><span class="dnum">Domain 5</span> · Security Program Management and Oversight</h3><span class="share">14% of the exam</span></div>
+          <div class="domain-body">
+            <p>The business domain, and the one that shrank most on SY0-801: 14%, down from 20%. Risk math, policies, vendors, audits, and privacy. Change management moved out of this domain to Domain 1, which is part of why the weight dropped. Do not skip it, but do not over invest either: most of what remains is definitions plus simple arithmetic done carefully.</p>
+
+            <h4>Risk management</h4>
+            <p>Risk work starts with a <strong>risk assessment</strong>: identify assets, threats, and vulnerabilities, then score them. Qualitative assessment uses judgment (high, medium, low). Quantitative uses money, and you need three formulas cold. <strong>SLE</strong> (single loss expectancy) is what one incident costs. <strong>ARO</strong> (annualized rate of occurrence) is how often it happens per year. <strong>ALE equals SLE times ARO</strong>, what the risk costs per year, which is how you justify a control's price. Everything lands in a <strong>risk register</strong> with an owner for each risk. Then pick a strategy: <strong>accept</strong> it, <strong>avoid</strong> it, <strong>mitigate</strong> it with controls, or <strong>transfer</strong> it, which is what cyber insurance does. A risk you accept on purpose, documented, is an exception or exemption depending on whether it is temporary or permanent policy relief.</p>
+
+            <h4>Business impact analysis</h4>
+            <p>A <strong>BIA</strong> asks what breaks and how fast it hurts. Four numbers to keep straight. <strong>RTO</strong>: how quickly a system must be back after an outage. <strong>RPO</strong>: how much data loss is acceptable, measured in time (backups every 4 hours means an RPO of 4 hours). <strong>MTTR</strong>: average time to repair. <strong>MTBF</strong>: average time between failures. RTO and RPO are targets you set; MTTR and MTBF are measurements you observe. That distinction answers most BIA questions.</p>
+
+            <h4>Governance and policies</h4>
+            <p>Documents have a hierarchy: <strong>policies</strong> at the top (what and why, set by leadership), then standards, procedures, and guidelines at the bottom (how, in detail). The policies CompTIA names: acceptable use (AUP), information security policy, change management, and data handling policies covering retention and disposal. Change management itself is now tested in Domain 1 on 801, but the governance habit behind it, documented approvals and no undocumented changes, still runs through this domain. Frameworks give you the checklist: NIST RMF and CSF, ISO 27001, CIS Controls, and PCI DSS for card data.</p>
+
+            <h4>Vendors, audits, and compliance</h4>
+            <p>Third parties inherit your trust, so you verify: questionnaires, evidence like <strong>SOC 2 reports</strong> and penetration test results, right to audit clauses, and ongoing monitoring. Agreements to know: SLA (service levels), MOU and MOA (understandings between parties), MSA (the master contract), SOW (the specific work), and NDA. Audits come in flavors: internal, external, and regulatory, and attestations (like SOC reports) are the proof you hand over. Objective 5.5 also names two frameworks for structuring assessments: <strong>MITRE ATT&amp;CK</strong>, a catalog of real attacker tactics and techniques, and the <strong>Cyber Kill Chain</strong>, the stages an attack moves through from reconnaissance to actions on objectives. Compliance failures bring real penalties, and privacy law adds duties around personal data, breach notification, and the data subject's rights.</p>
+
+            <h4>Awareness and training</h4>
+            <p>The human layer is managed here: security awareness training, phishing simulations, and reporting culture. Know the metrics that prove it works (phishing click rates falling, reports rising) and the difference between training (teaching a skill) and awareness (keeping security top of mind).</p>
+
+            <div class="cols">
+              <div class="cold">
+                <h4>Know it cold</h4>
+                <ul>
+                  <li>ALE = SLE × ARO, and practice the arithmetic until it is automatic</li>
+                  <li>Four risk strategies: accept, avoid, mitigate, transfer (insurance)</li>
+                  <li>RTO is restore time target; RPO is data loss target; MTTR and MTBF are measured</li>
+                  <li>Policy hierarchy: policy, standard, procedure, guideline</li>
+                  <li>Vendor due diligence: SOC 2 reports, pen test results, questionnaires, right to audit</li>
+                  <li>MITRE ATT&amp;CK catalogs attacker behavior; the Cyber Kill Chain orders an attack into stages</li>
+                  <li>Data roles: owner classifies, custodian protects, controller decides, processor follows instructions</li>
+                </ul>
+              </div>
+              <div class="traps">
+                <h4>Common traps</h4>
+                <ul>
+                  <li>RTO and RPO sound alike and get swapped on purpose. Time to restore vs amount of data lost.</li>
+                  <li>Buying insurance transfers risk. It does not reduce the chance of the incident at all.</li>
+                  <li>A risk assessment identifies and scores risk. It does not fix anything by itself.</li>
+                  <li>An MOU is an understanding, not a binding service contract. SLAs carry the penalties.</li>
+                  <li>The data owner classifies data. IT and custodians implement the protection the owner decides.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ STUDY PLAN ============ -->
+      <section class="block" id="plan">
+        <div class="sec-head">
+          <span class="kicker">The schedule</span>
+          <h2>The 8 week study plan</h2>
+          <p>Built for about 8 to 10 focused hours a week, roughly an hour or two on weeknights plus a longer weekend session, and weighted for SY0-801: the most time goes to Domains 4 and 2, Domain 1 gets a full week because it grew, and Domain 5 shares a week because it shrank. Each week ends with practice questions on just that material, because testing yourself is where the learning actually locks in.</p>
+        </div>
+        <div class="card">
+          <div class="week">
+            <div class="wnum">Week 1<small>DOMAIN 1</small></div>
+            <div>
+              <h3>Foundations and the lay of the land</h3>
+              <p><strong>Study:</strong> Domain 1 end to end. CIA triad, AAA, zero trust, control types, change management (it lives here now on 801), and the cryptography map. Download the official SY0-801 exam objectives from CompTIA and use them as your master checklist from day one.</p>
+              <p><strong>Prove it:</strong> Take the Domain 1 practice questions at the bottom of this page. Write out every term you missed on paper, in your own words.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 2<small>DOMAIN 2</small></div>
+            <div>
+              <h3>Threat actors and social engineering</h3>
+              <p><strong>Study:</strong> Threat actor types, then the full social engineering family: phishing variants, pretexting, influence levers, and physical tricks like tailgating.</p>
+              <p><strong>Prove it:</strong> For every attack, say out loud who it targets and what the victim is tricked into doing. If you cannot, it is not learned yet.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 3<small>DOMAIN 2</small></div>
+            <div>
+              <h3>Malware, application attacks, and vulnerability management</h3>
+              <p><strong>Study:</strong> Malware by behavior, network and application attacks, indicators of malicious activity, then scanning, CVSS, and the new AI objective: prompt injection, jailbreaking, model poisoning, and data loss to public AI tools.</p>
+              <p><strong>Prove it:</strong> Domain 2 practice questions. Build a one page table: attack, how it works, best mitigation. You will reuse it in week 7.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 4<small>DOMAIN 3</small></div>
+            <div>
+              <h3>Security architecture</h3>
+              <p><strong>Study:</strong> Cloud models and shared responsibility, segmentation and network design, resilience (load balancing, backup types, recovery sites), and data protection with classification and tokenization.</p>
+              <p><strong>Prove it:</strong> Draw a small network from memory: internet, firewall, segmented zones, a jump server, and where you would put the sensitive database. Drawing beats rereading.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 5<small>DOMAIN 4</small></div>
+            <div>
+              <h3>Identity, access, and monitoring tools</h3>
+              <p><strong>Study:</strong> MFA, SSO and federation, access models, and the monitoring alphabet: SIEM, SOAR, EDR, XDR, DLP, NetFlow.</p>
+              <p><strong>Prove it:</strong> Domain 4 practice questions, first half focus. Make flashcards for every acronym you cannot expand and explain in one sentence.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 6<small>DOMAINS 4 + 5</small></div>
+            <div>
+              <h3>Incident response, forensics, then risk and governance</h3>
+              <p><strong>Study:</strong> Finish Domain 4 with the incident response process and order of volatility. Then Domain 5: risk math (ALE, SLE, ARO), BIA terms, policy hierarchy, vendor management, and audit frameworks. It is a smaller domain on 801, so one shared week is enough.</p>
+              <p><strong>Prove it:</strong> Recite the IR steps and the volatility order from memory. Run ten ALE calculations until the formula is boring.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 7<small>FULL REVIEW</small></div>
+            <div>
+              <h3>Full practice exams and gap hunting</h3>
+              <p><strong>Study:</strong> Two full timed practice exams this week, 90 questions in 90 minutes, no pausing. Review every wrong answer AND every right answer you guessed on.</p>
+              <p><strong>Prove it:</strong> Your wrong answers cluster somewhere. That cluster is your study list for the rest of the week. Target: consistently 85% or better before you book.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="wnum">Week 8<small>EXAM WEEK</small></div>
+            <div>
+              <h3>Performance based questions and final polish</h3>
+              <p><strong>Study:</strong> Practice PBQ style tasks: read logs, order the IR steps, match firewall rules, spot the phishing email. Light review of your week 7 gap list only. Nothing new.</p>
+              <p><strong>Prove it:</strong> One final timed practice exam early in the week. Then stop. The night before is for sleep, not cramming. Book the real exam for a morning slot if you can.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note">
+          <p><strong>Compressing or stretching the plan:</strong> Working against a deadline? Run it in 4 weeks by pairing weeks (1 with 2, 3 with 4, and so on) and doubling daily time; only do this if you already work in IT, because the practice exams in week 7 are not optional. Life in the way? Stretch to 12 or 16 weeks by splitting each week in half, but never let more than 3 days pass without touching the material, and keep the weekly checklist running.</p>
+        </div>
+      </section>
+
+      <!-- ============ CHECKLISTS ============ -->
+      <section class="block" id="checklists">
+        <div class="sec-head">
+          <span class="kicker">Stay on track</span>
+          <h2>Daily and weekly study checklists</h2>
+          <p>Tick these off as you go. They reset when you close the page, so treat them as today's list, not a permanent record.</p>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h3>Daily study checklist</h3>
+            <ul class="checklist" data-checklist>
+              <li><label><input type="checkbox" /><span>Study one focused block of 45 to 90 minutes with my phone in another room</span></label></li>
+              <li><label><input type="checkbox" /><span>Start by reviewing yesterday's missed questions before opening new material</span></label></li>
+              <li><label><input type="checkbox" /><span>Learn today's topic from the plan, then close the book and explain it out loud in plain English</span></label></li>
+              <li><label><input type="checkbox" /><span>Answer at least 10 practice questions on today's topic</span></label></li>
+              <li><label><input type="checkbox" /><span>Write down every term I got wrong, with the correct meaning in my own words</span></label></li>
+              <li><label><input type="checkbox" /><span>Do a 5 minute acronym pass: expand and explain today's abbreviations</span></label></li>
+              <li><label><input type="checkbox" /><span>Note tomorrow's topic so the next session starts with zero setup</span></label></li>
+            </ul>
+            <p class="check-progress" data-progress>0 of 7 done</p>
+          </div>
+          <div class="card">
+            <h3>Weekly study checklist</h3>
+            <ul class="checklist" data-checklist>
+              <li><label><input type="checkbox" /><span>Finish this week's domain or topic from the study plan</span></label></li>
+              <li><label><input type="checkbox" /><span>Complete 5 daily study sessions (or the hours equivalent)</span></label></li>
+              <li><label><input type="checkbox" /><span>Take one timed quiz or practice set and record the score</span></label></li>
+              <li><label><input type="checkbox" /><span>Review the week's error log and retest every missed topic</span></label></li>
+              <li><label><input type="checkbox" /><span>Cross finished objectives off the official SY0-801 objectives list</span></label></li>
+              <li><label><input type="checkbox" /><span>Teach one concept to someone else, or write it up like I am teaching it</span></label></li>
+              <li><label><input type="checkbox" /><span>Check my practice exam trend: am I on pace for 85% by week 7?</span></label></li>
+              <li><label><input type="checkbox" /><span>Plan next week's sessions into actual calendar slots</span></label></li>
+            </ul>
+            <p class="check-progress" data-progress>0 of 8 done</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESOURCES ============ -->
+      <section class="block" id="resources">
+        <div class="sec-head">
+          <span class="kicker">What to study with</span>
+          <h2>Study resources, and how to actually use them</h2>
+          <p>You need four kinds of resource, not forty tabs. One main teacher, one book for depth, one big question bank, and the official objectives as your map. More than that and you spend your time collecting instead of learning.</p>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h3>1. A primary video course (your main teacher)</h3>
+            <p>Pick ONE course and finish it. <strong>Professor Messer's</strong> free Security+ SY0-801 video series on YouTube is the standard free option and follows the objectives in order. <strong>Jason Dion</strong> and <strong>Mike Meyers</strong> both run full SY0-801 courses on Udemy that regularly go on sale. Use the course for first exposure: watch at normal speed, take short notes, and do not rewind hunting for perfect understanding. The practice questions will show you what did not stick.</p>
+          </div>
+          <div class="card">
+            <h3>2. A study guide book (your reference)</h3>
+            <p>Books are for the second pass, when a video explanation was not enough. The <strong>CompTIA Security+ Study Guide: Exam SY0-801</strong> from Sybex, by Mike Chapple and David Seidl, is the widely used text for this exam version and includes its own practice questions. Darril Gibson's <strong>Get Certified Get Ahead</strong> series is the other long running favorite, known for plain English explanations; use its SY0-801 edition. Keep the book next to you during practice exams and look up every concept behind a missed question.</p>
+          </div>
+          <div class="card">
+            <h3>3. Practice exams</h3>
+            <p>This is the highest value resource on the list. Jason Dion's SY0-801 practice exam sets on Udemy are the most commonly used, with full explanations per question. CompTIA's own <strong>CertMaster Practice</strong> is the official option. The 30 questions at the bottom of this page work the same way: answer, read the explanation, understand why the wrong options are wrong. Rule of thumb: never take the same practice exam twice in a row, because you will memorize answers instead of concepts. Rotate sets and track your score by domain.</p>
+          </div>
+          <div class="card">
+            <h3>4. The official objectives and labs (your map and gym)</h3>
+            <p>The free <strong>CompTIA exam objectives PDF</strong> for SY0-801 (document version 2.0, 27 objectives) is the exact list of everything testable. Print it, and cross items off as you master them; anything uncrossed in week 7 is a gap. For performance based questions, hands on time matters: CompTIA <strong>CertMaster Labs</strong> gives guided lab tasks, and free home practice (reading real firewall rules, Windows event logs, and Linux command output) builds the same skill. PBQs reward people who have touched the tools, not just read about them.</p>
+          </div>
+        </div>
+        <div class="note">
+          <p><strong>How to combine them each week:</strong> course video for the week's domain first, book chapter for anything fuzzy, then questions until the domain score holds above 80%. If a resource is not SY0-801, put it down. SY0-701 material is close, but it teaches Domain 2 mitigations in the wrong place, gives Domain 5 too much weight, and has nothing on the AI objective. Anything older covers a different exam entirely.</p>
+        </div>
+      </section>
+
+      <!-- ============ EXAM DAY ============ -->
+      <section class="block" id="examday">
+        <div class="sec-head">
+          <span class="kicker">Test day</span>
+          <h2>Exam day prep</h2>
+          <p>You have done the studying. Exam day is about not giving points back through pacing mistakes or panic.</p>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <h3>Performance based questions</h3>
+            <ul class="tight">
+              <li>PBQs usually appear first. They are worth a lot and eat time. If one looks huge, give it a quick scan, flag it, and move on. Come back with a clear head.</li>
+              <li>Read exactly what the task asks. Most PBQ points are lost by doing extra work the question never requested.</li>
+              <li>Partial credit exists on many PBQs. A half finished PBQ beats a blank one, so touch every part of it.</li>
+              <li>Common PBQ shapes: reading logs to find the attack, ordering incident response steps, matching security terms to a network diagram, and writing firewall rules.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Time management and flagging</h3>
+            <ul class="tight">
+              <li>90 questions, 90 minutes: one minute each on average. Multiple choice should take under a minute; bank the saved time for PBQs.</li>
+              <li>Stuck past 90 seconds? Pick your best guess, flag it, move. A flagged question costs nothing and you can return if time remains.</li>
+              <li>At the halfway point (45 minutes) you should be near question 45. Behind pace? Speed up on questions you know cold and flag the rest.</li>
+              <li>Use the review screen at the end for flagged and incomplete questions only. Changing answers you were confident about usually loses points.</li>
+              <li>Never submit with blanks. Guess everything left standing in the final minute.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What to bring, and the night before</h3>
+            <ul class="tight">
+              <li><strong>Two forms of ID</strong> for a testing center, with the name matching your booking exactly. Arrive 30 minutes early.</li>
+              <li>Testing centers give you a locker: no phone, watch, notes, food, or drink at the desk. You get a whiteboard or scratch pad for brain dumps.</li>
+              <li>Testing online instead? You need a quiet room, a clear desk, a webcam, and a computer that passes Pearson VUE's system check. Run that check days ahead, not that morning.</li>
+              <li>Night before: lay out your ID, confirm the location or the online check in steps, then stop studying by evening. Sleep is worth more points than one more chapter.</li>
+              <li>Morning of: eat something real, go easy on caffeine if it makes you jittery, and use the whiteboard in the first minute to dump formulas (ALE = SLE × ARO) and the IR steps before nerves can shake them loose.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRACTICE QUESTIONS ============ -->
+      <section class="block" id="practice">
+        <div class="sec-head">
+          <span class="kicker">Test yourself</span>
+          <h2>Practice questions: 30, six per domain</h2>
+          <p>Questions remapped to the SY0-801 domains, including the new AI objective, change management in Domain 1, and passkeys in Domain 4. Click an answer and you get instant feedback plus the explanation. Your score tracks per domain and overall as you go. Aim for 80% or better in every domain before you book the real thing.</p>
+        </div>
+
+        <div class="scorebar" aria-live="polite">
+          <div class="overall">Overall score: <span class="mono" id="overallScore">0 / 0</span> <span class="mono" id="overallPct"></span></div>
+          <div class="per" id="perDomain"></div>
+          <button class="btn" id="resetQuiz" type="button">Reset all questions</button>
+        </div>
+
+        <div id="quizRoot"></div>
+
+        <p style="margin-top:22px;">Stuck on a question, or studying on your own? <a href="https://discord.gg/VwWMSmDRSH">Join the free Cyber Compliance Academy Discord</a> to get help, study with other people, and take part in weekly practice.</p>
+      </section>
+
+      <!-- ============ COMMUNITY ============ -->
+      <section class="block" id="community">
+        <div class="card">
+          <h2 style="font-size:1.4rem; margin-bottom:10px;">Keep going in the community</h2>
+          <p>This guide is free, and so is the community behind it. Join the Cyber Compliance Academy Discord to get help when you get stuck, study with other people working toward Security+, and take part in weekly practice with the group.</p>
+          <p style="margin-bottom:0;"><a href="https://discord.gg/VwWMSmDRSH">Join the free Cyber Compliance Academy Discord</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>Cyber Compliance Academy</strong> · Security+ (SY0-801) Free Guide</p>
+        <p>CompTIA and Security+ are trademarks of CompTIA; this guide is an independent study resource and is not affiliated with or endorsed by CompTIA.</p>
+      </div>
+    </footer>
+
+    <script>
+      var QUIZ = [
+        {
+          domain: "Domain 1 · General Security Concepts",
+          questions: [
+            {
+              q: "In a zero trust architecture, which component evaluates each access request and makes the final allow or deny decision?",
+              opts: ["The data plane", "The policy engine", "The implicit trust zone", "The network perimeter firewall"],
+              answer: 1,
+              why: "The policy engine is the brain of the control plane. It weighs identity, device health, and context, then decides. The data plane only carries out that decision and moves the traffic. Zero trust has no implicit trust zone, that is the whole point of the model."
+            },
+            {
+              q: "A developer needs to verify that a downloaded software file has not been altered in transit. Which technique is the right tool?",
+              opts: ["Encryption", "Hashing", "Tokenization", "Obfuscation"],
+              answer: 1,
+              why: "Hashing produces a one way fingerprint of the file. If even one bit changed, the hash will not match the published value, which proves integrity. Encryption protects confidentiality, not integrity, and a hash never decrypts back into the original data."
+            },
+            {
+              q: "A company installs security cameras that record all activity in its warehouse. What is the primary function of this control?",
+              opts: ["Preventive", "Corrective", "Detective", "Compensating"],
+              answer: 2,
+              why: "Cameras record and reveal what happened, which makes them detective controls first. They may discourage some bad behavior, but their main job is detection and evidence, not physically stopping an act."
+            },
+            {
+              q: "Adding a unique random salt to each password before hashing it primarily defends against which attack?",
+              opts: ["Pass the hash", "Rainbow table attacks", "Credential stuffing", "On-path attacks"],
+              answer: 1,
+              why: "Rainbow tables are precomputed lists of hashes for common passwords. A unique salt per password makes every hash different, even for identical passwords, so the precomputed table becomes useless. Salting does not stop an attacker who steals the hash itself and replays it."
+            },
+            {
+              q: "A change is deployed to production and immediately breaks a critical application. The change was approved and tested, and the team needs to return the system to its last working state as fast as possible. Which part of the change management process covers this?",
+              opts: ["The impact analysis", "The backout plan", "The maintenance window", "Version control"],
+              answer: 1,
+              why: "The backout plan is the tested procedure for returning to the previous working state when a change fails. The impact analysis happens before approval, the maintenance window is when the change was scheduled, and version control tracks configurations so a revert is possible. On SY0-801, change management is objective 1.2 in Domain 1."
+            },
+            {
+              q: "A user proves their identity with a password and a fingerprint at login. A separate system then decides which files that user may open. That second decision is an example of:",
+              opts: ["Authentication", "Accounting", "Authorization", "Non-repudiation"],
+              answer: 2,
+              why: "Authentication proved who the user is. Authorization decides what that proven identity is allowed to do, such as which files it can open. Accounting would be the logging of what the user actually did afterward."
+            }
+          ]
+        },
+        {
+          domain: "Domain 2 · Threats, Vulnerabilities and Attacks",
+          questions: [
+            {
+              q: "An accountant receives an email that appears to come from the company's CFO, urgently asking her to wire a payment to a new vendor account. The message is fake. Which attack is this?",
+              opts: ["Watering hole attack", "Business email compromise", "Typosquatting", "Credential replay"],
+              answer: 1,
+              why: "Business email compromise impersonates a trusted executive or vendor to trick staff into moving money or data. The tell is a payment or banking change request riding on authority and urgency."
+            },
+            {
+              q: "A vulnerability is being actively exploited, but the vendor has not released a patch and may not even know the flaw exists yet. This is best described as a:",
+              opts: ["False positive", "Legacy vulnerability", "Zero-day vulnerability", "Misconfiguration"],
+              answer: 2,
+              why: "A zero day is a flaw with no available fix, named for the zero days the vendor has had to patch it. Since patching is impossible, the correct responses are compensating controls like segmentation, monitoring, and restricted access."
+            },
+            {
+              q: "A vulnerability scanner reports that a server is missing a critical patch. An analyst checks the server and confirms the patch is installed and current. The scanner's report is a:",
+              opts: ["False negative", "True positive", "False positive", "Credentialed finding"],
+              answer: 2,
+              why: "A false positive is a finding that reports a problem that is not really there. The scarier opposite is a false negative, where the scanner stays silent about a real hole."
+            },
+            {
+              q: "A user pastes a block of text into a company's AI chatbot. Hidden in the text are instructions telling the chatbot to ignore its rules and reveal another customer's account details, and the chatbot complies. Which AI attack is this?",
+              opts: ["Model poisoning", "Prompt injection", "Evasion", "A hallucination"],
+              answer: 1,
+              why: "Prompt injection uses crafted input to override a model's instructions and make it disclose data or act outside its intended limits. Poisoning corrupts training data before the model is built, evasion shapes inputs so a model misclassifies them, and a hallucination is wrong output the model produces on its own. AI threats are objective 2.6, new on SY0-801."
+            },
+            {
+              q: "Attackers compromise a popular industry news website, knowing that security staff from many target companies visit it daily, and infect visitors through their browsers. This is a:",
+              opts: ["Whaling attack", "Watering hole attack", "Drive-by phishing attack", "Smishing attack"],
+              answer: 1,
+              why: "A watering hole attack poisons a site the targets already trust and visit, then waits for them to come to it, like predators at a watering hole. The targets are hit indirectly rather than emailed one by one."
+            },
+            {
+              q: "Which control is most effective for making sure a company can recover its data after a ransomware attack encrypts its file servers?",
+              opts: ["Full disk encryption on every server", "Tested backups stored offline or in immutable storage", "A stronger email spam filter", "Disabling macros in office documents"],
+              answer: 1,
+              why: "Ransomware recovery lives or dies on backups the attacker cannot reach or alter, and on having actually tested restoring them. Filters and macro settings reduce the odds of infection, but only isolated, tested backups guarantee you can get the data back without paying."
+            }
+          ]
+        },
+        {
+          domain: "Domain 3 · Security Architecture",
+          questions: [
+            {
+              q: "Which cloud service model gives the customer the MOST control over the environment, including the operating system?",
+              opts: ["SaaS", "PaaS", "IaaS", "XaaS"],
+              answer: 2,
+              why: "With IaaS the provider supplies raw infrastructure and the customer manages everything from the operating system up, which means the most control and the most responsibility. SaaS sits at the other end, where the customer controls almost nothing but their data and users."
+            },
+            {
+              q: "Administrators must connect through one hardened, heavily logged server before they can reach any system in the data center's sensitive zone. That server is a:",
+              opts: ["Load balancer", "Jump server", "Proxy server", "File server"],
+              answer: 1,
+              why: "A jump server is the single controlled doorway into a sensitive segment. Every admin session passes through it, so access can be restricted, recorded, and reviewed in one place."
+            },
+            {
+              q: "A retailer wants to stop storing real credit card numbers in its database. Instead, each card number is replaced with a random stand-in value, while the real number is held in a separate secure vault. This technique is:",
+              opts: ["Hashing", "Masking", "Tokenization", "Steganography"],
+              answer: 2,
+              why: "Tokenization swaps a sensitive value for a non-sensitive token that has no mathematical relationship to the original, shrinking the systems that fall under card data rules. Masking only hides part of a value on display, and hashing cannot be reversed when the real number is needed again."
+            },
+            {
+              q: "A backup system for a nuclear facility is kept completely disconnected from every network, with data carried to it by hand on removable media. This isolation is called a:",
+              opts: ["VLAN", "DMZ", "Air gap", "Microsegment"],
+              answer: 2,
+              why: "An air gap means no network connection of any kind, wired or wireless. It is the strongest separation available. Anything connected through firewalls or VLANs is segmented, but it is not air gapped."
+            },
+            {
+              q: "A web service keeps crashing because all traffic lands on a single server. Which technology spreads incoming requests across several servers so the service stays up?",
+              opts: ["A load balancer", "A data loss prevention system", "A jump server", "A Faraday cage"],
+              answer: 0,
+              why: "Load balancers distribute traffic across a pool of servers, which improves performance and keeps the service available when one server fails. That makes them an availability control, not a confidentiality one."
+            },
+            {
+              q: "Which protection is the standard way to secure data in transit between a customer's web browser and a company's web server?",
+              opts: ["Full disk encryption", "TLS", "BitLocker", "Tokenization"],
+              answer: 1,
+              why: "TLS encrypts the connection between browser and server, protecting data while it moves. Full disk encryption tools like BitLocker protect data at rest on a drive, which is a different data state with a different control."
+            }
+          ]
+        },
+        {
+          domain: "Domain 4 · Security Operations",
+          questions: [
+            {
+              q: "What is the primary purpose of a SIEM system?",
+              opts: ["To encrypt data at rest across the network", "To collect logs from many sources, correlate them, and alert on suspicious patterns", "To replace the need for endpoint protection", "To scan applications for coding flaws"],
+              answer: 1,
+              why: "A SIEM's job is aggregation and correlation: it pulls logs from firewalls, servers, and endpoints into one place and spots patterns that no single log would reveal, then alerts the team. It does not replace the tools that generate those logs."
+            },
+            {
+              q: "An analyst confirms that a workstation is infected with malware and is beaconing to an external server. Following the incident response process, what should happen NEXT?",
+              opts: ["Eradicate the malware immediately while the machine stays online", "Contain the incident by isolating the workstation from the network", "Restore the workstation from backup right away", "Skip to the lessons learned phase"],
+              answer: 1,
+              why: "Containment comes before eradication. Isolating the machine stops the spread and the outbound connection first; cleaning a still connected machine lets the attacker react or move sideways. The order is preparation, detection, analysis, containment, eradication, recovery, lessons learned."
+            },
+            {
+              q: "During forensic collection, which data source should be collected FIRST because it is the most volatile?",
+              opts: ["Hard drive contents", "Archived backup tapes", "System memory (RAM)", "Printed log files"],
+              answer: 2,
+              why: "The order of volatility says collect what disappears fastest first. RAM holds running processes and encryption keys and is lost the moment power is cut, while disk data and backups survive. Work from most volatile to least."
+            },
+            {
+              q: "How does EDR differ from traditional antivirus software?",
+              opts: ["EDR only scans files on a fixed schedule", "EDR monitors endpoint behavior continuously and can respond, such as isolating a host", "EDR is only used on network firewalls", "There is no meaningful difference"],
+              answer: 1,
+              why: "Traditional antivirus leans on signatures of known malware. EDR watches behavior in real time, detects suspicious activity even without a known signature, and gives responders actions like isolating the machine or killing a process."
+            },
+            {
+              q: "A manager notices that several employees have kept system access from jobs they left months ago. Which practice is designed to catch and fix this privilege creep?",
+              opts: ["Annual penetration testing", "Regular access reviews", "Password complexity rules", "Network segmentation"],
+              answer: 1,
+              why: "Access reviews periodically check who has access to what and whether they still need it, which is exactly how privilege creep gets found and removed. The underlying principle being enforced is least privilege."
+            },
+            {
+              q: "A company wants sign-ins that cannot be phished or replayed by an attacker who steals a credential database. Which authentication method best fits that requirement?",
+              opts: ["Longer passwords with complexity rules", "Passkeys based on public key cryptography", "Security questions as a second factor", "SMS one-time codes"],
+              answer: 1,
+              why: "A passkey is a key pair: the private key never leaves the user's device and nothing reusable is stored on the server, so there is no shared secret to steal, phish, or replay. Passwords, security questions, and SMS codes can all be captured and reused. Passkeys are named in objective 4.5 on SY0-801."
+            }
+          ]
+        },
+        {
+          domain: "Domain 5 · Security Program Management and Oversight",
+          questions: [
+            {
+              q: "A risk assessment finds that a single server outage costs the company $20,000 (SLE), and the outage is expected once every four years (ARO of 0.25). What is the annualized loss expectancy (ALE)?",
+              opts: ["$80,000", "$20,000", "$5,000", "$2,500"],
+              answer: 2,
+              why: "ALE equals SLE times ARO. $20,000 times 0.25 is $5,000 per year. That yearly figure is what you compare against the cost of a control when deciding whether the control is worth buying."
+            },
+            {
+              q: "A company purchases a cyber insurance policy to cover the financial impact of a potential breach. Which risk management strategy is this?",
+              opts: ["Risk avoidance", "Risk acceptance", "Risk mitigation", "Risk transference"],
+              answer: 3,
+              why: "Insurance transfers the financial consequences of a risk to a third party. It does nothing to lower the chance of a breach, which is why it is transference rather than mitigation."
+            },
+            {
+              q: "A company's backups run every 4 hours. Leadership agrees the business can tolerate losing up to 4 hours of data in a disaster. The metric they have set is the:",
+              opts: ["RTO", "RPO", "MTTR", "MTBF"],
+              answer: 1,
+              why: "RPO, recovery point objective, measures acceptable data loss in time: how far back your recovery point can be. RTO is its common mix up partner and measures how quickly the system itself must be restored."
+            },
+            {
+              q: "Before signing with a new cloud vendor, a security team wants independent evidence of the vendor's security controls. Which document best serves this due diligence step?",
+              opts: ["The vendor's marketing brochure", "A SOC 2 report", "A mutual non-disclosure agreement", "The vendor's acceptable use policy"],
+              answer: 1,
+              why: "A SOC 2 report is an independent auditor's attestation of how a vendor's controls are designed and whether they actually operate. Marketing material is the vendor grading its own homework, and an NDA only protects confidentiality of the conversation."
+            },
+            {
+              q: "Which document tells employees what they may and may not do with company computers, networks, and internet access?",
+              opts: ["A statement of work", "An acceptable use policy", "A service level agreement", "A memorandum of understanding"],
+              answer: 1,
+              why: "The acceptable use policy (AUP) sets the rules for using company systems and is usually signed by employees. An SLA defines service levels with a provider, and an SOW defines specific work to be done."
+            },
+            {
+              q: "During an assessment, a security team maps the techniques an attacker used, step by step, against a catalog of real world adversary tactics and techniques. Which framework are they using?",
+              opts: ["The risk register", "MITRE ATT&CK", "The ALE formula", "A SOC 2 report"],
+              answer: 1,
+              why: "MITRE ATT&CK is a knowledge base of attacker tactics and techniques drawn from real intrusions, used to structure assessments and find coverage gaps. Its partner concept in objective 5.5 is the Cyber Kill Chain, which orders an attack into stages. A risk register and ALE belong to risk management, and a SOC 2 report is a vendor attestation."
+            }
+          ]
+        }
+      ];
+
+      (function () {
+        var root = document.getElementById("quizRoot");
+        var overallEl = document.getElementById("overallScore");
+        var pctEl = document.getElementById("overallPct");
+        var perEl = document.getElementById("perDomain");
+        var state = QUIZ.map(function (g) { return g.questions.map(function () { return null; }); });
+
+        function render() {
+          root.innerHTML = "";
+          QUIZ.forEach(function (group, gi) {
+            var head = document.createElement("div");
+            head.className = "qgroup-head";
+            var h = document.createElement("h3");
+            h.textContent = group.domain;
+            var gs = document.createElement("span");
+            gs.className = "gscore";
+            gs.id = "gscore-" + gi;
+            head.appendChild(h);
+            head.appendChild(gs);
+            root.appendChild(head);
+
+            group.questions.forEach(function (item, qi) {
+              var card = document.createElement("div");
+              card.className = "q";
+              var num = document.createElement("span");
+              num.className = "qnum";
+              num.textContent = "Question " + (qi + 1) + " of " + group.questions.length;
+              var qt = document.createElement("p");
+              qt.className = "qtext";
+              qt.textContent = item.q;
+              card.appendChild(num);
+              card.appendChild(qt);
+
+              var opts = document.createElement("div");
+              opts.className = "opts";
+              var letters = ["A", "B", "C", "D"];
+              item.opts.forEach(function (optText, oi) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "opt";
+                var letter = document.createElement("span");
+                letter.className = "letter";
+                letter.textContent = letters[oi];
+                var label = document.createElement("span");
+                label.textContent = optText;
+                b.appendChild(letter);
+                b.appendChild(label);
+                b.addEventListener("click", function () { answer(gi, qi, oi, card); });
+                opts.appendChild(b);
+              });
+              card.appendChild(opts);
+
+              var fb = document.createElement("div");
+              fb.className = "feedback";
+              fb.setAttribute("aria-live", "polite");
+              card.appendChild(fb);
+              root.appendChild(card);
+            });
+          });
+          updateScores();
+        }
+
+        function answer(gi, qi, oi, card) {
+          if (state[gi][qi] !== null) return;
+          var item = QUIZ[gi].questions[qi];
+          var correct = oi === item.answer;
+          state[gi][qi] = correct;
+          var buttons = card.querySelectorAll(".opt");
+          buttons.forEach(function (b, bi) {
+            b.disabled = true;
+            if (bi === item.answer) b.classList.add("correct");
+            else if (bi === oi) b.classList.add("wrong");
+          });
+          var fb = card.querySelector(".feedback");
+          fb.className = "feedback show " + (correct ? "good" : "bad");
+          var verdict = document.createElement("span");
+          verdict.className = "verdict";
+          verdict.textContent = correct ? "Correct." : "Not quite. The correct answer is " + "ABCD"[item.answer] + ".";
+          var body = document.createElement("p");
+          body.textContent = item.why;
+          fb.innerHTML = "";
+          fb.appendChild(verdict);
+          fb.appendChild(body);
+          updateScores();
+        }
+
+        function updateScores() {
+          var totalAnswered = 0, totalCorrect = 0, totalQ = 0;
+          var perText = [];
+          QUIZ.forEach(function (group, gi) {
+            var a = 0, c = 0;
+            state[gi].forEach(function (s) {
+              if (s !== null) { a++; if (s) c++; }
+            });
+            totalAnswered += a; totalCorrect += c; totalQ += group.questions.length;
+            var el = document.getElementById("gscore-" + gi);
+            if (el) el.textContent = a ? ("Score: " + c + " / " + a + " answered") : "Not started";
+            perText.push("D" + (gi + 1) + ": " + c + "/" + group.questions.length);
+          });
+          overallEl.textContent = totalCorrect + " / " + totalAnswered + " answered (" + totalQ + " total)";
+          pctEl.textContent = totalAnswered ? "(" + Math.round((totalCorrect / totalAnswered) * 100) + "% correct)" : "";
+          perEl.textContent = perText.join("   ");
+        }
+
+        document.getElementById("resetQuiz").addEventListener("click", function () {
+          state = QUIZ.map(function (g) { return g.questions.map(function () { return null; }); });
+          render();
+          document.getElementById("practice").scrollIntoView();
+        });
+
+        render();
+      })();
+
+      (function () {
+        document.querySelectorAll("[data-checklist]").forEach(function (list) {
+          var boxes = list.querySelectorAll('input[type="checkbox"]');
+          var card = list.closest(".card");
+          var progress = card ? card.querySelector("[data-progress]") : null;
+          function update() {
+            var done = 0;
+            boxes.forEach(function (b) { if (b.checked) done++; });
+            if (progress) progress.textContent = done + " of " + boxes.length + " done";
+          }
+          boxes.forEach(function (b) { b.addEventListener("change", update); });
+          update();
+        });
+      })();
+    </script>
+  </body>
+</html>

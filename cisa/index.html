@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>CISA Full Guide | Cyber Compliance Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#08121c; --bg2:#0a1826; --surface:#0d1e31; --surface2:#11273f; --surface3:#16314e;
+  --line:#1f3d59; --line-soft:#173048;
+  --text:#eaf2f9; --muted:#a9c0d4; --faint:#7e97ad;
+  --accent:#2db1fc; --accent-ink:#06283f; --accent-soft:rgba(45,177,252,.13);
+  --mint:#5beaac; --mint-soft:rgba(91,234,172,.12);
+  --warn:#ffb454; --bad:#ff8585; --bad-soft:rgba(255,110,110,.12);
+  --good-soft:rgba(91,234,172,.14);
+  --shadow:0 14px 34px rgba(0,0,0,.35);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.65;
+}
+h1,h2,h3,h4{font-family:"Archivo","Public Sans",sans-serif; line-height:1.18; margin:0; letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px}
+button,[role="button"],select,summary{ min-height:2.25rem; }
+
+/* Top nav */
+.topnav{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topnav .wrap{display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; padding-top:10px; padding-bottom:10px}
+.brandmark{font-family:"Archivo",sans-serif; font-weight:800; font-size:.95rem; margin-right:10px; white-space:nowrap}
+.brandmark span{color:var(--accent)}
+.topnav a.navlink{
+  color:var(--muted); text-decoration:none; font-size:.86rem; font-weight:600;
+  padding:8px 10px; border-radius:8px; min-height:36px; display:inline-flex; align-items:center;
+}
+.topnav a.navlink:hover{color:var(--text); background:var(--surface2)}
+@media (max-width:900px){
+  .topnav{position:static}
+}
+
+/* Hero */
+.hero{padding:52px 0 8px; background:
+  radial-gradient(700px 320px at 85% -60px, var(--accent-soft), transparent 65%),
+  linear-gradient(var(--bg2), var(--bg));}
+.kicker{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,6vw,3.6rem); font-weight:800; max-width:15ch}
+.hero h1 .hl{color:var(--accent)}
+.hero .lede{font-size:1.14rem; color:var(--muted); max-width:62ch; margin-top:16px}
+.hero .lede strong{color:var(--text)}
+.statgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:30px 0 8px}
+.stat{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 16px 13px}
+.stat .num{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.7rem; line-height:1.05}
+.stat .lbl{font-size:.82rem; color:var(--muted); margin-top:5px; line-height:1.4}
+@media (max-width:720px){ .statgrid{grid-template-columns:repeat(2,1fr)} }
+
+/* Free guide box */
+.buybox{
+  margin:26px 0 6px; border:2px dashed var(--accent); border-radius:var(--radius);
+  background:var(--accent-soft); padding:22px 22px 18px;
+}
+.buybox .tag{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; background:var(--accent); color:var(--accent-ink); padding:4px 9px; border-radius:6px; margin-bottom:10px}
+.buybox h2{font-size:1.3rem; margin-bottom:6px}
+.buybox p{color:var(--muted); margin:0; max-width:64ch}
+.buybox p strong{color:var(--text)}
+
+/* Sections */
+section.block{padding:44px 0 6px}
+.sec-head{max-width:70ch}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.1rem); font-weight:800; margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.sec-head p strong{color:var(--text)}
+.rule{height:1px; background:var(--line-soft); margin:40px 0 0}
+
+/* Overview */
+.fee-table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden; margin:18px 0 10px; font-size:.97rem}
+.fee-table th,.fee-table td{padding:12px 16px; text-align:left; border-bottom:1px solid var(--line-soft); vertical-align:top}
+.fee-table th{font-family:"Archivo",sans-serif; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:var(--surface2)}
+.fee-table tr:last-child td{border-bottom:none}
+.fee-table td.amount{font-weight:700; white-space:nowrap}
+.srcnote{font-size:.85rem; color:var(--faint)}
+.twocol{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+@media (max-width:760px){ .twocol{grid-template-columns:1fr} }
+.panel{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:20px}
+.panel h3{font-size:1.06rem; margin-bottom:8px}
+.panel p{color:var(--muted); font-size:.97rem}
+.panel p:last-child{margin-bottom:0}
+.panel ul{margin:6px 0 0; padding-left:20px; color:var(--muted); font-size:.97rem}
+.panel ul li{margin-bottom:6px}
+.panel ul li strong,.panel p strong{color:var(--text)}
+
+/* Domain weight bars */
+.weights{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:20px; margin-top:16px}
+.weights h3{font-size:1.02rem; margin-bottom:14px}
+.wrow{display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center; margin-bottom:13px}
+.wrow:last-child{margin-bottom:2px}
+.wrow .wname{font-size:.94rem; font-weight:600}
+.wrow .wpct{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent)}
+.wbar{grid-column:1 / -1; height:8px; background:var(--surface3); border-radius:99px; overflow:hidden}
+.wbar i{display:block; height:100%; background:var(--accent); border-radius:99px}
+.wbar i.heavy{background:var(--mint)}
+
+/* Domain teaching cards */
+.domain{margin-top:26px; background:var(--surface); border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; box-shadow:var(--shadow)}
+.domain-head{padding:24px 24px 18px; background:linear-gradient(135deg, var(--surface2), var(--surface)); border-bottom:1px solid var(--line-soft)}
+.domain-head .dtag{font-family:"IBM Plex Mono",monospace; font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.domain-head h3{font-size:1.45rem; font-weight:800; margin:8px 0 8px}
+.domain-head p{color:var(--muted); margin:0; max-width:68ch}
+.domain-body{padding:22px 24px 8px}
+.domain-body h4{font-size:.82rem; font-family:"IBM Plex Mono",monospace; font-weight:600; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); margin:20px 0 10px}
+.domain-body h4:first-child{margin-top:0}
+.domain-body p{color:var(--muted); max-width:72ch}
+.domain-body p strong{color:var(--text)}
+.concepts{display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; margin:0 0 6px; padding:0; list-style:none}
+@media (max-width:760px){ .concepts{grid-template-columns:1fr} }
+.concepts li{padding-left:22px; position:relative; color:var(--muted); font-size:.97rem; margin-bottom:8px}
+.concepts li::before{content:""; position:absolute; left:2px; top:.52em; width:8px; height:8px; border-radius:2px; background:var(--accent)}
+.concepts li strong{color:var(--text)}
+.mindset{border:1px solid var(--line); border-left:4px solid var(--mint); background:var(--mint-soft); border-radius:10px; padding:16px 18px; margin:14px 0 20px}
+.mindset .mtag{font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); display:block; margin-bottom:6px}
+.mindset p{margin:0; color:var(--text); font-size:.99rem}
+.trap{font-size:.94rem; color:var(--muted); background:var(--surface2); border:1px solid var(--line-soft); border-radius:10px; padding:14px 16px; margin:0 0 20px}
+.trap strong{color:var(--warn)}
+
+/* Strategy cards */
+.strat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+@media (max-width:760px){ .strat-grid{grid-template-columns:1fr} }
+.strat{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:20px}
+.strat .sword{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.35rem; color:var(--accent)}
+.strat h3{font-size:1.02rem; margin:6px 0 8px}
+.strat p{color:var(--muted); font-size:.96rem; margin:0}
+
+/* Study plan */
+.weeks{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+@media (max-width:760px){ .weeks{grid-template-columns:1fr} }
+.week{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:18px 20px}
+.week .wnum{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.week h3{font-size:1.05rem; margin:6px 0 7px}
+.week p{color:var(--muted); font-size:.95rem; margin:0 0 8px}
+.week p:last-child{margin-bottom:0}
+.week .pace{font-size:.88rem; color:var(--faint)}
+.week .pace strong{color:var(--muted)}
+.week.final{border-color:var(--accent); background:var(--accent-soft)}
+.week.final p{color:var(--text)}
+
+/* Checklists */
+.check-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+@media (max-width:760px){ .check-grid{grid-template-columns:1fr} }
+.checkcard{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:20px}
+.checkcard h3{font-size:1.08rem; margin-bottom:4px}
+.checkcard .sub{color:var(--faint); font-size:.88rem; margin-bottom:12px}
+.checkcard label{
+  display:flex; gap:12px; align-items:flex-start; cursor:pointer;
+  padding:10px 8px; border-radius:9px; min-height:44px;
+}
+.checkcard label:hover{background:var(--surface2)}
+.checkcard input[type="checkbox"]{
+  width:21px; height:21px; flex:0 0 auto; margin-top:2px; accent-color:var(--accent); cursor:pointer;
+}
+.checkcard label span{font-size:.96rem; color:var(--muted)}
+.checkcard label span strong{color:var(--text)}
+.checkcard input[type="checkbox"]:checked + span{color:var(--faint); text-decoration:line-through}
+.check-progress{font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--accent); margin-top:10px}
+
+/* Practice */
+.scorebar{
+  position:sticky; top:64px; z-index:50;
+  background:var(--surface2); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 18px; margin-top:20px; box-shadow:var(--shadow);
+  display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center;
+}
+.scorebar .big{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.25rem}
+.scorebar .big span{color:var(--accent)}
+.scorebar .meter{flex:1 1 180px; height:10px; background:var(--surface3); border-radius:99px; overflow:hidden; min-width:140px}
+.scorebar .meter i{display:block; height:100%; width:0%; background:var(--accent); border-radius:99px; transition:width .35s ease}
+@media (prefers-reduced-motion: reduce){ .scorebar .meter i{transition:none} }
+.scorebar .note{font-size:.85rem; color:var(--muted); width:100%}
+@media (max-width:900px){
+  .scorebar{top:8px}
+}
+.btn{
+  font-family:"Public Sans",sans-serif; font-weight:700; font-size:.9rem; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface3); color:var(--text);
+  border-radius:9px; padding:9px 16px; min-height:40px;
+}
+.btn:hover{border-color:var(--accent); color:var(--accent)}
+.pdomain{margin-top:30px}
+.pdomain-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; border-bottom:2px solid var(--line); padding-bottom:10px}
+.pdomain-head h3{font-size:1.25rem; font-weight:800}
+.pdomain-head .dscore{font-family:"IBM Plex Mono",monospace; font-size:.86rem; font-weight:600; color:var(--muted)}
+.pdomain-head .dscore b{color:var(--accent)}
+.qcard{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:20px; margin-top:14px}
+.qcard .qnum{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+.qcard .stem{font-weight:600; font-size:1.02rem; margin:8px 0 14px; line-height:1.55}
+.opts{display:grid; gap:9px}
+.opt{
+  display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%;
+  font-family:"Public Sans",sans-serif; font-size:.97rem; line-height:1.5; color:var(--text);
+  background:var(--surface2); border:1px solid var(--line-soft); border-radius:10px;
+  padding:12px 14px; cursor:pointer; min-height:48px;
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .letter{
+  font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.82rem;
+  background:var(--surface3); border:1px solid var(--line); border-radius:6px;
+  width:26px; height:26px; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.opt:disabled{cursor:default; opacity:.92}
+.opt.correct{border-color:var(--mint); background:var(--good-soft)}
+.opt.correct .letter{background:var(--mint); color:#052a1a; border-color:var(--mint)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt.wrong .letter{background:var(--bad); color:#3d0606; border-color:var(--bad)}
+.feedback{display:none; margin-top:14px; border-radius:10px; padding:14px 16px; font-size:.95rem}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-soft); border:1px solid var(--mint)}
+.feedback.bad{background:var(--bad-soft); border:1px solid var(--bad)}
+.feedback .verdict{font-family:"Archivo",sans-serif; font-weight:800; display:block; margin-bottom:5px}
+.feedback.good .verdict{color:var(--mint)}
+.feedback.bad .verdict{color:var(--bad)}
+.feedback p{margin:0; color:var(--text)}
+.feedback p strong{color:inherit}
+
+/* Steps */
+.steps{counter-reset:step; margin-top:18px; display:grid; gap:12px}
+.step{display:flex; gap:16px; background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:18px 20px}
+.step::before{
+  counter-increment:step; content:counter(step);
+  font-family:"Archivo",sans-serif; font-weight:800; font-size:1.05rem;
+  background:var(--accent); color:var(--accent-ink); border-radius:50%;
+  width:34px; height:34px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; margin-top:2px;
+}
+.step h3{font-size:1.02rem; margin-bottom:5px}
+.step p{color:var(--muted); font-size:.96rem; margin:0}
+.step p strong{color:var(--text)}
+
+.discord-line{margin-top:22px; background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px; color:var(--muted); font-size:.97rem}
+.discord-line strong{color:var(--text)}
+.community-box{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+.community-box p{color:var(--muted); max-width:68ch}
+.community-box p:last-child{margin-bottom:0}
+.community-box p strong{color:var(--text)}
+footer{margin-top:56px; border-top:1px solid var(--line-soft); padding:26px 0 44px; color:var(--faint); font-size:.88rem}
+footer p{max-width:72ch}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Page sections">
+  <div class="wrap">
+    <span class="brandmark">Cyber Compliance <span>Academy</span></span>
+    <a class="navlink" href="#overview">Overview</a>
+    <a class="navlink" href="#domains">Domains</a>
+    <a class="navlink" href="#reading">Reading Questions</a>
+    <a class="navlink" href="#plan">10 Week Plan</a>
+    <a class="navlink" href="#checklists">Checklists</a>
+    <a class="navlink" href="#practice">Practice Questions</a>
+    <a class="navlink" href="#resources">Resources</a>
+    <a class="navlink" href="#examday">Exam Day</a>
+    <a class="navlink" href="#community">Community</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Cyber Compliance Academy · Free Guide</p>
+    <h1>Pass the CISA by learning to <span class="hl">think like an auditor</span></h1>
+    <p class="lede">CISA is ISACA's Certified Information Systems Auditor credential, and it is the certification hiring managers look for in IT audit. This guide teaches all five domains in plain English, shows you how ISACA writes its questions, gives you a 10 week plan, and lets you practice with <strong>30 auditor style questions with full explanations</strong>.</p>
+
+    <div class="buybox" role="note" aria-label="Free guide">
+      <span class="tag">Free</span>
+      <h2>This guide is completely free</h2>
+      <p>There is no price and no checkout. <strong>Read the whole guide, follow the plan, and work through all 30 practice questions right here on the page.</strong></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="block" id="overview">
+  <div class="sec-head">
+    <h2>Exam overview: what you are actually signing up for</h2>
+    <p>The CISA exam is one test, taken at a testing center or by remote proctor, and you get your preliminary result right after you finish.</p>
+  </div>
+
+  <table class="fee-table">
+    <tr><th scope="col">Item</th><th scope="col">What it is</th><th scope="col">Cost</th></tr>
+    <tr>
+      <td><strong>Exam registration, ISACA member</strong></td>
+      <td>Your seat for the 150 question exam. Membership status is checked when you register.</td>
+      <td class="amount">US $575</td>
+    </tr>
+    <tr>
+      <td><strong>Exam registration, non-member</strong></td>
+      <td>Same exam, same seat, higher price. The gap is $185, so run the math on membership before you register.</td>
+      <td class="amount">US $760</td>
+    </tr>
+    <tr>
+      <td><strong>Certification application</strong></td>
+      <td>One time processing fee you pay after you pass, when you submit your experience for verification.</td>
+      <td class="amount">US $50</td>
+    </tr>
+  </table>
+  <p class="srcnote">Fees as published in the ISACA Certification Exam Candidate Guide, checked November 2026. Fees are nonrefundable and nontransferable, and ISACA can change them, so confirm the current amount on the ISACA site before you pay.</p>
+
+  <div class="weights" aria-label="CISA domain weights">
+    <h3>Where the 150 questions come from</h3>
+    <div class="wrow"><span class="wname">Domain 1 · Information Systems Auditing Process</span><span class="wpct">18%</span><div class="wbar"><i style="width:18%"></i></div></div>
+    <div class="wrow"><span class="wname">Domain 2 · Governance and Management of IT</span><span class="wpct">18%</span><div class="wbar"><i style="width:18%"></i></div></div>
+    <div class="wrow"><span class="wname">Domain 3 · IS Acquisition, Development and Implementation</span><span class="wpct">12%</span><div class="wbar"><i style="width:12%"></i></div></div>
+    <div class="wrow"><span class="wname">Domain 4 · IS Operations and Business Resilience</span><span class="wpct">26%</span><div class="wbar"><i class="heavy" style="width:26%"></i></div></div>
+    <div class="wrow"><span class="wname">Domain 5 · Protection of Information Assets</span><span class="wpct">26%</span><div class="wbar"><i class="heavy" style="width:26%"></i></div></div>
+    <p class="srcnote" style="margin-top:12px">Weights from ISACA's CISA exam content outline, effective August 2024.</p>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>The experience requirement, in plain English</h3>
+      <p>To get certified, you need <strong>five years of verified work experience</strong> in information systems auditing, control, assurance, or security. You can sit for the exam before your work experience is verified. The experience has to fall within the ten years before you apply, or within five years after you pass the exam.</p>
+      <p>You do not need all five years the hard way. ISACA allows <strong>substitutions and waivers</strong> that can replace part of the requirement, in general terms:</p>
+      <ul>
+        <li><strong>Related work experience</strong>, such as general auditing or IT work outside IS audit, can substitute for a portion of the five years.</li>
+        <li><strong>Education counts too.</strong> Degrees and certain other certifications can waive part of the requirement.</li>
+        <li>There is a cap on how much can be substituted, so plan on needing real IS audit, control, or security experience for the rest.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>How the scoring really works</h3>
+      <p>The 450 passing score confuses people because it is <strong>not 450 out of 800 questions right</strong>, and it is not a percentage. ISACA converts your raw score onto a scale from 200 to 800 so different versions of the exam stay comparable. You need a scaled 450 or higher.</p>
+      <ul>
+        <li><strong>Every question counts the same.</strong> There is no penalty for a wrong answer, so never leave a question blank. A guess beats an empty bubble every time.</li>
+        <li><strong>Some questions are unscored</strong> trial questions ISACA is testing for future exams. You cannot tell which ones, so treat all 150 like they count.</li>
+        <li><strong>You will not get a domain by domain pass or fail.</strong> One overall score decides it, which means a weak domain can be carried by strong ones.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= DOMAINS ================= -->
+<section class="block" id="domains">
+  <div class="sec-head">
+    <h2>The five domains, taught properly</h2>
+    <p>Each domain below covers what it is really about and the key concepts in plain English.</p>
+  </div>
+
+  <article class="domain" id="domain1">
+    <div class="domain-head">
+      <span class="dtag">Domain 1 · 18% of the exam</span>
+      <h3>Information Systems Auditing Process</h3>
+      <p>This is the how to be an auditor domain. Planning audits, judging risk, gathering evidence, testing controls, and reporting findings. It is the foundation everything else sits on, and it is where ISACA's own standards live.</p>
+    </div>
+    <div class="domain-body">
+      <h4>What this domain is really about</h4>
+      <p>An audit is a structured promise: we will look at the right things, in the right depth, gather proof, and tell the truth about what we found. Domain 1 teaches the structure. You start with a <strong>risk based audit plan</strong>, because audit time is limited and you cannot check everything. You rank areas by risk, meaning a mix of how likely a problem is and how much damage it would do, and you spend your hours where the risk is highest. Then you execute: understand the process, identify the controls, test whether those controls actually work, collect <strong>evidence</strong>, and report findings in a way management can act on.</p>
+      <p>Two words run this whole domain. <strong>Independence</strong> means the auditor has no stake in the outcome and no boss in the area being audited who can soften the report. <strong>Objectivity</strong> means the auditor judges the evidence as it is, not as anyone wishes it were. ISACA's standards, guidelines, and code of ethics exist to protect those two things.</p>
+      <h4>Key concepts in plain English</h4>
+      <ul class="concepts">
+        <li><strong>Audit charter:</strong> the document that gives the audit function its authority, its responsibilities, and its right to access records and people. No charter, no real authority.</li>
+        <li><strong>Risk assessment:</strong> the process of ranking what could go wrong so audit resources go to the highest risk areas first.</li>
+        <li><strong>Materiality:</strong> how big a problem has to be before it matters to the people relying on the information. Auditors set this so they do not drown in trivia.</li>
+        <li><strong>Control types:</strong> preventive controls stop a problem, detective controls catch it after, corrective controls fix it. A good design layers all three.</li>
+        <li><strong>Evidence:</strong> the proof behind a finding. Evidence from an independent outside source, and evidence you gather by direct observation, carries more weight than what the audited team tells you.</li>
+        <li><strong>Sampling:</strong> testing a slice instead of everything. Attribute sampling checks whether a control is working. Variable sampling measures amounts, like dollar values.</li>
+        <li><strong>General vs application controls:</strong> general controls support the whole environment, like access and change management. Application controls live inside one system, like an input validation check.</li>
+        <li><strong>Finding structure:</strong> a proper finding states the condition found, the criteria it should meet, the cause, and the effect or risk. Recommendations should fix the root cause, not the symptom.</li>
+      </ul>
+      <h4>How an auditor thinks here</h4>
+      <div class="mindset">
+        <span class="mtag">Auditor mindset</span>
+        <p>Trust, but verify, and verify with evidence you collected yourself whenever you can. If management accepts a risk you flagged, that can be legitimate, but the acceptance should be documented, made at the right level of authority, and revisited. Your job is to make sure the risk is seen clearly by the people paid to own it, not to force your favorite fix.</p>
+      </div>
+      <p class="trap"><strong>Common trap:</strong> questions that offer you the most thorough testing approach when a cheaper one already gives enough assurance. Auditors balance assurance against cost and effort. The answer that checks everything forever is usually the wrong one.</p>
+    </div>
+  </article>
+
+  <article class="domain" id="domain2">
+    <div class="domain-head">
+      <span class="dtag">Domain 2 · 18% of the exam</span>
+      <h3>Governance and Management of IT</h3>
+      <p>Governance is about who decides, who is accountable, and whether IT is actually serving the business. Management is the day to day running. This domain asks whether the organization is set up so good decisions happen on purpose, not by luck.</p>
+    </div>
+    <div class="domain-body">
+      <h4>What this domain is really about</h4>
+      <p>Start at the top. <strong>The board and senior management own IT governance.</strong> Not the CIO, not the IT department. Leadership sets the direction, defines how much risk the organization is willing to take (its <strong>risk appetite</strong>), and holds IT accountable for results. IT's job is to align: the IT strategy should be built from the business strategy, so every major technology investment traces back to a business goal someone can say out loud.</p>
+      <p>The machinery of governance is committees, policies, and measurement. An <strong>IT steering committee</strong> with real business leaders on it prioritizes investments and settles conflicts. Policies set the rules, standards and procedures make them concrete, and metrics prove whether any of it is working. Frameworks like COBIT give this structure a shared language, and you should know COBIT as ISACA's own governance framework.</p>
+      <h4>Key concepts in plain English</h4>
+      <ul class="concepts">
+        <li><strong>Governance vs management:</strong> governance decides what should happen and checks that it did. Management plans, builds, runs, and monitors day to day.</li>
+        <li><strong>Alignment:</strong> IT goals derived from business goals. If IT is optimizing for something the business never asked for, that is a governance finding.</li>
+        <li><strong>Risk appetite:</strong> the amount and type of risk leadership is willing to accept. It is set at the top, never by the audit team and never by IT alone.</li>
+        <li><strong>Enterprise risk management:</strong> looking at risk across the whole organization instead of each department guarding its own list.</li>
+        <li><strong>Policies:</strong> high level statements of intent, approved by senior management. A policy IT wrote and approved by itself has a governance problem baked in.</li>
+        <li><strong>Segregation of duties:</strong> splitting sensitive tasks so no one person can both commit and hide a problem. Governance makes sure the split survives real world staffing pressure.</li>
+        <li><strong>Outsourcing governance:</strong> you can outsource the work, never the accountability. Contracts need service levels, audit rights, and security requirements.</li>
+        <li><strong>Performance measurement:</strong> balanced scorecards and key goal indicators show whether IT delivers value, not just uptime.</li>
+      </ul>
+      <h4>How an auditor thinks here</h4>
+      <div class="mindset">
+        <span class="mtag">Auditor mindset</span>
+        <p>Follow every IT problem uphill. A broken process downstairs is often a missing decision upstairs. When a question describes a technology issue but the root cause is unclear ownership, no approved policy, or a committee that never meets, the governance answer is the right answer. Auditors ask: who owns this, who decided this, and who is checking?</p>
+      </div>
+      <p class="trap"><strong>Common trap:</strong> answers that hand governance duties to the auditor or the IT team. Auditors assess governance. They never own it, set risk appetite, or approve the policies they will later audit. Independence dies there.</p>
+    </div>
+  </article>
+
+  <article class="domain" id="domain3">
+    <div class="domain-head">
+      <span class="dtag">Domain 3 · 12% of the exam</span>
+      <h3>Information Systems Acquisition, Development and Implementation</h3>
+      <p>The smallest domain, and the one about how systems get bought, built, and put into production without breaking the business. Small weight, but the concepts are concrete and very testable.</p>
+    </div>
+    <div class="domain-body">
+      <h4>What this domain is really about</h4>
+      <p>Every system starts as a business need. Someone builds a <strong>business case</strong> and a feasibility study to ask: is this worth doing, can we do it, and what could go wrong? Then the system moves through a life cycle: requirements, design, build or buy, testing, approval, go live, and eventually retirement. The auditor's interest is controls at each stage, because <strong>a control designed in early is cheap, and a control bolted on after go live is expensive and usually weaker</strong>.</p>
+      <p>Testing is the heart of this domain. Unit testing checks pieces, system testing checks the whole, and <strong>user acceptance testing</strong> is where the business confirms the system does what they actually need, and signs off. How you go live matters too: a parallel run, where old and new systems run side by side, is the lowest risk approach because the old system is your safety net. After go live, a <strong>post implementation review</strong> checks whether the promised benefits showed up and what the project team would do differently.</p>
+      <h4>Key concepts in plain English</h4>
+      <ul class="concepts">
+        <li><strong>Business case and feasibility:</strong> the justification for the project, covering cost, benefit, risk, and whether the organization can actually pull it off.</li>
+        <li><strong>SDLC phases:</strong> feasibility, requirements, design, development, testing, implementation, then post implementation review. Know what control belongs in each phase.</li>
+        <li><strong>Auditor involvement:</strong> most valuable early, at requirements and design, when control problems are still cheap to fix.</li>
+        <li><strong>Testing types:</strong> unit, integration, system, and user acceptance testing. Each answers a different question, and sign offs mark who accepted what.</li>
+        <li><strong>Data migration:</strong> moving data from old to new. The big risks are lost, duplicated, or corrupted records, so completeness and accuracy checks rule here.</li>
+        <li><strong>Change and release control:</strong> nothing reaches production without approval, testing evidence, and a way back if it fails.</li>
+        <li><strong>Implementation strategies:</strong> parallel is safest, phased is gradual, direct cutover is fastest and riskiest.</li>
+        <li><strong>Post implementation review:</strong> verifies benefits were realized, controls work in real use, and lessons get captured for the next project.</li>
+      </ul>
+      <h4>How an auditor thinks here</h4>
+      <div class="mindset">
+        <span class="mtag">Auditor mindset</span>
+        <p>Ask where the sign offs are. A system that went live without business acceptance, without migration reconciliation, or with developers able to push their own code to production is a finding, no matter how well it seems to run. Good outcomes do not excuse missing controls, because the auditor is judging the process that has to work every time, not the one time it got lucky.</p>
+      </div>
+      <p class="trap"><strong>Common trap:</strong> mixing up who does what in testing. Developers unit test. The business does user acceptance testing. If an answer has IT accepting the system on behalf of the business, that is the wrong answer.</p>
+    </div>
+  </article>
+
+  <article class="domain" id="domain4">
+    <div class="domain-head">
+      <span class="dtag">Domain 4 · 26% of the exam</span>
+      <h3>Information Systems Operations and Business Resilience</h3>
+      <p>One of the two heavyweight domains. This is IT keeping the lights on every day, and keeping the business alive when something big breaks. Operations discipline plus continuity and recovery planning.</p>
+    </div>
+    <div class="domain-body">
+      <h4>What this domain is really about</h4>
+      <p>Daily operations are unglamorous and absolutely testable: job scheduling, monitoring, capacity, asset and configuration management, and handling the steady stream of incidents and problems. Two ideas separate the pros here. <strong>Incident management</strong> exists to restore service as fast as possible. <strong>Problem management</strong> exists to find the root cause so it stops happening. Exams love to swap those goals and watch you pick the wrong one.</p>
+      <p>Resilience starts with a <strong>business impact analysis</strong>, the study that identifies which processes matter most, what an outage costs over time, and how fast each process must come back. From the BIA come the two numbers that drive everything: the <strong>recovery time objective</strong>, how quickly a system must be restored, and the <strong>recovery point objective</strong>, how much data loss, measured in time, the business can tolerate. Those numbers decide your backup strategy, your recovery site choices, and your testing. And testing matters: a plan that has never been tested is a hope, not a plan. The most thorough test type is a full interruption test, and the only real proof a backup works is a successful restore.</p>
+      <h4>Key concepts in plain English</h4>
+      <ul class="concepts">
+        <li><strong>Business impact analysis:</strong> ranks processes by criticality and outage impact. It comes first, before the continuity plan and before the recovery plan.</li>
+        <li><strong>RTO:</strong> the clock. How long the business can wait for a system to be back.</li>
+        <li><strong>RPO:</strong> the data. How far back in time you can afford to lose transactions, which sets how often you back up.</li>
+        <li><strong>Incident vs problem:</strong> incidents restore service now. Problems prevent repeats later.</li>
+        <li><strong>Backup types:</strong> full, incremental, and differential backups trade backup speed against restore speed. Restore testing proves they work.</li>
+        <li><strong>Recovery sites:</strong> hot sites are ready now and cost the most, cold sites are cheap space that takes time to build out, warm sites sit in between.</li>
+        <li><strong>Plan testing:</strong> tabletop walkthroughs are the gentlest. Full interruption tests are the most realistic and the most disruptive.</li>
+        <li><strong>Service levels:</strong> agreements that define what good service means, monitored with real metrics, not vibes.</li>
+      </ul>
+      <h4>How an auditor thinks here</h4>
+      <div class="mindset">
+        <span class="mtag">Auditor mindset</span>
+        <p>Sequence is everything in this domain. BIA before plan, plan before test, backup before restore. When a question asks what comes first or what the greatest concern is, walk the chain in order and find the earliest broken link. Also remember the auditor's favorite evidence question: do not tell me the backups run, show me a restore that worked.</p>
+      </div>
+      <p class="trap"><strong>Common trap:</strong> picking the disaster recovery plan as the starting point for resilience questions. The plan is built from the business impact analysis. If the BIA is missing or stale, every answer built on the plan is standing on sand.</p>
+    </div>
+  </article>
+
+  <article class="domain" id="domain5">
+    <div class="domain-head">
+      <span class="dtag">Domain 5 · 26% of the exam</span>
+      <h3>Protection of Information Assets</h3>
+      <p>The other heavyweight. Security controls: who can get in, what they can touch, how data is classified and protected, and how the organization watches for trouble. If you have any security background, this is where it pays off.</p>
+    </div>
+    <div class="domain-body">
+      <h4>What this domain is really about</h4>
+      <p>Protection starts with knowing what you have. <strong>Data classification</strong> labels information by sensitivity, and the <strong>data owner</strong>, a business role, makes that call and decides who should have access. Classification drives everything else: how data is stored, encrypted, shared, and destroyed. On top of that sits <strong>identity and access management</strong>: proving who you are (authentication), deciding what you may do (authorization), and keeping records of what happened (accountability). Strong authentication, least privilege, and regular access reviews are the daily bread of this domain.</p>
+      <p>Around the data you layer technical defenses: firewalls and network segmentation, public facing systems isolated in a <strong>DMZ</strong>, encryption in transit and at rest, endpoint protection, logging and monitoring, and tools that detect or block intrusions. Physical and environmental controls guard the buildings and rooms the systems live in. None of it works without people, which is why security awareness training sits in this domain too: the best firewall in the world does not stop an employee from handing over their password.</p>
+      <h4>Key concepts in plain English</h4>
+      <ul class="concepts">
+        <li><strong>Data owner vs custodian:</strong> the owner decides classification and access. The custodian, usually IT, implements and maintains the controls.</li>
+        <li><strong>Least privilege:</strong> every account gets only the access the job needs, nothing extra, and extra access expires.</li>
+        <li><strong>Access reviews:</strong> owners periodically confirm their users still need their access. Review by the data owner carries the most weight.</li>
+        <li><strong>Authentication factors:</strong> something you know, something you have, something you are. Two different factors make multifactor authentication.</li>
+        <li><strong>Encryption basics:</strong> symmetric is fast with one shared key. Asymmetric uses a key pair. Digital signatures give authenticity, integrity, and nonrepudiation.</li>
+        <li><strong>Network defenses:</strong> firewalls filter traffic, a DMZ isolates public systems from the internal network, and intrusion detection watches for attacks while intrusion prevention also blocks them.</li>
+        <li><strong>Terminated users:</strong> access should be removed immediately at termination. Dormant and orphaned accounts are standing invitations.</li>
+        <li><strong>Logging and monitoring:</strong> controls only count if someone watches the output. Logs that nobody reviews are storage, not security.</li>
+      </ul>
+      <h4>How an auditor thinks here</h4>
+      <div class="mindset">
+        <span class="mtag">Auditor mindset</span>
+        <p>Think in layers and think about the human gaps. The exam's favorite Domain 5 findings are rarely exotic attacks. They are shared accounts, access never reviewed, ex employees still active, and sensitive data nobody classified. When two answers both sound technical, pick the one that fixes accountability: named owners, individual accounts, and reviews that actually happen.</p>
+      </div>
+      <p class="trap"><strong>Common trap:</strong> choosing the strongest technology as the answer when the question is about responsibility. Who should classify data, approve access, or review entitlements is almost always the data owner or business management, not IT and never the auditor.</p>
+    </div>
+  </article>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= READING QUESTIONS ================= -->
+<section class="block" id="reading">
+  <div class="sec-head">
+    <h2>How to read CISA questions (this is worth real points)</h2>
+    <p>People fail CISA knowing the material because they answer the question they wish was asked. ISACA writes questions with signal words that change what the right answer is. Learn the signals and you will pick up points in every domain without learning one new fact.</p>
+  </div>
+  <div class="strat-grid">
+    <div class="strat">
+      <div class="sword">MOST</div>
+      <h3>"Most important", "most effective", "most likely"</h3>
+      <p>Several answers may be true. Your job is to rank them. Ask which one addresses the root cause, covers the biggest risk, or comes first in the process. If two answers both work, the one that is broader, earlier, or owned by the right person usually wins.</p>
+    </div>
+    <div class="strat">
+      <div class="sword">BEST</div>
+      <h3>"Best approach", "best evidence", "best control"</h3>
+      <p>Best means best for an auditor, which blends effectiveness, reliability, and reasonable cost. Best evidence is evidence that is independent and directly obtained. Best control is the one that actually prevents or catches the stated risk, not the fanciest technology on the list.</p>
+    </div>
+    <div class="strat">
+      <div class="sword">PRIMARY</div>
+      <h3>"Primary purpose", "primary responsibility", "primary objective"</h3>
+      <p>Primary means the main reason the thing exists, not a side benefit. A business impact analysis may inform budgets and staffing, but its primary purpose is identifying critical processes and the impact of disruption. Strip away the nice extras and find the core job.</p>
+    </div>
+    <div class="strat">
+      <div class="sword">FIRST</div>
+      <h3>"First step", "should first", "initial action"</h3>
+      <p>Sequence questions. Every answer might be something you eventually do. Pick the one that logically unlocks the rest: assess risk before planning the audit, run the impact analysis before writing the recovery plan, contain before investigating in depth. When in doubt, the earliest step in the official process wins.</p>
+    </div>
+  </div>
+  <div class="twocol">
+    <div class="panel">
+      <h3>Answer as an auditor, not as the IT team</h3>
+      <p>You are not the engineer fixing the system. You are the independent auditor assessing it:</p>
+      <ul>
+        <li>Auditors <strong>recommend</strong>. Management decides and implements. Any answer where the auditor implements a control or owns a process is suspect.</li>
+        <li>Auditors want <strong>evidence</strong>. Verbal assurance from the team being audited is the weakest form of it.</li>
+        <li>Auditors protect <strong>independence</strong>. If an answer has the auditor auditing their own work or reporting to the person they audit, cross it out.</li>
+        <li>Auditors think in <strong>risk</strong>. The right answer usually reduces the most risk, not the one that is most convenient or most technical.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>A working routine for every question</h3>
+      <ul>
+        <li><strong>Read the last sentence first.</strong> Find the actual ask and its signal word before you read the scenario, so the story does not drag you off target.</li>
+        <li><strong>Name the domain and the process.</strong> Half the battle is knowing which playbook the question lives in.</li>
+        <li><strong>Cross out the clearly wrong two.</strong> Almost every CISA question has two answers you can kill fast. Now it is a coin flip between two, and your ranking skills decide it.</li>
+        <li><strong>Watch for NOT and EXCEPT.</strong> These flip the question. Slow down when you see them and mark the question for a second look.</li>
+        <li><strong>Never leave a blank.</strong> No penalty for guessing. Mark hard questions, bank the easy points, and return with leftover time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= STUDY PLAN ================= -->
+<section class="block" id="plan">
+  <div class="sec-head">
+    <h2>The 10 week study plan</h2>
+    <p>Built for someone with a job and a life: roughly <strong>8 to 10 focused hours a week</strong>. The order follows the domain weights, not the book order. Every week ends with practice questions. If a week goes sideways, repeat the week instead of skipping forward.</p>
+  </div>
+  <div class="weeks">
+    <div class="week">
+      <span class="wnum">Week 1</span>
+      <h3>Orientation and Domain 1 foundations</h3>
+      <p>Read the exam overview above until the format is boring. Then work Domain 1: audit charter, standards, independence, and risk based planning. Set up your study system: one notebook or doc for missed question notes, one folder for weak topics.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 study sessions. End of week checkpoint: you can explain risk based planning out loud without notes.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 2</span>
+      <h3>Domain 1 deep: evidence, sampling, reporting</h3>
+      <p>Finish Domain 1 with evidence types, sampling, control testing, and how findings get written and reported. Do the Domain 1 practice set below and log every miss with the reason: knowledge gap, misread question, or wrong mindset.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions plus one question session. Checkpoint: Domain 1 practice score at 70 percent or better before moving on.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 3</span>
+      <h3>Domain 2: governance and management of IT</h3>
+      <p>Board responsibility, alignment, risk appetite, steering committees, policies, and outsourcing. This domain is vocabulary heavy and logic driven. Build a one page map of who owns what: board, senior management, CIO, CISO, data owner, auditor.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions. Checkpoint: you can answer "who is responsible for this" questions without hesitating.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 4</span>
+      <h3>Domain 3: acquisition, development, implementation</h3>
+      <p>The lightest domain, so it gets one solid week. Business cases, SDLC phases, testing types and sign offs, migration, implementation strategies, post implementation reviews. Concrete material, quick wins.</p>
+      <p class="pace"><strong>Pacing:</strong> 3 to 4 sessions. Checkpoint: Domain 3 practice set done, and you can rank implementation strategies by risk from memory.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 5</span>
+      <h3>Domain 4 part one: operations</h3>
+      <p>Start the heavyweight. IT operations, job scheduling, capacity, configuration and asset management, service levels, and the incident versus problem distinction. Learn that distinction cold. The exam will test it more than once.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions. Checkpoint: mixed 25 question set from Domains 1 to 3 to keep old material alive.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 6</span>
+      <h3>Domain 4 part two: resilience</h3>
+      <p>Business impact analysis, RTO and RPO, backup strategies, recovery sites, and plan testing. Draw the sequence on paper: BIA, then strategy, then plan, then test. Finish the Domain 4 practice set this week.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions. Checkpoint: you can work an RTO and RPO scenario and justify the backup frequency it forces.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 7</span>
+      <h3>Domain 5 part one: data and access</h3>
+      <p>The other heavyweight. Classification, data owners and custodians, identity and access management, authentication factors, least privilege, and access reviews. If you work in GRC or security, connect every concept to something you have seen at work.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions. Checkpoint: half length timed practice, 75 questions in 2 hours, to build exam pace.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 8</span>
+      <h3>Domain 5 part two: technical defenses</h3>
+      <p>Firewalls, DMZ design, encryption and digital signatures, intrusion detection and prevention, logging and monitoring, physical and environmental controls, and awareness training. Finish the Domain 5 practice set.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 sessions. Checkpoint: all five domain practice sets complete, with a written list of your three weakest topics.</p>
+    </div>
+    <div class="week">
+      <span class="wnum">Week 9</span>
+      <h3>Weak spots and mixed practice</h3>
+      <p>No new material. Re study your three weakest topics, redo every question you missed in this guide, and take mixed sets under time pressure.</p>
+      <p class="pace"><strong>Pacing:</strong> 4 to 5 sessions, question heavy. Checkpoint: mixed practice scores steady at 75 percent or better.</p>
+    </div>
+    <div class="week final">
+      <span class="wnum">Week 10</span>
+      <h3>Full mock and exam week</h3>
+      <p>Early in the week, sit one full timed run: 150 questions, 4 hours, no phone, no pausing. Review every miss. The last two days go light: skim your missed question notes, sleep properly, and read the exam day section below. Book nothing heavy the night before.</p>
+      <p class="pace"><strong>Pacing:</strong> one long mock plus two light review sessions. Checkpoint: you walk in rested, not crammed.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= CHECKLISTS ================= -->
+<section class="block" id="checklists">
+  <div class="sec-head">
+    <h2>Daily and weekly study checklists</h2>
+    <p>Use the daily list on study days and the weekly list every Sunday or Monday to reset. Tick items off as you go during this session.</p>
+  </div>
+  <div class="check-grid">
+    <div class="checkcard" data-checkgroup="daily">
+      <h3>Daily study checklist</h3>
+      <p class="sub">For every study day, about 90 minutes to 2 hours total.</p>
+      <label><input type="checkbox" aria-label="Daily: Review first, spend 10 minutes on missed question notes" /><span><strong>Review first:</strong> spend 10 minutes on yesterday's missed question notes before opening anything new</span></label>
+      <label><input type="checkbox" aria-label="Daily: Learn one block and summarize it in your own words" /><span><strong>Learn one block:</strong> read or watch one focused topic and write a plain English summary in your own words</span></label>
+      <label><input type="checkbox" aria-label="Daily: Answer at least 15 practice questions, timed" /><span><strong>Answer questions:</strong> do at least 15 practice questions on today's topic, timed</span></label>
+      <label><input type="checkbox" aria-label="Daily: Log every miss with the reason" /><span><strong>Log every miss:</strong> write down why you missed it: knowledge, misread, or mindset</span></label>
+      <label><input type="checkbox" aria-label="Daily: Say it out loud, teach today's key concept" /><span><strong>Say it out loud:</strong> explain today's key concept like you are teaching a coworker, no notes</span></label>
+      <label><input type="checkbox" aria-label="Daily: Stop on time and note where tomorrow starts" /><span><strong>Stop on time:</strong> end the session and note exactly where tomorrow starts</span></label>
+      <p class="check-progress" data-progress>0 of 6 done</p>
+    </div>
+    <div class="checkcard" data-checkgroup="weekly">
+      <h3>Weekly study checklist</h3>
+      <p class="sub">Once a week, about 30 minutes of honest review.</p>
+      <label><input type="checkbox" aria-label="Weekly: Score the week by domain" /><span><strong>Score the week:</strong> record your practice accuracy by domain and compare it to last week</span></label>
+      <label><input type="checkbox" aria-label="Weekly: Pick the weakest domain for extra time" /><span><strong>Pick the weakest domain:</strong> name the one area that gets extra time next week</span></label>
+      <label><input type="checkbox" aria-label="Weekly: Redo old misses from this week" /><span><strong>Redo old misses:</strong> re answer every question you logged as missed this week</span></label>
+      <label><input type="checkbox" aria-label="Weekly: Schedule next week's study sessions" /><span><strong>Schedule the sessions:</strong> put next week's study blocks on the calendar like meetings</span></label>
+      <label><input type="checkbox" aria-label="Weekly: Check the plan and confirm the right week" /><span><strong>Check the plan:</strong> confirm you are on the right week of the 10 week plan, or adjust it in writing</span></label>
+      <label><input type="checkbox" aria-label="Weekly: Take at least one full rest day" /><span><strong>Rest counts:</strong> take at least one full day off from studying this week</span></label>
+      <p class="check-progress" data-progress>0 of 6 done</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="block" id="practice">
+  <div class="sec-head">
+    <h2>Practice questions: 30 questions, built the ISACA way</h2>
+    <p>Six questions per domain, written in the style the real exam uses, signal words and all. <strong>Click an answer to get instant feedback and the full explanation.</strong> Your score tracks per domain and overall as you go. Answer honestly, and read every explanation, even for the ones you get right.</p>
+  </div>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="big">Overall score: <span id="scoreText">0 / 0</span></div>
+    <div class="meter" aria-hidden="true"><i id="scoreMeter"></i></div>
+    <button class="btn" id="resetAll" type="button">Reset all questions</button>
+    <div class="note" id="scoreNote">No questions answered yet. Start with Domain 1 below. Aim to finish all 30, then redo any you missed from the explanations.</div>
+  </div>
+
+  <div id="practiceRoot"></div>
+  <p class="discord-line">Want more practice and people to study with? Join the free Cyber Compliance Academy Discord: <a href="https://discord.gg/VwWMSmDRSH">discord.gg/VwWMSmDRSH</a></p>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="block" id="resources">
+  <div class="sec-head">
+    <h2>Resources worth your time</h2>
+    <p>Short list on purpose. Two official ISACA sources do most of the work, and this guide ties them together.</p>
+  </div>
+  <div class="twocol">
+    <div class="panel">
+      <h3>The CISA Review Manual (ISACA)</h3>
+      <p>ISACA's official review manual is the source the exam is built from. It is dense and it reads like a reference book, because it is one. Use it as the authority: when any other material disagrees with the manual, the manual wins. Work it domain by domain alongside the plan above instead of reading it cover to cover in one pass.</p>
+    </div>
+    <div class="panel">
+      <h3>The CISA Questions, Answers and Explanations database (ISACA)</h3>
+      <p>ISACA's official question and answer database, often called the QAE database, is the closest thing to the real exam's style and difficulty. It is a subscription product from ISACA with a large bank of retired style questions and explanations. If you buy one practice resource, this is the one.</p>
+    </div>
+    <div class="panel">
+      <h3>The ISACA CISA exam content outline</h3>
+      <p>The free outline on the ISACA site lists the five domains, their weights, and the task and knowledge statements behind them. Print it. When you finish a domain, read its statements and honestly rate yourself against each one. Anything you cannot explain in plain English goes back on the study list.</p>
+    </div>
+    <div class="panel">
+      <h3>This guide and your missed question log</h3>
+      <p>Your own notes on the questions you missed are the most personalized resource you own. By week 9 they are a custom study guide aimed exactly at your gaps. Keep the log from day one, tag each miss as knowledge, misread, or mindset, and review it in every daily session.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<!-- ================= EXAM DAY ================= -->
+<section class="block" id="examday">
+  <div class="sec-head">
+    <h2>Exam day prep</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div><h3>The night before</h3><p>Stop studying by early evening. Lay out your <strong>government issued photo ID</strong> exactly as your registration name appears, confirm your testing center location or your remote proctor setup, and sleep. A rested brain outscores a crammed one on judgment questions, and CISA is mostly judgment questions.</p></div></div>
+    <div class="step"><div><h3>Arrive early, settle in</h3><p>Get there early enough to check in without rushing. Testing centers store your phone and personal items in a locker. Remote candidates should test their setup, clear the desk, and expect the proctor to inspect the room.</p></div></div>
+    <div class="step"><div><h3>Run the pace plan</h3><p>240 minutes, 150 questions. Work in passes: answer what you know, <strong>mark and skip anything that stalls you past about two minutes</strong>, then return to marked questions with the time left. Keep an eye on the halfway check: around question 75 you should be near the 2 hour mark. Never leave a question blank at the end. Guess with your best elimination.</p></div></div>
+    <div class="step"><div><h3>Trust the routine</h3><p>Read the last sentence first, name the signal word, kill two wrong answers, pick the auditor's answer. You have done this hundreds of times in practice by now. A hard stretch of questions is normal and hits everyone. It is not a verdict. Keep moving.</p></div></div>
+    <div class="step"><div><h3>After you submit</h3><p>You get a <strong>preliminary pass or fail result on screen</strong> before you leave. ISACA then confirms the official result by email, typically within about ten business days. A preliminary pass is not the certification itself. The application comes next.</p></div></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:38px">
+    <h2>After you pass: becoming certified</h2>
+    <p>Passing the exam makes you eligible. These steps make you a CISA.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div><h3>Submit the certification application</h3><p>Apply through ISACA, pay the one time application processing fee, and document your experience, including any substitutions or waivers you are claiming. Your employer verifies the experience, so give your verifier a heads up before the form lands on them.</p></div></div>
+    <div class="step"><div><h3>Agree to the rules of the credential</h3><p>Certification includes agreeing to ISACA's code of professional ethics and to the continuing education policy.</p></div></div>
+    <div class="step"><div><h3>Wait for approval, then use the title</h3><p>ISACA reviews applications and notifies you when certification is granted. Only then are you a CISA holder. Update your resume and profiles after approval, not after the exam.</p></div></div>
+    <div class="step"><div><h3>Keep it: maintenance and CPE</h3><p>You pay an <strong>annual maintenance fee</strong> and earn <strong>continuing professional education hours</strong> on ISACA's reporting cycle, with yearly and three year minimums. Log them as you go instead of reconstructing three years at the deadline.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section class="block" id="community">
+  <div class="sec-head">
+    <h2>Do not study for this alone</h2>
+  </div>
+  <div class="community-box">
+    <p>This guide is free, and so is the <strong>Cyber Compliance Academy Discord community</strong>. It is a good place to get help when you get stuck on a topic, study with other people working toward the same exam, and join the weekly practice that keeps the material fresh between study sessions.</p>
+    <p>If that sounds useful, come join us: <a href="https://discord.gg/VwWMSmDRSH">https://discord.gg/VwWMSmDRSH</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Cyber Compliance Academy · Free CISA Guide. Exam facts, fees, and domain weights reflect ISACA's published candidate guide and CISA exam content outline (effective August 2024), checked November 2026. ISACA and CISA are trademarks of ISACA. This guide is an independent study resource and is not affiliated with or endorsed by ISACA. Always confirm current fees and requirements on the official ISACA site before registering.</p>
+  </div>
+</footer>
+
+<script>
+var DOMAINS = [
+{
+  id: "d1", title: "Domain 1 · Information Systems Auditing Process",
+  questions: [
+    {
+      stem: "An IS auditor is building an annual audit plan for a large organization with limited audit staff. Which of the following should be performed FIRST?",
+      options: [
+        "Schedule every department for an audit on a fixed rotation so coverage is equal",
+        "Perform a risk assessment to identify and rank the areas to audit",
+        "Review only the findings from last year's audits and retest those areas",
+        "Ask IT management which systems they would like reviewed this year"
+      ],
+      answer: 1,
+      why: "A risk based plan starts with a risk assessment. You rank areas by likelihood and impact, then spend limited audit hours where the risk is highest. Equal rotation wastes time on low risk areas, last year's findings are only one input, and letting the audited team pick the plan damages independence."
+    },
+    {
+      stem: "Which of the following is the MOST reliable source of audit evidence?",
+      options: [
+        "A signed representation letter from management",
+        "Oral explanations given by the staff being audited",
+        "Documents obtained directly from an independent external party",
+        "Reports produced by the auditee's own system, taken at face value"
+      ],
+      answer: 2,
+      why: "Evidence reliability rises with independence and directness. Confirmation from an independent outside source, obtained by the auditor, sits at the top. Statements and documents from the people being audited are the weakest because they have an interest in the outcome."
+    },
+    {
+      stem: "An IS auditor wants to test whether change approvals happened consistently across hundreds of production changes last year. Which sampling approach is MOST appropriate?",
+      options: [
+        "Variable sampling, to estimate the total dollar value of the changes",
+        "Attribute sampling, to measure the rate of changes missing approval",
+        "Selecting only the five largest changes by judgment",
+        "Interviewing the change manager about the approval process"
+      ],
+      answer: 1,
+      why: "Attribute sampling answers a yes or no control question: did the control operate, and how often did it fail? That is exactly a control deviation rate. Variable sampling measures amounts, judgmental picks of five items cannot support a conclusion about hundreds, and an interview is inquiry, the weakest evidence on its own."
+    },
+    {
+      stem: "The PRIMARY purpose of an audit charter is to:",
+      options: [
+        "List the audit projects planned for the current year",
+        "Define the authority, responsibility, and accountability of the audit function",
+        "Assign individual auditors to specific engagements",
+        "Set the budget and fees for external audit support"
+      ],
+      answer: 1,
+      why: "The charter is the audit function's founding document. It grants the right to access records, people, and systems, and it fixes independence and reporting lines. Project lists, staffing, and budgets flow from the charter. They are not the charter."
+    },
+    {
+      stem: "During an audit, an IS auditor finds a significant control weakness. Management says it accepts the risk and will not remediate. What should the auditor do FIRST?",
+      options: [
+        "Close the finding and remove it from the report",
+        "Implement a compensating control on management's behalf",
+        "Confirm the acceptance is documented and made at an authorized level, and escalate if the risk exceeds the organization's risk appetite",
+        "Report the organization to its regulator immediately"
+      ],
+      answer: 2,
+      why: "Management is allowed to accept risk. That is their job. The auditor's job is to make sure the acceptance is informed, documented, and made by someone with the authority to accept that level of risk, and to escalate when the accepted risk is bigger than the appetite leadership set. Auditors never implement the fix themselves, and deleting the finding hides exactly what governance needs to see."
+    },
+    {
+      stem: "To make sure a corrective action prevents a problem from coming back, an audit recommendation should PRIMARILY address the:",
+      options: [
+        "Symptom that was observed during testing",
+        "Root cause of the finding",
+        "Individual employee who made the error",
+        "Cheapest available fix"
+      ],
+      answer: 1,
+      why: "Fixing symptoms guarantees a repeat finding next year. A recommendation aimed at the root cause, the broken process, missing check, or unclear ownership underneath the symptom, is the one that holds. Blame aimed at one person and the cheapest fix both leave the cause in place."
+    }
+  ]
+},
+{
+  id: "d2", title: "Domain 2 · Governance and Management of IT",
+  questions: [
+    {
+      stem: "Overall responsibility for the governance of IT rests PRIMARILY with:",
+      options: [
+        "The chief information officer",
+        "The IT steering committee",
+        "The board of directors and senior management",
+        "The internal audit function"
+      ],
+      answer: 2,
+      why: "Governance is owned at the top. The board and senior management set direction, define risk appetite, and hold IT accountable. The CIO manages IT, the steering committee advises and prioritizes, and audit independently assesses. None of them can own governance without breaking the accountability chain."
+    },
+    {
+      stem: "The PRIMARY role of an IT steering committee is to:",
+      options: [
+        "Manage day to day IT operations and ticket queues",
+        "Prioritize and approve IT investments so they align with business objectives",
+        "Develop and test application software",
+        "Monitor network traffic for security incidents"
+      ],
+      answer: 1,
+      why: "A steering committee exists to make business led investment decisions: which projects get funded, in what order, and whether they still serve business goals. Operations, development, and monitoring are management and technical functions that sit below governance, not inside the committee room."
+    },
+    {
+      stem: "An organization's risk appetite for IT should be defined by:",
+      options: [
+        "The internal audit department",
+        "The chief information security officer, acting alone",
+        "Senior management, with board level oversight",
+        "The IT operations team"
+      ],
+      answer: 2,
+      why: "Risk appetite is a business decision about how much risk the organization is willing to carry in pursuit of its goals. Only senior management, overseen by the board, has the standing to make it. Audit assesses whether risks stay inside the appetite. The CISO advises and measures. Neither sets it."
+    },
+    {
+      stem: "Which reporting structure BEST supports the independence of the information security function?",
+      options: [
+        "The CISO reports to the CIO, who also owns IT operations",
+        "The CISO reports to senior management outside of IT operations",
+        "The CISO reports to the IT help desk manager",
+        "The CISO reports to the internal audit department"
+      ],
+      answer: 1,
+      why: "Security has to be able to say no to the people running the systems. If the CISO reports into IT operations, security findings compete with delivery deadlines under one boss, and independence suffers. Reporting outside IT operations fixes that. Reporting to internal audit is also wrong, because audit must stay independent to audit security later."
+    },
+    {
+      stem: "An information security policy is MOST enforceable when it is formally approved by:",
+      options: [
+        "The information security team that wrote it",
+        "The IT department",
+        "Senior management",
+        "The external auditor"
+      ],
+      answer: 2,
+      why: "A policy carries the authority of whoever approves it. Senior management approval makes the policy an organizational rule that applies to everyone, including IT itself. A policy a team writes and approves for itself binds nobody, and an auditor approving policy would destroy audit independence."
+    },
+    {
+      stem: "An IS auditor finds that IT is funding several projects that do not support any current business objective. This is PRIMARILY a failure of:",
+      options: [
+        "Change management",
+        "Strategic alignment between IT and the business",
+        "Incident management",
+        "Capacity planning"
+      ],
+      answer: 1,
+      why: "IT spending that traces to no business goal is the textbook alignment failure, and alignment is a governance outcome. Change, incident, and capacity processes could all be running perfectly while the portfolio still funds the wrong work. Follow the problem uphill to the missing governance decision."
+    }
+  ]
+},
+{
+  id: "d3", title: "Domain 3 · IS Acquisition, Development and Implementation",
+  questions: [
+    {
+      stem: "An IS auditor can add the MOST value to a system development project by getting involved during which phase?",
+      options: [
+        "Testing, just before go live",
+        "Requirements definition and design",
+        "Implementation weekend",
+        "The post implementation review only"
+      ],
+      answer: 1,
+      why: "Early involvement wins because control requirements are cheap to design in and expensive to retrofit. By testing time, the architecture and control design are already locked. An auditor who shows up at requirements and design can get access control, logging, and segregation of duties built into the system instead of written up as findings later."
+    },
+    {
+      stem: "User acceptance testing is PRIMARILY performed to:",
+      options: [
+        "Let developers check their code for defects",
+        "Confirm the system meets business requirements and obtain business sign off",
+        "Measure network and server performance under load",
+        "Verify that backups restore correctly"
+      ],
+      answer: 1,
+      why: "Acceptance belongs to the business. Users test whether the system does the job they need, in the way they work, and their sign off records that the business accepted the result. Developers unit test code, performance testing is a separate activity, and restore testing belongs to operations and resilience."
+    },
+    {
+      stem: "During migration of data from a legacy system to a new system, the GREATEST concern for an IS auditor is that:",
+      options: [
+        "The project finishes two weeks late",
+        "Data is incomplete, duplicated, or inaccurate after the migration",
+        "The new screens look different from the old ones",
+        "User training is scheduled after go live"
+      ],
+      answer: 1,
+      why: "Migration risk lives in the data. Lost, duplicated, or corrupted records poison the new system from day one and can be very hard to unwind, which is why auditors look for reconciliation and completeness checks between old and new. Schedule slips and screen changes are annoyances by comparison."
+    },
+    {
+      stem: "Which implementation approach presents the LOWEST risk to the organization?",
+      options: [
+        "Direct cutover, replacing the old system in one step",
+        "Parallel operation, running old and new systems side by side for a period",
+        "Replacing the system over a single weekend with no fallback",
+        "Phased rollout with no way to return to the old system"
+      ],
+      answer: 1,
+      why: "Parallel operation keeps the proven system running while the new one proves itself, and results can be compared output to output. It costs more in effort, which is exactly the trade the exam wants you to recognize: lowest risk, not lowest cost. Direct cutover and no fallback approaches carry the highest risk."
+    },
+    {
+      stem: "An emergency change was applied directly to production to restore a failed service. What should happen NEXT?",
+      options: [
+        "Nothing, because emergency changes are exempt from the change process",
+        "The change should be documented, reviewed, and approved retrospectively through the normal change process",
+        "The developer should remove the change records to keep the log clean",
+        "The system should be rolled back until paperwork is complete"
+      ],
+      answer: 1,
+      why: "Emergencies justify acting first. They never justify skipping control forever. Once service is stable, the change gets documented, tested evidence is gathered, and approval happens after the fact so the production environment stays known and auditable. Rolling back a working fix and deleting records both make things worse."
+    },
+    {
+      stem: "The PRIMARY purpose of a post implementation review is to:",
+      options: [
+        "Assign blame for any project delays",
+        "Determine whether the expected benefits were realized and capture lessons learned",
+        "Approve the original project budget",
+        "Select the vendor for the next project"
+      ],
+      answer: 1,
+      why: "The review closes the loop on the business case: did the benefits show up, do the controls work in real use, and what should the next project do differently? Budgets are approved before a project starts, and blame exercises teach teams to hide problems instead of reporting them."
+    }
+  ]
+},
+{
+  id: "d4", title: "Domain 4 · IS Operations and Business Resilience",
+  questions: [
+    {
+      stem: "The PRIMARY purpose of a business impact analysis is to:",
+      options: [
+        "Write step by step recovery procedures",
+        "Identify critical business processes and measure the impact of a disruption over time",
+        "Select the type of recovery site to contract",
+        "Test whether backups complete successfully"
+      ],
+      answer: 1,
+      why: "The BIA is the evidence base for everything in resilience. It ranks processes by criticality and shows how damage grows the longer they stay down, which is what justifies recovery timeframes and spending. Procedures, site choices, and tests all come after, and all of them should trace back to the BIA."
+    },
+    {
+      stem: "The PRIMARY objective of incident management is to:",
+      options: [
+        "Identify the root cause of recurring failures",
+        "Restore normal service as quickly as possible",
+        "Update the business continuity plan",
+        "Preserve forensic evidence for legal action"
+      ],
+      answer: 1,
+      why: "Incident management is about restoration speed: get the service back and reduce business impact now. Root cause analysis is the job of problem management, which works on a slower clock. Exams swap these two goals constantly, so anchor on it: incidents restore, problems prevent."
+    },
+    {
+      stem: "A recovery point objective of four hours MOST directly determines:",
+      options: [
+        "How quickly systems must be brought back online",
+        "The maximum amount of data loss, measured in time, and therefore how frequently backups or replication must occur",
+        "Whether a hot site or a cold site is required",
+        "How many staff must be on the recovery team"
+      ],
+      answer: 1,
+      why: "RPO is about data, not speed of restoration. A four hour RPO means the business can afford to lose at most four hours of transactions, so backups or replication must happen at least that often. How fast systems return is the recovery time objective. Site type and staffing follow from both numbers together."
+    },
+    {
+      stem: "Which of the following provides the BEST assurance that backup data can actually be used when it is needed?",
+      options: [
+        "Backup job logs showing successful completion",
+        "Written assurance from the backup software vendor",
+        "Periodic tests in which data is successfully restored",
+        "A documented backup policy approved by management"
+      ],
+      answer: 2,
+      why: "A completed backup job only proves data was written somewhere. A successful restore proves the media, the process, and the data all work together under real conditions. Auditors trust demonstrated results over logs, vendor claims, and policy documents every time."
+    },
+    {
+      stem: "Which disaster recovery test is the MOST thorough, but also the MOST disruptive to normal operations?",
+      options: [
+        "Tabletop walkthrough with the recovery team",
+        "Checklist review of the plan document",
+        "Full interruption test, in which primary systems are actually shut down",
+        "Desk review performed by the plan author"
+      ],
+      answer: 2,
+      why: "A full interruption test simulates the real event: production stops and recovery happens for real. Nothing else proves as much, and nothing else risks as much, which is why organizations build up to it through walkthroughs and partial tests first. The other options never touch a live system."
+    },
+    {
+      stem: "An organization has a detailed disaster recovery plan, but its business impact analysis is four years old and predates two major new systems. The auditor's GREATEST concern is that:",
+      options: [
+        "The plan document uses an outdated template",
+        "Recovery priorities and time objectives may no longer reflect actual business criticality",
+        "The plan is longer than it needs to be",
+        "Recovery testing is not performed every quarter"
+      ],
+      answer: 1,
+      why: "The plan inherits its priorities from the BIA. A stale BIA means the plan may restore the wrong systems first and miss the critical ones entirely, including systems that did not exist when the analysis was done. Format, length, and test frequency are secondary to a plan aimed at the wrong targets."
+    }
+  ]
+},
+{
+  id: "d5", title: "Domain 5 · Protection of Information Assets",
+  questions: [
+    {
+      stem: "Periodic reviews of user access entitlements should be performed and approved PRIMARILY by:",
+      options: [
+        "The IT help desk",
+        "The data owner",
+        "The internal auditor",
+        "The human resources department"
+      ],
+      answer: 1,
+      why: "The data owner is accountable for who should have access to their information, so the owner is the one who can meaningfully confirm that each user's access is still needed. IT can produce the lists and remove access. HR knows employment status. The auditor reviews the process, and must never approve access they may later audit."
+    },
+    {
+      stem: "Responsibility for determining the classification of an information asset rests PRIMARILY with:",
+      options: [
+        "The IT custodian who stores the data",
+        "The data owner",
+        "The security software vendor",
+        "Each individual end user"
+      ],
+      answer: 1,
+      why: "Classification is a business judgment about sensitivity and value, and the data owner owns that judgment. The custodian implements the handling and protection the classification requires. Vendors supply tools, and users follow the labels. Neither decides them."
+    },
+    {
+      stem: "An IS auditor discovers active system accounts belonging to employees who left the organization several months ago. The MOST significant risk from this finding is:",
+      options: [
+        "Wasted software license costs",
+        "Unauthorized access through dormant accounts that nobody is watching",
+        "An organization chart that is out of date",
+        "Longer password reset queues"
+      ],
+      answer: 1,
+      why: "Dormant accounts are unmonitored doors into the system, and former insiders know exactly where they lead. That is why access removal at termination should be immediate and why auditors treat orphaned accounts as a serious finding. License waste and paperwork issues are real but trivial next to an open, unwatched path in."
+    },
+    {
+      stem: "A digital signature PRIMARILY provides:",
+      options: [
+        "Confidentiality of the message contents",
+        "Authenticity, integrity, and nonrepudiation of the message",
+        "Guaranteed availability of the sending system",
+        "Compression that reduces message size"
+      ],
+      answer: 1,
+      why: "A digital signature proves who sent the message, proves it was not altered, and prevents the sender from credibly denying it later. It does not hide the contents. Confidentiality is the job of encryption, and signatures do nothing for availability."
+    },
+    {
+      stem: "A public facing web server should be placed PRIMARILY:",
+      options: [
+        "On the internal network, beside the file servers",
+        "In a demilitarized zone, segmented from the internal network",
+        "On the same network segment as the customer database",
+        "Outside any firewall, so customer traffic is not slowed down"
+      ],
+      answer: 1,
+      why: "Public systems are the most attacked systems an organization owns. A DMZ lets the public reach the web server while keeping a firewall between it and the internal network, so a compromised web server does not become a bridge inside. Putting it beside internal data, or outside all filtering, removes that protection."
+    },
+    {
+      stem: "Which of the following is the BEST example of a detective control?",
+      options: [
+        "A firewall rule that blocks traffic from untrusted networks",
+        "An intrusion detection system that alerts staff to suspicious activity",
+        "Encryption of sensitive data stored on disk",
+        "A policy that requires strong passwords"
+      ],
+      answer: 1,
+      why: "Detective controls identify and report events so someone can respond. An intrusion detection system watches and alerts, which is detection in its purest form. Firewall blocking and encryption prevent problems, and a policy is a directive that guides the other controls rather than detecting anything itself."
+    }
+  ]
+}
+];
+
+var state = {};
+var totalAnswered = 0, totalCorrect = 0, totalQuestions = 0;
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function updateScoreboard(){
+  document.getElementById("scoreText").textContent = totalCorrect + " / " + totalAnswered;
+  var pct = totalQuestions ? Math.round(totalAnswered / totalQuestions * 100) : 0;
+  document.getElementById("scoreMeter").style.width = pct + "%";
+  var note = document.getElementById("scoreNote");
+  if (totalAnswered === 0){
+    note.textContent = "No questions answered yet. Start with Domain 1 below. Aim to finish all 30, then redo any you missed from the explanations.";
+  } else if (totalAnswered < totalQuestions){
+    var acc = Math.round(totalCorrect / totalAnswered * 100);
+    note.textContent = "You have answered " + totalAnswered + " of " + totalQuestions + " questions, with " + totalCorrect + " correct so far (" + acc + " percent). Keep going domain by domain, and read the explanation on every miss.";
+  } else {
+    var finalAcc = Math.round(totalCorrect / totalQuestions * 100);
+    if (finalAcc >= 80){
+      note.textContent = "Full set complete: " + totalCorrect + " of " + totalQuestions + " correct (" + finalAcc + " percent). That is a strong practice result. Redo the missed ones once more this week, then move to timed mixed sets.";
+    } else if (finalAcc >= 60){
+      note.textContent = "Full set complete: " + totalCorrect + " of " + totalQuestions + " correct (" + finalAcc + " percent). Solid base. Your missed questions above are now your study list: work those topics, then reset and run the full set again.";
+    } else {
+      note.textContent = "Full set complete: " + totalCorrect + " of " + totalQuestions + " correct (" + finalAcc + " percent). Do not panic, this is what practice is for. Go back to the domain sections for your two weakest domains, study them, then reset and retake.";
+    }
+  }
+}
+
+function buildPractice(){
+  var root = document.getElementById("practiceRoot");
+  DOMAINS.forEach(function(domain){
+    state[domain.id] = { answered: 0, correct: 0 };
+    totalQuestions += domain.questions.length;
+
+    var section = el("div", "pdomain");
+    var head = el("div", "pdomain-head");
+    head.appendChild(el("h3", null, domain.title));
+    var dscore = el("div", "dscore");
+    dscore.id = "score-" + domain.id;
+    dscore.innerHTML = "Score: <b>0 / 0</b> of " + domain.questions.length;
+    head.appendChild(dscore);
+    section.appendChild(head);
+
+    domain.questions.forEach(function(q, qi){
+      var card = el("div", "qcard");
+      card.appendChild(el("div", "qnum", "Question " + (qi + 1) + " of " + domain.questions.length));
+      card.appendChild(el("p", "stem", q.stem));
+      var opts = el("div", "opts");
+      var letters = ["A", "B", "C", "D"];
+      var feedback = el("div", "feedback");
+      feedback.setAttribute("aria-live", "polite");
+
+      q.options.forEach(function(optText, oi){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        var letter = el("span", "letter", letters[oi]);
+        var txt = el("span", null, optText);
+        btn.appendChild(letter);
+        btn.appendChild(txt);
+        btn.addEventListener("click", function(){
+          if (card.dataset.done) return;
+          card.dataset.done = "1";
+          var correct = (oi === q.answer);
+          var buttons = opts.querySelectorAll(".opt");
+          buttons.forEach(function(b, bi){
+            b.disabled = true;
+            if (bi === q.answer) b.classList.add("correct");
+          });
+          if (!correct) btn.classList.add("wrong");
+          state[domain.id].answered += 1;
+          totalAnswered += 1;
+          if (correct){ state[domain.id].correct += 1; totalCorrect += 1; }
+          var ds = document.getElementById("score-" + domain.id);
+          ds.innerHTML = "Score: <b>" + state[domain.id].correct + " / " + state[domain.id].answered + "</b> of " + domain.questions.length;
+          feedback.className = "feedback show " + (correct ? "good" : "bad");
+          var verdict = el("span", "verdict", correct ? "Correct." : "Not quite. The correct answer is " + letters[q.answer] + ".");
+          var body = el("p", null, q.why);
+          feedback.appendChild(verdict);
+          feedback.appendChild(body);
+          updateScoreboard();
+        });
+        opts.appendChild(btn);
+      });
+
+      card.appendChild(opts);
+      card.appendChild(feedback);
+      section.appendChild(card);
+    });
+
+    root.appendChild(section);
+  });
+  updateScoreboard();
+}
+
+document.getElementById("resetAll").addEventListener("click", function(){
+  var root = document.getElementById("practiceRoot");
+  root.innerHTML = "";
+  state = {};
+  totalAnswered = 0; totalCorrect = 0; totalQuestions = 0;
+  buildPractice();
+  document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+buildPractice();
+
+/* Checklist progress counters (in session only) */
+document.querySelectorAll("[data-checkgroup]").forEach(function(card){
+  var boxes = card.querySelectorAll('input[type="checkbox"]');
+  var progress = card.querySelector("[data-progress]");
+  function refresh(){
+    var done = 0;
+    boxes.forEach(function(b){ if (b.checked) done += 1; });
+    progress.textContent = done + " of " + boxes.length + " done";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change", refresh); });
+  refresh();
+});
+</script>
+</body>
+</html>
