@@ -248,6 +248,33 @@
   .res h4{color:var(--ink);font-size:17px;margin-bottom:3px}
   .res p{font-size:15.5px;margin:0}
 
+  /* ---------- tabs ---------- */
+  .tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 2px}
+  .tabbtn{
+    font:inherit;font-size:15px;font-weight:600;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:999px;
+    padding:10px 18px;cursor:pointer;min-height:44px;
+  }
+  .tabbtn:hover{color:var(--ink);border-color:var(--blue)}
+  .tabbtn[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#04121f}
+  .tabpanel{display:none}
+  .tabpanel.active{display:block}
+  .tabpanel section:first-child{padding-top:28px}
+
+  /* ---------- expanders ---------- */
+  details.concepts-wrap{margin:4px 0 2px}
+  details.concepts-wrap summary, details.traps summary{
+    cursor:pointer;color:var(--blue);font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 0;list-style:none;
+  }
+  details.concepts-wrap summary::-webkit-details-marker,
+  details.traps summary::-webkit-details-marker{display:none}
+  details.concepts-wrap summary::after, details.traps summary::after{content:" +"}
+  details.concepts-wrap[open] summary::after, details.traps[open] summary::after{content:" \2212"}
+  details.traps summary .trap-label{display:inline;margin:0}
+  details.traps ul{margin-top:8px}
+
   footer{border-top:1px solid var(--line-soft);margin-top:56px;padding:28px 0 44px}
   footer p{font-size:14px;color:var(--muted);max-width:72ch}
 
@@ -272,14 +299,14 @@
 <nav class="topnav" aria-label="Page sections">
   <div class="wrap">
     <span class="brand">CYBER COMPLIANCE <span>ACADEMY</span></span>
-    <a href="#overview">Overview</a>
-    <a href="#strategy">How to think</a>
-    <a href="#domains">Domains</a>
-    <a href="#plan">12 week plan</a>
-    <a href="#checklists">Checklists</a>
-    <a href="#practice">Practice</a>
-    <a href="#resources">Resources</a>
-    <a href="#examday">Exam day</a>
+    <a href="#overview" data-tab-link="tab-overview">Overview</a>
+    <a href="#strategy" data-tab-link="tab-overview">How to think</a>
+    <a href="#domains" data-tab-link="tab-domains">Domains</a>
+    <a href="#plan" data-tab-link="tab-plan">12 week plan</a>
+    <a href="#checklists" data-tab-link="tab-plan">Checklists</a>
+    <a href="#practice" data-tab-link="tab-practice">Practice</a>
+    <a href="#resources" data-tab-link="tab-resources">Resources</a>
+    <a href="#examday" data-tab-link="tab-examday">Exam day</a>
     <a href="#community">Community</a>
   </div>
 </nav>
@@ -288,12 +315,12 @@
   <div class="wrap">
     <p class="kicker">Free guide · ISC2 CISSP</p>
     <h1>Pass the CISSP by thinking like a <span class="accent">manager</span>, not a manual.</h1>
-    <p class="lede">The CISSP is not a trivia test about tools. It is a judgment test. ISC2 wants to know whether you can protect the business, weigh risk, and pick the answer a seasoned security leader would pick. This guide teaches you <strong>all eight domains in plain English</strong>, shows you how the adaptive exam actually works, gives you a 12 week plan, and drills you with <strong>40 practice questions written at the management decision level</strong>.</p>
+    <p class="lede">ISC2 wants to know whether you can protect the business, weigh risk, and pick the answer a seasoned security leader would pick. This guide teaches you <strong>all eight domains in plain English</strong>, shows you how the adaptive exam actually works, gives you a 12 week plan, and drills you with <strong>40 practice questions written at the management decision level</strong>.</p>
     <div class="checkout" role="note" aria-label="This guide is free">
       <span class="tag">FREE GUIDE</span>
       <div>
         <h2>This whole guide is free</h2>
-        <p>No paywall, no checkout, nothing to buy. Read it here, work the practice questions, and share the link with anyone else studying for the CISSP.</p>
+        <p>No paywall, no checkout, nothing to buy. Read it here and work the practice questions.</p>
       </div>
     </div>
   </div>
@@ -301,25 +328,36 @@
 
 <main class="wrap">
 
+  <div class="tabbar" role="tablist" aria-label="Guide sections">
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-overview" aria-selected="true">Overview &amp; Mindset</button>
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-domains" aria-selected="false">Domains</button>
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-plan" aria-selected="false">Study Plan</button>
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-practice" aria-selected="false">Practice Questions</button>
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-resources" aria-selected="false">Resources</button>
+    <button type="button" class="tabbtn" role="tab" data-tab="tab-examday" aria-selected="false">Exam Day</button>
+  </div>
+
+  <div class="tabpanel active" id="tab-overview" role="tabpanel">
+
   <!-- ================= OVERVIEW ================= -->
   <section id="overview">
     <div class="sec-head">
       <span class="num">01 · THE EXAM</span>
       <h2 class="sec-title">Exam overview: what you are actually signing up for</h2>
-      <p>CISSP stands for Certified Information Systems Security Professional. It is ISC2's senior level certification, and it is the one hiring managers ask for most when they want proof that someone understands security broadly, not just one tool or one niche. Here is the exam itself, with no fluff.</p>
+      <p>CISSP stands for Certified Information Systems Security Professional. It is ISC2's senior level certification, and the one hiring managers ask for most as proof someone understands security broadly.</p>
     </div>
 
     <div class="facts">
       <div class="fact"><div class="big">100<span> to </span>150</div><div class="lbl">Questions. The exam is adaptive, so the exact count depends on how you answer.</div></div>
-      <div class="fact"><div class="big">3 <span>hrs</span></div><div class="lbl">Total time limit. That works out to roughly a minute to a minute and a half per question.</div></div>
+      <div class="fact"><div class="big">3 <span>hrs</span></div><div class="lbl">Total time limit for the full exam, however many questions you get.</div></div>
       <div class="fact"><div class="big">700<span>/1000</span></div><div class="lbl">Passing score, on a scaled score. It is not a straight percentage of questions right.</div></div>
       <div class="fact"><div class="big">$749</div><div class="lbl">Exam fee in US dollars for standard registration in the Americas. Regional pricing differs.</div></div>
     </div>
 
     <div class="panel">
       <h3>The format: a computerized adaptive test (CAT)</h3>
-      <p>The CISSP is delivered as a computerized adaptive test at a Pearson VUE testing center. Adaptive means the exam reacts to you. Answer a question correctly and the next one tends to get harder. Miss one and the next tends to get easier. The engine is constantly estimating whether you are above or below the passing standard, and it keeps asking questions until it is confident about your result, you hit 150 questions, or the 3 hours run out.</p>
-      <p>Two details matter. First, <strong>25 of the questions are unscored trial questions</strong> that ISC2 is testing for future exams. You cannot tell which ones they are, so treat every question like it counts. Second, <strong>you cannot go back</strong>. Once you submit an answer, it is locked. There is no flagging a question and returning to it later like on a normal test. That changes your whole strategy, and we cover it in detail in the strategy section below.</p>
+      <p>The CISSP is delivered as a computerized adaptive test at a Pearson VUE testing center. Adaptive means the exam reacts to you. Answer a question correctly and the next one tends to get harder. Miss one and the next tends to get easier. The engine keeps estimating whether you are above or below the passing standard until it is confident about your result, you hit 150 questions, or the 3 hours run out.</p>
+      <p>Two details matter. First, <strong>25 of the questions are unscored trial questions</strong> that ISC2 is testing for future exams. You cannot tell which ones they are, so treat every question like it counts. Second, <strong>you cannot go back</strong>. Once you submit an answer, it is locked. There is no flagging a question and returning to it later like on a normal test. The strategy section below covers what that changes.</p>
       <p class="sourcenote">Exam facts checked against ISC2's published exam information in November 2026. ISC2 has announced a new CISSP exam outline taking effect April 15, 2027, so if you plan to test after that date, confirm the current outline on the ISC2 website before you book.</p>
     </div>
 
@@ -327,8 +365,8 @@
       <h3>The experience requirement, in plain English</h3>
       <p>Passing the exam is only half of it. To hold the full CISSP, ISC2 requires <strong>five years of cumulative, paid work experience in information security, covering at least two of the eight domains</strong>. The experience does not have to be five straight years, and it does not have to be in a job with "security" in the title, as long as the actual work maps to the domains.</p>
       <ul class="tight">
-        <li><strong>The one year waiver.</strong> A four year college degree, or an approved credential on ISC2's published list, can substitute for one year. That drops the requirement to four years.</li>
-        <li><strong>The Associate of ISC2 route.</strong> If you pass the exam but do not have the experience yet, you can become an Associate of ISC2. You then have six years to earn the five years of experience and finish the process. This is the right path for career changers and students: pass now, and the full certification follows as the experience catches up.</li>
+        <li><strong>The one year waiver.</strong> A four year college degree, or an approved credential on ISC2's published list, can substitute for one year.</li>
+        <li><strong>The Associate of ISC2 route.</strong> If you pass the exam but do not have the experience yet, you can become an Associate of ISC2. You then have six years to earn the five years of experience and finish the process. This is the right path for career changers and students.</li>
         <li><strong>Endorsement.</strong> After you pass and meet the experience requirement, an existing ISC2 certified professional has to endorse your application, confirming your experience is real. If you do not know an ISC2 member, ISC2 itself can act as your endorser. ISC2 also audits a sample of applications, so keep your employment records straight.</li>
         <li><strong>Staying certified.</strong> Once certified, you pay an annual maintenance fee (currently $135 a year, and one fee covers all your ISC2 certifications) and earn continuing professional education credits to stay in good standing.</li>
       </ul>
@@ -336,9 +374,9 @@
 
     <div class="panel">
       <h3>The eight domains</h3>
-      <p>Every question maps to one domain, and each domain's exam weight, taken from the current exam outline, is shown in its section below. Notice that no domain is small enough to skip, and the adaptive engine judges you across the exam as a whole.</p>
+      <p>Every question maps to one domain, and each domain's exam weight, taken from the current exam outline, is shown in its section below.</p>
       <ul class="tight">
-        <li><strong>Domain 1, Security and Risk Management.</strong> The biggest domain, and the most managerial.</li>
+        <li><strong>Domain 1, Security and Risk Management.</strong> </li>
         <li><strong>Domain 2, Asset Security.</strong></li>
         <li><strong>Domain 3, Security Architecture and Engineering.</strong></li>
         <li><strong>Domain 4, Communication and Network Security.</strong></li>
@@ -355,7 +393,7 @@
     <div class="sec-head">
       <span class="num">02 · THE MINDSET</span>
       <h2 class="sec-title">How to read CISSP questions and pick the most correct answer</h2>
-      <p>Most people who fail the CISSP know plenty of security. They fail because they answer like a technician when the exam is grading them like a manager. This section is the highest value reading in this whole guide. Come back to it the week before your exam.</p>
+      <p>Most people who fail the CISSP know plenty of security. They fail on mindset, not knowledge. Come back to this section the week before your exam.</p>
     </div>
 
     <div class="panel">
@@ -366,18 +404,18 @@
         <li><strong>Policy and process come before technology.</strong> If one option says "update the policy" or "get management approval" and another says "deploy the tool," the process answer is usually correct. Tools enforce decisions. They do not make them.</li>
         <li><strong>The most correct answer is often the broadest one.</strong> CISSP options love to offer one narrow fix and one complete approach. "Encrypt the database" versus "implement a data protection program" is a classic shape. When in doubt, the answer that addresses the root cause at the program level usually wins.</li>
         <li><strong>Prevention beats detection, and both beat reaction.</strong> Given a choice between stopping a problem, catching it, or cleaning it up, the exam prefers stopping it.</li>
-        <li><strong>Due diligence before due care.</strong> Research, assess, and plan first (due diligence). Then act on what you learned (due care). Options that jump straight to action before assessment are suspect.</li>
+        <li><strong>Due diligence before due care.</strong> Research and assess before you act. Domain 1 defines both terms in full. Options that jump straight to action before assessment are suspect.</li>
       </ul>
     </div>
 
     <div class="panel">
       <h3>Read the question like it owes you money</h3>
       <ol class="tight">
-        <li><strong>Find the actual ask.</strong> If the scenario is long, read the last sentence first. Half the scenario is usually scene setting. The real question hides in words like BEST, FIRST, MOST, PRIMARY, and LEAST. Those words are the question. A question asking for the FIRST step wants the earliest action in the correct sequence, not the most important one.</li>
+        <li><strong>Find the actual ask.</strong> If the scenario is long, read the last sentence first. The real question hides in words like BEST, FIRST, MOST, PRIMARY, and LEAST. A question asking for the FIRST step wants the earliest action in the correct sequence, not the most important one.</li>
         <li><strong>Identify your role.</strong> Are you the CISO, a security manager, an auditor, or an engineer in this scenario? The same situation has different right answers depending on the chair you sit in. CISSP defaults to the manager or advisor chair.</li>
-        <li><strong>Kill the obviously wrong options.</strong> Most questions have two options you can eliminate fast: one that violates a basic principle, and one that is technically true but does not answer the question asked. Now you are choosing between two, and that is where the manager mindset earns its keep.</li>
-        <li><strong>Watch for absolutes.</strong> Options with "always," "never," "all," or "only" are usually wrong in a risk based field. Security is about balancing risk against the business, and absolute answers rarely balance anything.</li>
-        <li><strong>Do not import your workplace.</strong> Your company might do it differently. Answer the way ISC2's body of knowledge says it should be done, in a well run organization with mature processes. The exam tests the ideal, not your employer's shortcuts.</li>
+        <li><strong>Kill the obviously wrong options.</strong> Most questions have two options you can eliminate fast: one that violates a basic principle, and one that is technically true but does not answer the question asked. Now you are choosing between two.</li>
+        <li><strong>Watch for absolutes.</strong> Options with "always," "never," "all," or "only" are usually wrong in a risk based field. Security is about balancing risk against the business.</li>
+        <li><strong>Do not import your workplace.</strong> Answer the way ISC2's body of knowledge says it should be done, in a well run organization with mature processes.</li>
       </ol>
     </div>
 
@@ -388,18 +426,22 @@
         <li><strong>There is no going back, so slow down early.</strong> The first questions carry heavy weight because the engine is still forming its estimate of you. Give the first 25 to 30 questions a little extra care. A careless early miss costs more than a careless late miss.</li>
         <li><strong>Getting hard questions is good news.</strong> If the questions feel brutal, that usually means the engine thinks you are above the line and is probing how far above. Struggling against hard questions is what passing feels like. A run of easy questions late in the exam is the worrying sign, not hard ones.</li>
         <li><strong>The exam can end at 100 questions, and that means nothing by itself.</strong> It ends when the engine is confident you are above or below the standard. People pass at 100 questions and fail at 100 questions. Do not try to read your result from the question count, and do not panic if it runs to 150. Plenty of people pass on the final stretch.</li>
-        <li><strong>Every question is a fresh start.</strong> Because you cannot review or change answers, dwelling on the last question only damages the next one. Answer it, release it, move on. Train this in practice sets: no going back, ever.</li>
+        <li><strong>Every question is a fresh start.</strong> Dwelling on the last question only damages the next one. Answer it, release it, move on.</li>
         <li><strong>Pace for 150 questions, not 100.</strong> Plan your time as if you will see all 150. That is about 1 minute and 12 seconds per question across 3 hours. If the exam ends early, great. If it does not, you will not be sprinting at the end, and running out of time with questions unanswered is one of the few ways to fail an exam you were otherwise passing.</li>
       </ul>
     </div>
   </section>
+
+  </div>
+
+  <div class="tabpanel" id="tab-domains" role="tabpanel">
 
   <!-- ================= DOMAINS ================= -->
   <section id="domains">
     <div class="sec-head">
       <span class="num">03 · THE EIGHT DOMAINS</span>
       <h2 class="sec-title">Every domain, taught in plain English</h2>
-      <p>Read each domain the same way: what it is really about, the key concepts translated out of exam speak, and the manager mindset that unlocks its questions. Do not skim the mindset boxes. On test day, they are worth more than the definitions.</p>
+      <p>Read each domain the same way: what it is really about, the key concepts translated out of exam speak, and the manager mindset that unlocks its questions.</p>
     </div>
 
     <article class="domain" id="domain1">
@@ -409,30 +451,30 @@
         <span class="weight">Exam weight <b>16%</b></span>
       </div>
       <div class="domain-body">
-        <p>This is the foundation domain and the biggest one on the exam. It covers how security is governed: the policies, laws, ethics, and risk decisions that everything else hangs on. If Domain 1 is the "why and who decides" domain, the other seven are the "how." Expect questions about risk analysis, governance frameworks, legal obligations, business continuity, and professional ethics. Almost everything here is management level thinking, which is why it is weighted the heaviest.</p>
-        <div class="concepts">
+        <p>This is the foundation domain and the biggest one on the exam. It covers how security is governed: the policies, laws, ethics, and risk decisions that everything else hangs on.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
           <div><b>CIA triad</b><span>Confidentiality, integrity, availability. The three things every control is ultimately protecting. When a question describes a harm, name which leg of the triad broke.</span></div>
           <div><b>Risk management</b><span>Identify assets and threats, judge how bad and how likely, then treat the risk: avoid it, transfer it (insurance), mitigate it (controls), or accept it in writing. You never eliminate risk.</span></div>
           <div><b>Quantitative vs qualitative risk analysis</b><span>Quantitative uses real numbers: asset value times exposure factor gives single loss expectancy, times annual rate of occurrence gives annualized loss expectancy. Qualitative uses judgment, scales, and scenarios. Know the formulas cold.</span></div>
-          <div><b>Governance and policy hierarchy</b><span>Policies sit at the top (management intent), then standards (mandatory specifics), then procedures (step by step), then guidelines (recommended). Senior management owns the program. Nobody outranks that on the exam.</span></div>
+          <div><b>Governance and policy hierarchy</b><span>Policies sit at the top (management intent), then standards (mandatory specifics), then procedures (step by step), then guidelines (recommended). Senior management owns the program.</span></div>
           <div><b>Due diligence and due care</b><span>Due diligence is doing the homework: researching risks before acting. Due care is doing the right thing with what you learned. Skipping either one is how organizations end up negligent in court.</span></div>
           <div><b>Business continuity and disaster recovery</b><span>BCP keeps the business running through a disruption; DRP restores IT after one. A business impact analysis (BIA) comes first and produces the numbers that drive everything: maximum tolerable downtime, recovery time objective, recovery point objective.</span></div>
           <div><b>Legal and regulatory basics</b><span>Know the big names and what they govern: GDPR for personal data in Europe, HIPAA for US health data, plus computer crime laws and intellectual property types (copyright, trademark, patent, trade secret).</span></div>
           <div><b>ISC2 Code of Ethics</b><span>Four canons, in priority order: protect society and the public trust, act honorably and legally, serve principals diligently, and advance the profession. Canon one beats your employer's wishes when they conflict.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 1</span>
         <p>Security exists to support the business, never the other way around. Senior management is ultimately accountable for risk, and risk decisions get made with business impact numbers, not fear. When a question pits a security wish against a business need, the correct answer almost always involves assessing the risk, presenting it to management, and letting the business own the decision. And if people could get hurt, that outranks every dollar figure.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
           <li>The CISO is rarely the one who "accepts" risk in a correct answer. The business owner or senior management accepts risk.</li>
           <li>A control that costs more than the loss it prevents is a bad control. The exam loves testing whether you will spend $100,000 to protect $10,000.</li>
-          <li>The BIA comes before choosing recovery strategies. Any answer that picks a hot site before doing a BIA has the order wrong.</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain2">
@@ -442,29 +484,22 @@
         <span class="weight">Exam weight <b>10%</b></span>
       </div>
       <div class="domain-body">
-        <p>Asset Security is about knowing what you have, deciding how sensitive it is, and protecting it for its whole life, from creation to destruction. It is the smallest domain by weight, but it is full of clean, testable definitions, which makes it easy points if you learn the vocabulary precisely.</p>
-        <div class="concepts">
+        <p>Asset Security is about knowing what you have, deciding how sensitive it is, and protecting it for its whole life, from creation to destruction. It is full of clean, testable definitions, which makes it easy points if you learn the vocabulary precisely.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
           <div><b>Classification</b><span>Labeling information by sensitivity so people know how to handle it. Government style: Top Secret, Secret, Confidential, Unclassified. Commercial style: Confidential, Private, Sensitive, Public. Classification is driven by the damage a leak would cause.</span></div>
-          <div><b>Data roles</b><span>The owner (a senior person accountable for the data and its classification), the custodian (the team that stores, backs up, and protects it day to day), the processor (anyone handling it under instruction), and the user. Ownership means accountability, not possession.</span></div>
-          <div><b>Data lifecycle</b><span>Create, store, use, share, archive, destroy. Controls have to follow the data through every stage, and destruction is a real stage with real methods, not an afterthought.</span></div>
+          <div><b>Data roles</b><span>The owner (a senior person accountable for the data and its classification), the custodian (the team that stores, backs up, and protects it day to day), the processor (anyone handling it under instruction), and the user.</span></div>
+          <div><b>Data lifecycle</b><span>Create, store, use, share, archive, destroy. Controls have to follow the data through every stage, and destruction is a real stage, not an afterthought.</span></div>
           <div><b>Retention and destruction</b><span>Keep data only as long as law or business need requires, because everything you keep is something you can lose in a breach. Destruction methods scale with sensitivity: clearing, purging, degaussing, and physical destruction. Know which ones actually defeat forensic recovery.</span></div>
           <div><b>Data states</b><span>Data at rest (on a disk), in transit (moving across a network), and in use (in memory while being processed). Each state needs its own protection, and encryption questions usually hinge on which state is exposed.</span></div>
           <div><b>Privacy concepts</b><span>Personal data gets special handling: collect the minimum, use it only for the stated purpose, and respect data subject rights. Know the difference between a data controller (decides why and how) and a data processor (acts on instructions).</span></div>
           <div><b>Handling and marking</b><span>Labels and handling rules only work if people are trained on them. Sensitive media gets logged, transported carefully, and stored with access limited to need to know.</span></div>
-          <div><b>Scoping and tailoring</b><span>When applying a control baseline, scoping picks which controls apply to your situation and tailoring adjusts them. It is how a generic framework becomes your actual standard.</span></div>
+          <div><b>Scoping and tailoring</b><span>When applying a control baseline, scoping picks which controls apply to your situation and tailoring adjusts them.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 2</span>
-        <p>You cannot protect what you do not know you have. The manager's job here is accountability: every important asset gets an owner, a classification, and handling rules that match its value. When a question asks who is responsible for classifying data or deciding its protection level, the answer is the data owner, never the IT department. IT implements. The owner decides.</p>
-      </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
-        <ul>
-          <li>Formatting a drive is not secure destruction. Neither is deleting files. The exam expects purging, degaussing, or physical destruction for sensitive media.</li>
-          <li>Classification levels are based on the impact of disclosure, not on who created the data or how technical it is.</li>
-          <li>The custodian protects the data but does not decide its classification. Do not let an answer hand the custodian the owner's job.</li>
-        </ul>
+        <p>You cannot protect what you do not know you have. The manager's job here is accountability: every important asset gets an owner, a classification, and handling rules that match its value. Classification and protection levels are the data owner's call, never the IT department's. IT implements. The owner decides.</p>
       </div>
     </article>
 
@@ -475,30 +510,30 @@
         <span class="weight">Exam weight <b>13%</b></span>
       </div>
       <div class="domain-body">
-        <p>This is the most technical domain: how systems are designed and built so security is baked in rather than bolted on. It covers security models, cryptography, and physical security. Candidates often fear this domain, but the exam tests concepts and tradeoffs far more than math. If you understand what each thing is for and where it breaks, you can answer most of these questions.</p>
-        <div class="concepts">
-          <div><b>Security models</b><span>Bell-LaPadula protects confidentiality (no read up, no write down). Biba protects integrity (no read down, no write up). Clark-Wilson protects integrity in commercial systems through well formed transactions and separation of duties. Know which property each model serves.</span></div>
+        <p>This is the most technical domain: how systems are designed and built so security is baked in rather than bolted on. It covers security models, cryptography, and physical security. The exam tests concepts and tradeoffs far more than math: what each thing is for, and where it breaks.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
+          <div><b>Security models</b><span>Bell-LaPadula protects confidentiality (no read up, no write down). Biba protects integrity (no read down, no write up). Clark-Wilson protects integrity in commercial systems through well formed transactions and separation of duties.</span></div>
           <div><b>Symmetric vs asymmetric encryption</b><span>Symmetric (AES) uses one shared key: fast, great for bulk data, but key distribution is the headache. Asymmetric (RSA, elliptic curve) uses a key pair: slower, but it solves distribution and enables digital signatures.</span></div>
           <div><b>Hashing and digital signatures</b><span>A hash proves data has not changed (integrity). A digital signature combines hashing with asymmetric crypto to prove who sent something and that it was not altered, which also gives nonrepudiation: the sender cannot credibly deny it.</span></div>
-          <div><b>PKI and certificates</b><span>A certificate authority vouches that a public key belongs to someone. Certificates get checked for expiry and revocation. Trust chains are why your browser believes a website is who it claims to be.</span></div>
+          <div><b>PKI and certificates</b><span>A certificate authority vouches that a public key belongs to someone. Certificates get checked for expiry and revocation.</span></div>
           <div><b>Cryptographic attacks</b><span>Know the names and shapes: brute force, birthday attacks against hashes, man in the middle, replay, and rainbow tables against unsalted password hashes. Salting defeats precomputation.</span></div>
-          <div><b>Design principles</b><span>Defense in depth (layers), least privilege, fail secure (when it breaks, it breaks closed), complete mediation (check every access), and economy of mechanism (simple designs are easier to secure). Zero trust thinking runs through the modern version of this domain.</span></div>
+          <div><b>Design principles</b><span>Defense in depth (layers), least privilege, fail secure (when it breaks, it breaks closed), complete mediation (check every access), and economy of mechanism (simple designs are easier to secure).</span></div>
           <div><b>Trusted computing</b><span>A trusted platform module (TPM) and hardware security modules protect keys in hardware. Secure boot and measured boot verify the system has not been tampered with before it runs.</span></div>
-          <div><b>Physical security</b><span>Fences, lighting, cameras, guards, and locks work as layers: deter, detect, delay, respond. Life safety always outranks asset protection, and fire suppression choices trade equipment damage against human safety.</span></div>
+          <div><b>Physical security</b><span>Fences, lighting, cameras, guards, and locks work as layers: deter, detect, delay, respond. Fire suppression choices trade equipment damage against human safety.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 3</span>
-        <p>Architecture decisions are risk decisions made early, when they are cheap. The manager asks: what are we protecting, against whom, and what does this design choice cost us in usability and money? Perfect cryptography implemented badly still fails, so implementation and key management matter more than algorithm bragging rights. And when a design question offers a stronger control that breaks the business process, the exam usually wants the layered, balanced design instead.</p>
+        <p>Architecture decisions are risk decisions made early, when they are cheap. The manager asks: what are we protecting, against whom, and what does this design choice cost us in usability and money? Perfect cryptography implemented badly still fails, so implementation and key management matter more than algorithm bragging rights.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
           <li>Encryption does not provide integrity by itself in the way the exam means it. Hashing proves integrity; a signature adds authenticity.</li>
-          <li>Bell-LaPadula is confidentiality, Biba is integrity. Swapping them is the single most common Domain 3 miss.</li>
           <li>Kerckhoffs's principle: a system should stay secure even if everything except the key is public. Security through obscurity is not a control.</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain4">
@@ -508,30 +543,31 @@
         <span class="weight">Exam weight <b>13%</b></span>
       </div>
       <div class="domain-body">
-        <p>This domain covers how data moves: network design, segmentation, secure protocols, and the attacks that target traffic. Networking veterans find it comfortable; everyone else should focus on the purpose of each technology and where it sits, rather than memorizing packet details. The exam asks "which control, placed where, stops this" far more than it asks for port numbers, though a handful of classic ports are worth knowing.</p>
-        <div class="concepts">
-          <div><b>OSI and TCP/IP models</b><span>Know what lives at each layer and which attacks hit which layer. Encapsulation, and the fact that different controls (firewalls, TLS, IPsec) operate at different layers, explains half the questions in this domain.</span></div>
+        <p>This domain covers how data moves: network design, segmentation, secure protocols, and the attacks that target traffic. Focus on the purpose of each technology and where it sits, rather than memorizing packet details. The exam asks "which control, placed where, stops this" far more than it asks for port numbers, though a handful of classic ports are worth knowing.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
+          <div><b>OSI and TCP/IP models</b><span>Know what lives at each layer and which attacks hit which layer. Encapsulation, and the fact that different controls (firewalls, TLS, IPsec) operate at different layers, explains much of this domain.</span></div>
           <div><b>Segmentation</b><span>Splitting a network into zones (VLANs, subnets, microsegmentation) so a breach in one area cannot roam freely. The DMZ holds public facing systems between two firewalls, separated from the internal network.</span></div>
-          <div><b>Firewalls and proxies</b><span>Packet filtering is basic and stateless; stateful inspection tracks connections; application layer gateways and web proxies understand the actual protocol. Next generation firewalls bundle inspection features. Each step up costs more and sees more.</span></div>
+          <div><b>Firewalls and proxies</b><span>Packet filtering is basic and stateless; stateful inspection tracks connections; application layer gateways and web proxies understand the actual protocol. Next generation firewalls bundle inspection features.</span></div>
           <div><b>Secure protocols</b><span>TLS protects web and many application sessions. IPsec protects at the network layer and powers most VPNs, in tunnel mode for site to site and transport mode for host to host. SSH replaces Telnet, SFTP and FTPS replace FTP, DNSSEC protects DNS answers, and WPA3 protects modern Wi-Fi.</span></div>
           <div><b>Network attacks</b><span>Man in the middle, spoofing, ARP and DNS poisoning, denial of service and distributed denial of service, eavesdropping, and wireless attacks like evil twins. For each, know the countermeasure, not just the name.</span></div>
-          <div><b>Remote access and VPNs</b><span>Site to site VPNs connect networks; remote access VPNs connect people. Split tunneling (some traffic outside the tunnel) is convenient and risky, which is why exam answers treat it cautiously.</span></div>
+          <div><b>Remote access and VPNs</b><span>Site to site VPNs connect networks; remote access VPNs connect people. Split tunneling (some traffic outside the tunnel) is convenient and risky, and exam answers treat it cautiously.</span></div>
           <div><b>Wireless security</b><span>WPA2 and WPA3 with enterprise authentication (802.1X) beat any shared password setup. Rogue access points and weak personal mode deployments are the classic findings.</span></div>
-          <div><b>Network access control</b><span>NAC checks a device's identity and health before letting it on the network, and can quarantine anything that fails. It answers "should this device be here at all" before access control answers "what can it do."</span></div>
+          <div><b>Network access control</b><span>NAC checks a device's identity and health before letting it on the network, and can quarantine anything that fails.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 4</span>
         <p>Networks are about boundaries and trust. The manager's instinct is to shrink what any single compromise can reach: segment, encrypt traffic that crosses untrusted space, and never let convenience quietly delete a boundary. When a question offers a faster or easier network design that removes segmentation or encryption, that is usually the trap. Availability matters too: a network so locked down that the business cannot work has failed its actual job.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
           <li>IPsec tunnel mode encrypts the whole original packet, which is why it suits VPNs between gateways. Transport mode only protects the payload.</li>
           <li>A DMZ is not part of the internal network. Answers that place sensitive databases in the DMZ are wrong by design.</li>
           <li>Switches reduce casual eavesdropping compared to hubs, but ARP poisoning still lets an attacker intercept on a switched network. "Switched" does not mean "safe."</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain5">
@@ -541,30 +577,31 @@
         <span class="weight">Exam weight <b>13%</b></span>
       </div>
       <div class="domain-body">
-        <p>IAM is the domain of "who are you, and what are you allowed to touch." It covers identity proofing, authentication, authorization models, and the full account lifecycle. It shows up constantly in real GRC and audit work too, because access reviews and provisioning evidence are what auditors ask for first.</p>
-        <div class="concepts">
+        <p>IAM is the domain of "who are you, and what are you allowed to touch." It covers identity proofing, authentication, authorization models, and the full account lifecycle. It shows up constantly in audit work too: access reviews and provisioning evidence are what auditors ask for first.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
           <div><b>Identification and authentication</b><span>Identification is claiming an identity ("I am Tanner"). Authentication is proving it. The factors: something you know (password), something you have (token or phone), something you are (biometrics). Two factors from two different categories is real multifactor authentication; two passwords is not.</span></div>
           <div><b>Biometrics tradeoffs</b><span>Systems balance false accepts (wrong person let in, the dangerous error) against false rejects (right person locked out). The crossover error rate is where the two are equal, and lower is better. Type 2 errors (false accepts) are the security failure.</span></div>
-          <div><b>Authorization models</b><span>Role based (RBAC) assigns permissions by job role and is the enterprise default. Rule based uses conditions. Attribute based (ABAC) decides on attributes of user, resource, and context. Mandatory access control uses classification labels; discretionary lets owners decide. Know which fits which scenario.</span></div>
+          <div><b>Authorization models</b><span>Role based (RBAC) assigns permissions by job role and is the enterprise default. Rule based uses conditions. Attribute based (ABAC) decides on attributes of user, resource, and context. Mandatory access control uses classification labels; discretionary lets owners decide.</span></div>
           <div><b>SSO and federation</b><span>Single sign on means one login, many systems. Federation extends trust across organizations using SAML for web apps, OAuth 2.0 for delegated authorization, and OpenID Connect for identity on top of OAuth. Kerberos handles SSO inside a Windows style domain using tickets.</span></div>
-          <div><b>Access control principles</b><span>Least privilege (only what the job needs), need to know, and separation of duties (no single person can complete a sensitive process alone, which is the classic fraud control). These three answer a surprising share of IAM questions.</span></div>
-          <div><b>Account lifecycle</b><span>Provisioning when someone joins, adjustment when they move roles (where privilege creep is born), regular access reviews and recertification, and fast deprovisioning when they leave. Orphaned and dormant accounts are audit findings waiting to happen.</span></div>
+          <div><b>Access control principles</b><span>Least privilege (only what the job needs), need to know, and separation of duties (no single person can complete a sensitive process alone, which is the classic fraud control).</span></div>
+          <div><b>Account lifecycle</b><span>Provisioning when someone joins, adjustment when they move roles (where privilege creep is born), regular access reviews and recertification, and fast deprovisioning when they leave.</span></div>
           <div><b>Privileged access</b><span>Admin accounts get extra controls: separate accounts for admin work, just in time elevation instead of standing privileges, session recording, and vaulting of credentials in a PAM solution.</span></div>
-          <div><b>Identity proofing and registration</b><span>Before credentials are issued, the organization verifies the person is who they claim to be. Weak proofing at enrollment quietly undermines every control that comes after it.</span></div>
+          <div><b>Identity proofing and registration</b><span>Before credentials are issued, the organization verifies the person is who they claim to be. Weak proofing at enrollment undermines every control after it.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 5</span>
-        <p>Access is a business decision about trust, owned by management and data owners, not a help desk favor. The manager's habits: grant the minimum, review it on a schedule, remove it fast when people move or leave, and make one person alone unable to both commit and conceal fraud. When a scenario shows excessive access, the fix is process (reviews, recertification, separation of duties) before it is technology.</p>
+        <p>Access is a business decision about trust, owned by management and data owners, not a help desk favor. The manager's habits: grant the minimum, review it on a schedule, remove it fast when people move or leave, and make one person alone unable to both commit and conceal fraud. When a scenario shows excessive access, the fix is process: reviews, recertification, separation of duties.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
-          <li>A password plus a PIN is still one factor. Both are "something you know." The exam counts categories, not credentials.</li>
+          <li>A password plus a PIN you type in alongside it is still one factor. Both are "something you know," so the exam counts categories, not credentials. That is different from a code sent to a phone you hold, which adds the "something you have" category.</li>
           <li>OAuth by itself is authorization, not authentication. OpenID Connect is the identity layer. Questions love that distinction.</li>
           <li>Access reviews are detective. Provisioning approvals are preventive. Do not let an answer swap their jobs.</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain6">
@@ -574,30 +611,29 @@
         <span class="weight">Exam weight <b>12%</b></span>
       </div>
       <div class="domain-body">
-        <p>This domain is about checking whether security actually works: audits, vulnerability scans, penetration tests, and reviewing logs. It is the "trust but verify" domain, and it leans heavily on knowing which type of test does what, who should perform it, and what independence means.</p>
-        <div class="concepts">
-          <div><b>Vulnerability assessment vs penetration test</b><span>A vulnerability assessment finds and lists weaknesses, usually with scanners, and does not exploit them. A penetration test goes further and actively exploits weaknesses to prove real impact. Scanning is broad and safe; pen testing is narrow and deep.</span></div>
-          <div><b>Test knowledge levels</b><span>Black box testers know nothing about the target (like an outside attacker). White box testers get full documentation and access. Gray box sits between, often simulating an insider with limited access. The right choice depends on what you are trying to prove.</span></div>
+        <p>This domain is about checking whether security actually works: audits, vulnerability scans, penetration tests, and reviewing logs. It leans on knowing which type of test does what, who should perform it, and what independence means.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
+          <div><b>Vulnerability assessment vs penetration test</b><span>A vulnerability assessment finds and lists weaknesses, usually with scanners, and does not exploit them. A penetration test goes further and actively exploits weaknesses to prove real impact.</span></div>
+          <div><b>Test knowledge levels</b><span>Black box testers know nothing about the target (like an outside attacker). White box testers get full documentation and access. Gray box sits between, often simulating an insider with limited access.</span></div>
           <div><b>Audits and independence</b><span>Audits compare reality against policy and standards, and they only mean something if the auditor is independent of the team being audited. Internal audit, external audit, and third party attestation carry increasing levels of outside trust.</span></div>
-          <div><b>SOC reports</b><span>SOC 1 covers controls affecting financial reporting. SOC 2 covers security, availability, processing integrity, confidentiality, and privacy (the Trust Services Criteria) and is the one customers ask vendors for. SOC 3 is a public summary of SOC 2. Type I reports describe design at a point in time; Type II reports test operating effectiveness over a period.</span></div>
-          <div><b>Log review and monitoring</b><span>Logs are evidence. Reviewing them, ideally with a SIEM correlating events across systems, is how assessments and investigations actually find things. Know what clipping levels are: thresholds that keep routine noise from drowning real signals.</span></div>
-          <div><b>Code review and testing types</b><span>Static analysis (SAST) reads code without running it. Dynamic analysis (DAST) tests the running application. Fuzzing throws malformed input at software to find crashes and flaws. Each finds bugs the others miss.</span></div>
+          <div><b>SOC reports</b><span>SOC 1 covers controls affecting financial reporting. SOC 2 covers security, availability, processing integrity, confidentiality, and privacy (the Trust Services Criteria) . SOC 3 is a public summary of SOC 2. Type I reports describe design at a point in time; Type II reports test operating effectiveness over a period.</span></div>
+          <div><b>Log review and monitoring</b><span>Logs are evidence. Reviewing them, ideally with a SIEM correlating events across systems, is how assessments find things. Know what clipping levels are: thresholds that keep routine noise from drowning real signals.</span></div>
+          <div><b>Code review and testing types</b><span>Static analysis (SAST) reads code without running it. Dynamic analysis (DAST) tests the running application. Fuzzing throws malformed input at software to find crashes and flaws.</span></div>
           <div><b>Social engineering tests</b><span>Phishing simulations and pretexting test the human layer. Results feed training, not punishment, in a well run program.</span></div>
           <div><b>Test planning and rules of engagement</b><span>Every test needs management approval, defined scope, and rules of engagement before it starts. An unauthorized "test" is indistinguishable from an attack, legally and operationally.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 6</span>
-        <p>Testing exists to give management trustworthy information, not to embarrass the operations team. The manager insists on independence, written authorization, and remediation tracking: a finding that nobody owns and nobody retests is just paperwork. Also remember that the people who built a control should not be the ones who grade it. That separation is the whole point of assessment.</p>
+        <p>Testing exists to give management trustworthy information, not to embarrass the operations team. The manager insists on independence, written authorization, and remediation tracking: a finding that nobody owns and nobody retests is just paperwork.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
-          <li>A SOC 2 Type I report does not prove controls worked over time. Only Type II covers operating effectiveness across a period.</li>
           <li>Finding a vulnerability is not the same as exploiting it. If the scenario says "prove the attacker could reach the data," that is penetration testing, not scanning.</li>
-          <li>Testing without written management approval is the wrong answer even if the technique described is perfect.</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain7">
@@ -607,30 +643,29 @@
         <span class="weight">Exam weight <b>13%</b></span>
       </div>
       <div class="domain-body">
-        <p>Security Operations is the day to day domain: incident response, investigations, logging, change control, patching, and keeping services available and recoverable. It overlaps Domain 1 on continuity and Domain 6 on logging, and it is where many questions describe something going wrong and ask what happens next, in what order.</p>
-        <div class="concepts">
-          <div><b>Incident response lifecycle</b><span>A common model: preparation, detection and analysis, containment, eradication, recovery, and lessons learned. Containment before eradication (stop the bleeding first), and lessons learned is a real phase, not a courtesy meeting.</span></div>
+        <p>Security Operations is the day to day domain: incident response, investigations, logging, change control, patching, and keeping services available and recoverable. Its questions usually describe something going wrong and ask what happens next, in what order.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
+          <div><b>Incident response lifecycle</b><span>A common model: preparation, detection and analysis, containment, eradication, recovery, and lessons learned. Containment before eradication, and lessons learned is a real phase, not a courtesy meeting.</span></div>
           <div><b>Order of volatility</b><span>Evidence disappears in a predictable order: CPU registers and cache first, then memory, then network state, then disk, then backups and logs. Collect the most volatile evidence first or lose it forever.</span></div>
-          <div><b>Chain of custody and evidence handling</b><span>Document who collected evidence, when, how, and every hand it passed through. Image drives with write blockers, hash the images, and store originals untouched. Sloppy handling makes good evidence worthless in court.</span></div>
-          <div><b>Change and configuration management</b><span>Changes get requested, assessed for risk, approved, tested, implemented, and documented, with a backout plan. Emergency changes still get reviewed after the fact. Most outages and many breaches trace back to uncontrolled change.</span></div>
-          <div><b>Patch and vulnerability management</b><span>Find, prioritize by risk, test, deploy, verify. Patching everything instantly without testing breaks operations; patching nothing invites breach. The exam wants the risk based middle.</span></div>
-          <div><b>Backups and recovery strategies</b><span>Full, incremental, and differential backups trade backup time against restore time. Recovery sites scale from cold (empty space, slowest) to warm to hot (live replica, fastest and priciest), with cloud options now filling the gaps. The BIA's recovery objectives pick the strategy, not the other way around.</span></div>
-          <div><b>Logging, monitoring, and detection</b><span>SIEM for correlation, IDS to detect, IPS to block, EDR on endpoints, and honeypots to lure and study attackers. Know which tool watches what, and that detection without a response process is just expensive record keeping.</span></div>
+          <div><b>Chain of custody and evidence handling</b><span>Document who collected evidence, when, how, and every hand it passed through. Image drives with write blockers, hash the images, and store originals untouched.</span></div>
+          <div><b>Change and configuration management</b><span>Changes get requested, assessed for risk, approved, tested, implemented, and documented, with a backout plan. Emergency changes still get reviewed after the fact.</span></div>
+          <div><b>Patch and vulnerability management</b><span>Find, prioritize by risk, test, deploy, verify. Patching everything instantly without testing breaks operations; patching nothing invites breach.</span></div>
+          <div><b>Backups and recovery strategies</b><span>Full, incremental, and differential backups trade backup time against restore time. Recovery sites scale from cold (empty space, slowest) to warm to hot (live replica, fastest and priciest). The BIA's recovery objectives pick the strategy, not the other way around.</span></div>
+          <div><b>Logging, monitoring, and detection</b><span>SIEM for correlation, IDS to detect, IPS to block, EDR on endpoints, and honeypots to lure and study attackers. Detection without a response process is just expensive record keeping.</span></div>
           <div><b>Availability and resilience</b><span>Redundancy, failover, clustering, and load balancing remove single points of failure. RAID protects against disk failure, not against deletion or ransomware, which is why backups still exist alongside it.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 7</span>
-        <p>Operations is where plans meet reality at 3 a.m. The manager's priorities during an incident: protect people, preserve evidence, contain the damage, restore the business, and learn from it, in roughly that order, and never destroy evidence in a rush to clean up. Outside incidents, the mindset is discipline: controlled changes, tested patches, verified backups. Most operational disasters are process failures wearing technical costumes.</p>
+        <p>Operations is where plans meet reality at 3 a.m. The manager's priorities during an incident: protect people, preserve evidence, contain the damage, restore the business, and learn from it, in roughly that order, and never destroy evidence in a rush to clean up. Outside incidents, the mindset is discipline: controlled changes, tested patches, verified backups.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
           <li>Wiping and rebuilding an infected machine before imaging it destroys evidence. The exam punishes answers that clean up first and investigate later.</li>
-          <li>RAID is not a backup. It survives a dead disk, not a deleted database or encrypted file share.</li>
-          <li>The first goal in incident response is containment of the damage, not finding the root cause. Root cause comes during eradication and analysis, after the bleeding stops.</li>
         </ul>
-      </div>
+      </details>
     </article>
 
     <article class="domain" id="domain8">
@@ -640,53 +675,58 @@
         <span class="weight">Exam weight <b>10%</b></span>
       </div>
       <div class="domain-body">
-        <p>This domain covers building security into software from the first requirement to the last patch. You do not need to be a developer. You need to understand the development lifecycle, where security activities belong in it, and the classic ways software fails: injection, broken access control, bad session handling, and trusting input.</p>
-        <div class="concepts">
-          <div><b>Secure SDLC</b><span>Security belongs in every phase: requirements (define security needs and abuse cases), design (threat modeling), development (secure coding standards and reviews), testing (security testing), deployment (hardened configuration), and operations (patching). Finding a flaw in design costs a fraction of finding it in production.</span></div>
-          <div><b>Development models</b><span>Waterfall moves in strict phases. Agile iterates in sprints with continuous feedback, and DevOps merges development and operations; DevSecOps inserts automated security checks into that pipeline. Know the shape of each and where security gates fit.</span></div>
+        <p>This domain covers building security into software from the first requirement to the last patch. You do not need to be a developer, just the development lifecycle, where security activities belong in it, and the classic ways software fails: injection, broken access control, bad session handling, and trusting input.</p>
+        <details class="concepts-wrap"><summary>Key concepts, in plain English</summary><div class="concepts">
+          <div><b>Secure SDLC</b><span>Security belongs in every phase: requirements (define security needs and abuse cases), design (threat modeling), development (secure coding standards and reviews), testing (security testing), deployment (hardened configuration), and operations (patching).</span></div>
+          <div><b>Development models</b><span>Waterfall moves in strict phases. Agile iterates in sprints with continuous feedback, and DevOps merges development and operations; DevSecOps inserts automated security checks into that pipeline.</span></div>
           <div><b>Classic web attacks</b><span>SQL injection (unvalidated input reaches a database query; parameterized queries and input validation stop it), cross site scripting (malicious script runs in a victim's browser; output encoding stops it), and cross site request forgery (a logged in browser is tricked into sending a request; anti CSRF tokens stop it).</span></div>
           <div><b>Threat modeling</b><span>Systematically asking what can go wrong with a design before it is built. STRIDE is the classic checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</span></div>
-          <div><b>Databases and data warehousing</b><span>Aggregation (combining data to learn more than any piece shows) and inference (deducing restricted facts from available ones) are the classic database risks. Polyinstantiation, showing different data at different clearance levels, is the exotic countermeasure the exam still loves.</span></div>
+          <div><b>Databases and data warehousing</b><span>Aggregation (combining data to learn more than any piece shows) and inference (deducing restricted facts from available ones) are the classic database risks. Polyinstantiation, showing different data at different clearance levels, is the classic countermeasure.</span></div>
           <div><b>Code repositories and change control</b><span>Source code is a crown jewel asset: version control, peer review before merge, signed commits where warranted, and separation between development, test, and production environments. Developers should not hold standing write access to production.</span></div>
           <div><b>API and software supply chain security</b><span>APIs need authentication, authorization, and rate limiting just like user interfaces. Third party libraries and components must be inventoried and patched; a vulnerable library you did not write is still your breach.</span></div>
           <div><b>Software assurance and acceptance</b><span>Before software goes live, it gets security tested and formally accepted by the business owner, who accepts the residual risk. Certification (technical evaluation) and accreditation (management's formal approval to operate) are the classic terms.</span></div>
         </div>
+      </details>
       </div>
       <div class="mindset">
         <span class="callout-tag">Manager mindset · Domain 8</span>
-        <p>Security bolted on at the end costs the most and works the worst. The manager pushes security left: requirements, threat models, and reviews early, when changes are cheap. And the business owner, not the development team, accepts the risk of shipping. When a question shows a team skipping security testing to hit a deadline, the correct answer involves documenting and escalating the risk to the owner, not quietly shipping or unilaterally blocking the release.</p>
+        <p>Security bolted on at the end costs the most and works the worst. The manager pushes security left: requirements, threat models, and reviews early, when changes are cheap. And the business owner, not the development team, accepts the risk of shipping.</p>
       </div>
-      <div class="traps">
-        <span class="trap-label">WATCH FOR</span>
+      <details class="traps">
+        <summary><span class="trap-label">WATCH FOR</span></summary>
         <ul>
           <li>Input validation is the exam's favorite fix for injection style attacks. If an option offers validation or parameterized queries, it is usually the intended answer.</li>
           <li>Programmers should not approve or migrate their own code into production. That is a separation of duties question wearing a development costume.</li>
           <li>Worms, viruses, and logic bombs are history questions here: know a logic bomb triggers on a condition or date, and a worm self propagates without a host file.</li>
         </ul>
-      </div>
+      </details>
     </article>
   </section>
+
+  </div>
+
+  <div class="tabpanel" id="tab-plan" role="tabpanel">
 
   <!-- ================= STUDY PLAN ================= -->
   <section id="plan">
     <div class="sec-head">
       <span class="num">04 · THE PLAN</span>
       <h2 class="sec-title">The 12 week study plan</h2>
-      <p>This plan assumes roughly 8 to 12 focused hours a week, which fits around a job. The shape matters more than the hours: learn one or two domains at a time, drill questions constantly, and spend the last three weeks mostly on practice exams and your weak spots. If a week goes badly, repeat the week instead of dragging the gap forward. A slipped schedule that stays honest beats a perfect schedule you abandon in week 5.</p>
+      <p>This plan assumes roughly 8 to 12 focused hours a week, which fits around a job. The shape matters more than the hours: learn one or two domains at a time, drill questions constantly, and spend the last three weeks mostly on practice exams and your weak spots. If a week goes badly, repeat the week instead of dragging the gap forward.</p>
     </div>
     <div class="weeks">
-      <div class="week"><div class="wk">WEEK 1<small>FOUNDATIONS</small></div><div><h4>Orientation plus Domain 1, part 1</h4><p>Read the exam overview and strategy sections of this guide first. Then start Domain 1: governance, the CIA triad, policy hierarchy, and the ISC2 Code of Ethics. Set up your study system this week: one primary book or course, one question bank, and a notebook or doc for an error log. Pacing note: do not buy five resources. Two or three, used fully, beat six used halfway.</p></div></div>
-      <div class="week"><div class="wk">WEEK 2<small>DOMAIN 1</small></div><div><h4>Domain 1, part 2: risk management and continuity</h4><p>Quantitative risk formulas until you can do them half asleep, then BIA, recovery objectives, and continuity planning. Do 25 to 50 practice questions on Domain 1 at the end of the week and log every miss with the reason: knowledge gap, misread question, or wrong mindset. The reasons matter as much as the scores.</p></div></div>
-      <div class="week"><div class="wk">WEEK 3<small>DOMAINS 2 + 3</small></div><div><h4>Asset Security and Architecture foundations</h4><p>Domain 2 is definition heavy and quick to learn: classification, data roles, lifecycle, destruction. Then start Domain 3 with security models. Bell-LaPadula, Biba, and Clark-Wilson should be boring to you by Friday. Pacing note: Domain 2 rewards flashcards. Make them.</p></div></div>
-      <div class="week"><div class="wk">WEEK 4<small>DOMAIN 3</small></div><div><h4>Domain 3, part 2: cryptography</h4><p>Symmetric versus asymmetric, hashing, signatures, PKI, and crypto attacks. Focus on what each tool proves and where it breaks, not on algorithm internals. Finish the week with mixed Domain 2 and 3 questions, 50 minimum. If crypto still feels foggy, rewatch or reread your primary source's crypto chapter once, then move on. Do not camp here.</p></div></div>
-      <div class="week"><div class="wk">WEEK 5<small>DOMAIN 4</small></div><div><h4>Communication and Network Security</h4><p>OSI model, segmentation, firewalls, VPNs, secure protocols, and network attacks with their countermeasures. Draw the network diagrams yourself: a DMZ, a site to site VPN, a segmented internal network. Drawing beats rereading for this domain.</p></div></div>
-      <div class="week"><div class="wk">WEEK 6<small>DOMAIN 5</small></div><div><h4>Identity and Access Management</h4><p>Authentication factors, biometrics errors, access control models, federation, and the account lifecycle. This is the halfway point. Take a timed mixed practice set of 100 questions across Domains 1 to 5 this weekend and treat the score as a checkpoint, not a verdict. Pacing note: if your checkpoint is weak in one domain, steal two sessions from next week to patch it now.</p></div></div>
+      <div class="week"><div class="wk">WEEK 1<small>FOUNDATIONS</small></div><div><h4>Orientation plus Domain 1, part 1</h4><p>Read the overview and mindset sections of this guide first. Then start Domain 1: governance, the CIA triad, policy hierarchy, and the ISC2 Code of Ethics. Set up your study system this week: one primary book or course, one question bank, and a notebook or doc for an error log. Pacing note: do not buy five resources. Two or three, used fully, beat six used halfway.</p></div></div>
+      <div class="week"><div class="wk">WEEK 2<small>DOMAIN 1</small></div><div><h4>Domain 1, part 2: risk management and continuity</h4><p>Quantitative risk formulas until you can do them half asleep, then BIA, recovery objectives, and continuity planning. Do 25 to 50 practice questions on Domain 1 at the end of the week and log every miss with the reason: knowledge gap, misread question, or wrong mindset.</p></div></div>
+      <div class="week"><div class="wk">WEEK 3<small>DOMAINS 2 + 3</small></div><div><h4>Asset Security and Architecture foundations</h4><p>Domain 2 is definition heavy and quick to learn: classification, data roles, lifecycle, destruction. Then start Domain 3 with security models.</p></div></div>
+      <div class="week"><div class="wk">WEEK 4<small>DOMAIN 3</small></div><div><h4>Domain 3, part 2: cryptography</h4><p>Symmetric versus asymmetric, hashing, signatures, PKI, and crypto attacks. Finish the week with mixed Domain 2 and 3 questions, 50 minimum. If crypto still feels foggy, rewatch or reread your primary source's crypto chapter once, then move on.</p></div></div>
+      <div class="week"><div class="wk">WEEK 5<small>DOMAIN 4</small></div><div><h4>Communication and Network Security</h4><p>OSI model, segmentation, firewalls, VPNs, secure protocols, and network attacks with their countermeasures. Draw the network diagrams yourself: a DMZ, a site to site VPN, a segmented internal network.</p></div></div>
+      <div class="week"><div class="wk">WEEK 6<small>DOMAIN 5</small></div><div><h4>Identity and Access Management</h4><p>Authentication factors, biometrics errors, access control models, federation, and the account lifecycle. Take a timed mixed practice set of 100 questions across Domains 1 to 5 this weekend and treat the score as a checkpoint, not a verdict. Pacing note: if your checkpoint is weak in one domain, steal two sessions from next week to patch it now.</p></div></div>
       <div class="week"><div class="wk">WEEK 7<small>DOMAIN 6</small></div><div><h4>Security Assessment and Testing</h4><p>Test types, SOC reports, audit independence, and log review. This domain is vocabulary and judgment more than technique, so questions are the fastest way to learn it. Do questions in short sets of 10 and read every explanation, including the ones you got right.</p></div></div>
-      <div class="week"><div class="wk">WEEK 8<small>DOMAIN 7</small></div><div><h4>Security Operations</h4><p>Incident response order, evidence handling and volatility, change management, patching, backups, and recovery sites. Sequence questions dominate here: what happens FIRST, what happens NEXT. Drill the incident response phases and the order of volatility until the order is automatic.</p></div></div>
-      <div class="week"><div class="wk">WEEK 9<small>DOMAIN 8</small></div><div><h4>Software Development Security</h4><p>Secure SDLC, threat modeling, classic web attacks and their fixes, and separation of duties in development. You have now covered all eight domains. End the week by rereading the strategy section of this guide, then take a full timed practice exam under real rules: no pausing, no going back, answers locked. Score by domain and write down your two weakest.</p></div></div>
-      <div class="week"><div class="wk">WEEK 10<small>REPAIR</small></div><div><h4>Weak domain repair week</h4><p>Nothing new. Go back to your two weakest domains with your primary source, rebuild the concepts, and drill targeted question sets of 25 at a time. Keep the error log ruthless: every repeated mistake gets a one line rule written in your own words. Pacing note: this week feels slow and is where passes are actually made.</p></div></div>
-      <div class="week"><div class="wk">WEEK 11<small>SIMULATION</small></div><div><h4>Full simulation week</h4><p>Two full timed practice exams on separate days, with full review days between them. Review means reading the explanation for every question you missed AND every question you guessed on and got lucky. Practice the CAT habits: extra care on the first 30 questions, no dwelling, steady pace of about a minute per question. Book your real exam date now if you have not already. A date on the calendar ends the "someday" drift.</p></div></div>
-      <div class="week"><div class="wk">WEEK 12<small>EXAM WEEK</small></div><div><h4>Taper and test</h4><p>Light review only: your error log, your one line rules, the formulas, the models, the incident response order. One short mixed set early in the week, then stop heavy studying 24 to 48 hours out. Sleep beats cramming at this point, every time. Follow the exam day section below and go take it.</p></div></div>
+      <div class="week"><div class="wk">WEEK 8<small>DOMAIN 7</small></div><div><h4>Security Operations</h4><p>Incident response order, evidence handling and volatility, change management, patching, backups, and recovery sites. Drill the incident response phases and the order of volatility until the order is automatic.</p></div></div>
+      <div class="week"><div class="wk">WEEK 9<small>DOMAIN 8</small></div><div><h4>Software Development Security</h4><p>Secure SDLC, threat modeling, classic web attacks and their fixes, and separation of duties in development. End the week by rereading the strategy section of this guide, then take a full timed practice exam under real CAT rules: no pausing, answers locked. Score by domain and write down your two weakest.</p></div></div>
+      <div class="week"><div class="wk">WEEK 10<small>REPAIR</small></div><div><h4>Weak domain repair week</h4><p>Nothing new. Go back to your two weakest domains with your primary source, rebuild the concepts, and drill targeted question sets of 25 at a time. Pacing note: this week feels slow and is where passes are actually made.</p></div></div>
+      <div class="week"><div class="wk">WEEK 11<small>SIMULATION</small></div><div><h4>Full simulation week</h4><p>Two full timed practice exams on separate days, with full review days between them. Review every miss and every lucky guess. Practice the CAT habits: extra care on the first 30 questions, and no dwelling on the last one. Book your real exam date now if you have not already.</p></div></div>
+      <div class="week"><div class="wk">WEEK 12<small>EXAM WEEK</small></div><div><h4>Taper and test</h4><p>Light review only: your error log, your one line rules, the formulas, the models, the incident response order. One short mixed set early in the week, then stop heavy studying 24 to 48 hours out. Follow the exam day tab and go take it.</p></div></div>
     </div>
   </section>
 
@@ -695,25 +735,22 @@
     <div class="sec-head">
       <span class="num">05 · THE HABITS</span>
       <h2 class="sec-title">Daily and weekly study checklists</h2>
-      <p>Motivation fades by week 3. Systems do not. Run the daily list on every study day and the weekly list every Sunday, and the plan mostly executes itself. Tick items off as you go during this session.</p>
+      <p>Motivation fades by week 3. Systems do not. Run the daily list on every study day and the weekly list every Sunday, and the plan mostly executes itself.</p>
     </div>
     <div class="check-grid">
       <div class="check-card" data-checklist>
-        <h3>Daily study checklist <span class="check-progress">0 / 7</span></h3>
+        <h3>Daily study checklist <span class="check-progress">0 / 5</span></h3>
         <label><input type="checkbox"><span>Study in one focused block with the phone in another room, no tabs open except the material</span></label>
         <label><input type="checkbox"><span>Start with 10 minutes reviewing yesterday's error log before opening anything new</span></label>
         <label><input type="checkbox"><span>Learn one chunk of new material and explain it out loud in plain English, as if teaching it</span></label>
-        <label><input type="checkbox"><span>Answer at least 10 practice questions, with no going back after picking an answer</span></label>
-        <label><input type="checkbox"><span>Read the explanation for every question, including the ones answered correctly</span></label>
-        <label><input type="checkbox"><span>Log every miss in the error log with the reason: knowledge, misread, or mindset</span></label>
+        <label><input type="checkbox"><span>Answer at least 10 practice questions in one sitting</span></label>
         <label><input type="checkbox"><span>End by writing one rule in your own words that today taught you</span></label>
       </div>
       <div class="check-card" data-checklist>
-        <h3>Weekly study checklist <span class="check-progress">0 / 7</span></h3>
+        <h3>Weekly study checklist <span class="check-progress">0 / 6</span></h3>
         <label><input type="checkbox"><span>Hit the week's domain or topic target from the 12 week plan</span></label>
         <label><input type="checkbox"><span>Take one timed mixed question set and record the score by domain</span></label>
         <label><input type="checkbox"><span>Review the full error log and rewrite any rule that keeps getting broken</span></label>
-        <label><input type="checkbox"><span>Re-drill last week's weakest domain with a short targeted set</span></label>
         <label><input type="checkbox"><span>Update flashcards or notes for new terms, formulas, and sequences</span></label>
         <label><input type="checkbox"><span>Check the plan honestly: on pace, one week behind and recoverable, or time to repeat a week</span></label>
         <label><input type="checkbox"><span>Schedule next week's study blocks on the calendar like appointments</span></label>
@@ -722,12 +759,16 @@
     <p class="note" style="margin-top:14px">The checkboxes reset when you leave the page. They are a session tool for today's work, and your error log is the permanent record.</p>
   </section>
 
+  </div>
+
+  <div class="tabpanel" id="tab-practice" role="tabpanel">
+
   <!-- ================= PRACTICE ================= -->
   <section id="practice">
     <div class="sec-head">
       <span class="num">06 · THE DRILL</span>
       <h2 class="sec-title">Practice questions: 40 questions, five per domain</h2>
-      <p>These are written the way the real exam thinks: a business scenario, a decision to make, and four plausible answers where the technically flashy one is often the trap. Click an answer to lock it in, just like the real CAT. You get instant feedback, an explanation, and a running score per domain and overall. No going back. That is deliberate.</p>
+      <p>These are written the way the real exam thinks: a business scenario, a decision to make, and four plausible answers. Click an answer to lock it in, just like the real CAT. You get instant feedback, an explanation, and a running score per domain and overall.</p>
     </div>
     <div class="scorebar" id="scorebar">
       <span class="overall">Overall score: <b id="overallScore">0 / 0</b></span>
@@ -738,26 +779,34 @@
     <p class="note" style="margin-top:6px">Stuck on one of these? Bring it to the free Cyber Compliance Academy Discord and work through it with other people studying for the same exam: <a href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">join the community</a>.</p>
   </section>
 
+  </div>
+
+  <div class="tabpanel" id="tab-resources" role="tabpanel">
+
   <!-- ================= RESOURCES ================= -->
   <section id="resources">
     <div class="sec-head">
       <span class="num">07 · THE TOOLKIT</span>
       <h2 class="sec-title">Resources worth your time</h2>
-      <p>A short, proven list. Every item below is a real, established resource used by large numbers of passing candidates. Pick one primary book or course, one question bank, and one mindset resource. That combination, finished, beats a hard drive full of half used material.</p>
+      <p>A short, proven list, used by large numbers of passing candidates. Pick one primary book or course, one question bank, and one mindset resource.</p>
     </div>
     <div class="res-list">
-      <div class="res"><span class="kind">Official · Free</span><div><h4>ISC2 CISSP Exam Outline and CAT information pages</h4><p>Start here. The official exam outline on the ISC2 website lists every topic the exam can test, and ISC2's page on computerized adaptive testing explains the format from the source. Free, and the ground truth when other materials disagree.</p></div></div>
-      <div class="res"><span class="kind">Book · Primary</span><div><h4>CISSP All-in-One Exam Guide, by Shon Harris and Fernando Maymí (McGraw Hill)</h4><p>The deep reference. Long, thorough, and strong on the "why" behind concepts. Best used as the book you look things up in and read cover to cover if time allows.</p></div></div>
-      <div class="res"><span class="kind">Book · Primary</span><div><h4>CISSP Official Study Guide, by Mike Chapple and James Michael Stewart (Sybex)</h4><p>The most widely used single study book for the current exam, with chapter review questions throughout. Pairs well with the matching official practice tests volume.</p></div></div>
-      <div class="res"><span class="kind">Book · Questions</span><div><h4>CISSP Official Practice Tests, by Mike Chapple and David Seidl (Sybex)</h4><p>Chapter by chapter question sets plus full practice exams, written in the exam's style. The explanations are the real value: read them for every question, not just the misses.</p></div></div>
-      <div class="res"><span class="kind">Book · Final weeks</span><div><h4>Destination CISSP: A Concise Guide, by Rob Witcher and John Berti</h4><p>A streamlined review built around mind maps and plain language summaries of every domain. Excellent in the final two to three weeks when you are consolidating instead of learning from scratch.</p></div></div>
-      <div class="res"><span class="kind">Video course</span><div><h4>Kelly Handerhan's CISSP course on Cybrary</h4><p>Famous for teaching the manager mindset directly, including why the technically correct answer is often the wrong answer on this exam. Watch it for how to think, not just what to know.</p></div></div>
+      <div class="res"><span class="kind">Official · Free</span><div><h4>ISC2 CISSP Exam Outline and CAT information pages</h4><p>The official exam outline on the ISC2 website lists every topic the exam can test, and ISC2's page on computerized adaptive testing explains the format from the source. It is the ground truth when other materials disagree.</p></div></div>
+      <div class="res"><span class="kind">Book · Primary</span><div><h4>CISSP All-in-One Exam Guide, by Shon Harris and Fernando Maymí (McGraw Hill)</h4><p>The deep reference: long, thorough, and strong on the "why" behind concepts. Best used as the book you look things up in.</p></div></div>
+      <div class="res"><span class="kind">Book · Primary</span><div><h4>CISSP Official Study Guide, by Mike Chapple and James Michael Stewart (Sybex)</h4><p>The most widely used single study book for the current exam, with chapter review questions throughout.</p></div></div>
+      <div class="res"><span class="kind">Book · Questions</span><div><h4>CISSP Official Practice Tests, by Mike Chapple and David Seidl (Sybex)</h4><p>Chapter by chapter question sets plus full practice exams, written in the exam's style. The explanations are the real value.</p></div></div>
+      <div class="res"><span class="kind">Book · Final weeks</span><div><h4>Destination CISSP: A Concise Guide, by Rob Witcher and John Berti</h4><p>A streamlined review built around mind maps and plain language summaries of every domain. Excellent for consolidating in the final two to three weeks.</p></div></div>
+      <div class="res"><span class="kind">Video course</span><div><h4>Kelly Handerhan's CISSP course on Cybrary</h4><p>Famous for teaching the manager mindset directly. Watch it for how to think, not just what to know.</p></div></div>
       <div class="res"><span class="kind">Video · Free</span><div><h4>Pete Zerger's CISSP Exam Cram series on YouTube</h4><p>A free, fast paced review of the domains, well suited to the repair weeks: watch the video for your weak domain, then drill questions on it the same day.</p></div></div>
-      <div class="res"><span class="kind">Question bank</span><div><h4>Boson ExSim-Max for CISSP</h4><p>A paid practice exam engine known for detailed explanations and a difficulty level close to the real thing. Use it in the simulation weeks, in timed mode, with answers locked the way the CAT locks them.</p></div></div>
-      <div class="res"><span class="kind">Community notes</span><div><h4>Luke Ahmed's Study Notes and Theory materials</h4><p>Widely used scenario based practice questions and study notes built around hard, judgment style questions. A good stress test once the fundamentals are solid.</p></div></div>
+      <div class="res"><span class="kind">Question bank</span><div><h4>Boson ExSim-Max for CISSP</h4><p>A paid practice exam engine known for detailed explanations and a difficulty level close to the real thing. Use it in the simulation weeks, in timed mode.</p></div></div>
+      <div class="res"><span class="kind">Community notes</span><div><h4>Luke Ahmed's Study Notes and Theory materials</h4><p>Widely used scenario based practice questions and study notes built around hard, judgment style questions.</p></div></div>
     </div>
-    <p class="note" style="margin-top:14px">A word of caution that matters: avoid exam dumps and any site selling "real exam questions." Using them violates the ISC2 Code of Ethics you are tested on in Domain 1, risks your certification, and teaches you answers instead of judgment, which the adaptive exam is specifically built to see through.</p>
+    <p class="note" style="margin-top:14px">Avoid exam dumps and any site selling "real exam questions." Using them violates the ISC2 Code of Ethics you are tested on in Domain 1, risks your certification, and teaches you answers instead of judgment, which the adaptive exam is specifically built to see through.</p>
   </section>
+
+  </div>
+
+  <div class="tabpanel" id="tab-examday" role="tabpanel">
 
   <!-- ================= EXAM DAY ================= -->
   <section id="examday">
@@ -770,9 +819,9 @@
       <h3>The day and night before</h3>
       <ul class="tight">
         <li><strong>Stop studying by the evening.</strong> Light review of your error log rules and formulas is fine. New material the night before buys anxiety, not points.</li>
-        <li><strong>Prepare your ID.</strong> Pearson VUE requires government issued identification that matches your registration name exactly. Check the current requirements on your exam confirmation and lay out what you need tonight, not tomorrow morning.</li>
-        <li><strong>Scout the trip.</strong> Know where the testing center is, where to park, and how long it takes. Plan to arrive about 30 minutes early. A rushed arrival spends focus you need for question one.</li>
-        <li><strong>Sleep like it is part of the test.</strong> It is. A rested brain reads questions carefully, and careful reading is half of this exam.</li>
+        <li><strong>Prepare your ID.</strong> Pearson VUE requires government issued identification that matches your registration name exactly. Check the current requirements on your exam confirmation and lay out what you need tonight.</li>
+        <li><strong>Scout the trip.</strong> Know where the testing center is, where to park, and how long it takes. Plan to arrive about 30 minutes early.</li>
+        <li><strong>Sleep like it is part of the test.</strong> A rested brain reads questions carefully, and careful reading is half of this exam.</li>
         <li><strong>Eat normally.</strong> A real meal before the exam, water, and nothing experimental. You may be in that chair for the full 3 hours.</li>
       </ul>
     </div>
@@ -781,36 +830,38 @@
       <ul class="tight">
         <li><strong>Expect the check in ritual.</strong> Photo, palm vein scan, ID check, and everything goes in a locker: phone, watch, wallet, notes. Nothing goes into the room with you except what they give you, typically a note board and marker.</li>
         <li><strong>Use the note board in the first minute.</strong> Before question one, dump your memory aids: the risk formulas, the incident response order, the order of volatility, Bell-LaPadula versus Biba. Writing them down frees your working memory for the next 3 hours.</li>
-        <li><strong>Breaks are allowed but the clock keeps running.</strong> If you take one, the timer does not stop. Most candidates push through; if you need a reset, keep it short and raise your hand to leave properly.</li>
+        <li><strong>Breaks are allowed but the clock keeps running.</strong> Most candidates push through; if you need a reset, keep it short and raise your hand to leave properly.</li>
       </ul>
     </div>
     <div class="panel">
       <h3>During the exam: the CAT playbook</h3>
       <ul class="tight">
-        <li><strong>First 30 questions, extra care.</strong> The engine is calibrating on you. Read each one twice. This is the cheapest accuracy you will ever buy.</li>
-        <li><strong>Hard questions mean you are doing well.</strong> When a question looks like it was written for someone smarter, that is the adaptive engine testing the ceiling of a passing candidate. Do not let it shake you.</li>
-        <li><strong>Answer and release.</strong> No going back exists, so rumination is pure cost. Pick the most correct answer with the manager mindset, click, and give the next question a clean mind.</li>
-        <li><strong>Watch the clock loosely.</strong> Aim for roughly a minute a question. Check the time every 25 questions or so, not every question. If you are behind, speed up slightly on the straightforward ones rather than rushing the hard ones.</li>
-        <li><strong>When two options remain, ask the manager questions.</strong> Which one protects people? Which one follows policy and process? Which one fixes the root cause at the program level? Which one would I defend to the board? That sequence resolves most coin flips the CISSP way.</li>
-        <li><strong>Do not chase the ending.</strong> The exam stops when it is sure. Stopping at 100, 125, or 150 tells you nothing. Candidates have passed and failed at every count. Your only job is the question on the screen.</li>
+        <li><strong>First 30 questions, extra care.</strong> Read each one twice.</li>
+        <li><strong>Hard questions mean you are doing well.</strong> Do not let them shake you.</li>
+        <li><strong>Answer and release.</strong> Rumination about the last question is pure cost. Pick the most correct answer, click, and give the next question a clean mind.</li>
+        <li><strong>Watch the clock loosely.</strong> Keep the pace you practiced. Check the time every 25 questions or so, not every question. If you are behind, speed up slightly on the straightforward ones rather than rushing the hard ones.</li>
+        <li><strong>When two options remain, ask the manager questions.</strong> Which one protects people? Which one follows policy and process? Which one fixes the root cause at the program level? Which one would I defend to the board?</li>
+        <li><strong>Do not chase the ending.</strong> Whether it stops at 100, 125, or 150 tells you nothing. Your only job is the question on the screen.</li>
       </ul>
       <div class="callout">
         <span class="callout-tag">After you click finish</span>
-        <p>You get your result at the center: a printout that says pass, or a report showing which domains were below proficiency. If it is a pass, your endorsement process starts next, so keep your experience documentation ready. If it is not, the domain report is a study plan written by the exam itself. Plenty of working CISSPs passed on a second attempt. Use the report, repair the weak domains, and go again.</p>
+        <p>You get your result at the center: a printout that says pass, or a report showing which domains were below proficiency. If it is a pass, your endorsement process starts next, so keep your experience documentation ready. If it is not, the domain report is a study plan written by the exam itself. Use the report, repair the weak domains, and go again.</p>
       </div>
     </div>
   </section>
+
+  </div>
 
   <!-- ================= COMMUNITY ================= -->
   <section id="community">
     <div class="sec-head">
       <span class="num">09 · THE COMMUNITY</span>
       <h2 class="sec-title">Do not study for this alone</h2>
-      <p>This guide is free, and so is the community behind it. Join the Cyber Compliance Academy Discord to get help when you are stuck on a domain, study alongside other people working toward the same certifications, and take part in weekly practice with the group.</p>
+      <p>Join the Cyber Compliance Academy Discord to get help when you are stuck on a domain, study alongside other people working toward the same certifications, and take part in weekly practice with the group.</p>
     </div>
     <div class="callout">
       <span class="callout-tag">Free to join</span>
-      <p><a href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Join the Cyber Compliance Academy Discord</a>. Bring your questions, your study plan, and the practice questions you missed. Someone there is working on the same domain you are.</p>
+      <p><a href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Join the Cyber Compliance Academy Discord</a>. Bring your questions, your study plan, and the practice questions you missed.</p>
     </div>
   </section>
 
@@ -818,9 +869,42 @@
 
 <footer>
   <div class="wrap">
-    <p>CISSP Full Guide, by Cyber Compliance Academy. Built to teach the ISC2 CISSP exam in plain English. CISSP and ISC2 are trademarks of their respective owner; this guide is an independent study resource and is not affiliated with or endorsed by ISC2. Exam details can change, so confirm the current details on the ISC2 website when you register.</p>
+    <p>CISSP Full Guide, by Cyber Compliance Academy. CISSP and ISC2 are trademarks of their respective owner; this guide is an independent study resource and is not affiliated with or endorsed by ISC2. Exam details can change, so confirm the current details on the ISC2 website when you register.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  function activateTab(id){
+    document.querySelectorAll(".tabbtn").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-tab") === id ? "true" : "false");
+    });
+    document.querySelectorAll(".tabpanel").forEach(function(p){
+      p.classList.toggle("active", p.id === id);
+    });
+  }
+  document.querySelectorAll(".tabbtn").forEach(function(b){
+    b.addEventListener("click", function(){ activateTab(b.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-tab-link]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      activateTab(a.getAttribute("data-tab-link"));
+      var t = document.querySelector(a.getAttribute("href"));
+      if(t){ t.scrollIntoView({behavior:"smooth"}); }
+    });
+  });
+  if(location.hash){
+    try{
+      var el = document.querySelector(location.hash);
+      if(el){
+        var panel = el.closest(".tabpanel");
+        if(panel) activateTab(panel.id);
+      }
+    }catch(err){}
+  }
+})();
+</script>
 
 <script>
 var QUIZ = [

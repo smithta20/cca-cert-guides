@@ -119,28 +119,36 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
   body{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.topnav button{white-space:nowrap;color:var(--muted);background:none;border:none;font:inherit;font-size:.86rem;font-weight:600;padding:10px 12px;border-radius:8px;cursor:pointer}
+.topnav button:hover,.topnav button:focus{color:var(--ink);background:var(--panel)}
+.topnav button.active{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+details.card summary.topic-head{cursor:pointer;list-style:none;margin-bottom:0}
+details.card summary.topic-head::-webkit-details-marker{display:none}
+details.card summary.topic-head::after{content:"\25B8";color:var(--blue);font-size:1.3rem;margin-left:auto;align-self:center;flex:none}
+details.card[open] summary.topic-head::after{content:"\25BE"}
+details.card summary.topic-head:hover h3{color:var(--blue)}
 </style>
 </head>
 <body>
 
-<nav class="topnav" aria-label="Page sections">
-  <div class="wrap">
-    <a href="#overview">Overview</a>
-    <a href="#topics">Topic deep dives</a>
-    <a href="#plan">12 week plan</a>
-    <a href="#checklists">Checklists</a>
-    <a href="#practice">Practice questions</a>
-    <a href="#resources">Resources</a>
-    <a href="#finish">Finish and get hired</a>
-    <a href="#community">Community</a>
+<nav class="topnav" aria-label="Guide sections">
+  <div class="wrap" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="panel-overview" role="tab" aria-selected="true">Overview</button>
+    <button type="button" class="tab-btn" data-tab="panel-courses" role="tab" aria-selected="false">The Courses</button>
+    <button type="button" class="tab-btn" data-tab="panel-plan" role="tab" aria-selected="false">Study Plan</button>
+    <button type="button" class="tab-btn" data-tab="panel-practice" role="tab" aria-selected="false">Practice Questions</button>
+    <button type="button" class="tab-btn" data-tab="panel-jobs" role="tab" aria-selected="false">Jobs &amp; Next Steps</button>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">Cyber Compliance Academy &middot; Free Guide</p>
+    <p class="kicker">Cyber Compliance Academy &middot; Full Guide</p>
     <h1>Google Cybersecurity Professional Certificate: The Full Guide</h1>
-    <p class="lede">This free guide is the complete companion to Google&rsquo;s beginner cybersecurity program on Coursera. Every topic taught in plain English, a 12 week plan to actually finish, daily and weekly checklists, and 35 practice questions with explanations so you walk away ready to apply for analyst and SOC roles, not just holding a PDF.</p>
+    <p class="lede">The complete companion to Google&rsquo;s beginner cybersecurity program on Coursera. Every topic taught in plain English, a 12 week plan to actually finish, daily and weekly checklists, and 35 practice questions with explanations so you walk away ready to apply for analyst and SOC roles, not just holding a PDF.</p>
 
     <div class="checkout" role="note" aria-label="About this guide">
       <span class="tag">Free guide</span>
@@ -153,17 +161,18 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
       <div class="fact"><b>Beginner</b><span>No prior IT or security experience assumed</span></div>
       <div class="fact"><b>Online, self paced</b><span>On Coursera, on your schedule</span></div>
       <div class="fact"><b>Under 6 months</b><span>Google&rsquo;s estimate at under 10 hours a week</span></div>
-      <div class="fact"><b>No single exam</b><span>Graded quizzes, labs and projects per course</span></div>
+      <div class="fact"><b>Per course grading</b><span>Graded quizzes, labs and projects in each of the 8 courses</span></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
+<div class="tab-panel active" id="panel-overview" role="tabpanel">
 <section aria-labelledby="ov-h">
   <div class="sec-head">
     <h2 id="ov-h">Program overview: what you are actually signing up for</h2>
-    <p>The honest version first, then the details. This certificate teaches you the language and the day to day work of an entry level security analyst. It does not make you an expert, and no honest guide will tell you it does. What it does well is give a total beginner a structured path, real tools, and proof of work you can show an employer.</p>
+    <p>This certificate teaches you the language and the day to day work of an entry level security analyst. It does not make you an expert, and no honest guide will tell you it does. What it does well is give a total beginner a structured path, real tools, and proof of work you can show an employer.</p>
   </div>
 
   <div class="card">
@@ -199,17 +208,19 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
   </div>
 </section>
 
+<div class="tab-panel" id="panel-courses" role="tabpanel">
+</div>
 <section id="topics" aria-labelledby="topics-h">
   <div class="sec-head">
     <h2 id="topics-h">Topic deep dives: the whole program in plain English</h2>
     <p>Seven topic areas cover all 8 courses. Each one explains the idea the way you will need it on the job, with the terms employers expect you to know.</p>
   </div>
 
-  <article class="card" id="topic-foundations">
-    <div class="topic-head"><span class="num">1</span><div>
+  <details class="card" id="topic-foundations">
+    <summary class="topic-head"><span class="num">1</span><div>
       <h3>Security foundations, frameworks and the CIA triad</h3>
       <p>Courses 1 and 2: Foundations of Cybersecurity and Play It Safe: Manage Security Risks</p>
-    </div></div>
+    </div></summary>
     <p>Start with the job itself. A security analyst protects information and the systems that hold it. Most of the work is not chasing hackers in real time. It is monitoring alerts, checking whether something is actually wrong, documenting what you found, and helping the organization fix weak spots before someone exploits them.</p>
     <h4>The CIA triad: the three promises security keeps</h4>
     <p>Almost every security decision traces back to three goals. <strong>Confidentiality</strong> means only the right people can see information. A patient&rsquo;s medical record is confidential. <strong>Integrity</strong> means information stays accurate and unchanged by anyone who should not change it. A bank balance that an attacker quietly edits has lost integrity even if nobody outside saw it. <strong>Availability</strong> means systems and data are there when people need them. A ransomware attack that locks every file is mostly an availability failure, and it can hurt as much as a leak.</p>
@@ -222,13 +233,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <h4>Threats you meet in course 1</h4>
     <p><strong>Malware</strong> is malicious software, including viruses, worms, and ransomware. <strong>Social engineering</strong> tricks people instead of breaking technology, and <strong>phishing</strong> is its most common form: a fake message that pushes you to click, pay, or hand over a password. <strong>Least privilege</strong> is the rule that every person and program gets only the access their job needs, nothing extra. It limits the damage when any single account gets compromised.</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> beginners often memorize framework names without the plain English meaning. If you can explain the CSF as &ldquo;know what you have, protect it, watch it, respond, recover,&rdquo; you understand it better than someone who can only recite the list.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-networks">
-    <div class="topic-head"><span class="num">2</span><div>
+  <details class="card" id="topic-networks">
+    <summary class="topic-head"><span class="num">2</span><div>
       <h3>Networks and network security</h3>
       <p>Course 3: Connect and Protect: Networks and Network Security</p>
-    </div></div>
+    </div></summary>
     <p>A network is just computers agreeing on how to talk to each other. Security work happens on networks constantly, because attacks travel across them and evidence lives in their traffic. You do not need to become a network engineer. You need to read traffic the way a nurse reads vital signs.</p>
     <h4>The vocabulary that unlocks everything else</h4>
     <p>An <strong>IP address</strong> is a device&rsquo;s address on the network. A <strong>port</strong> is a numbered door on that device for a specific service: web traffic normally arrives on port 443 for HTTPS and 80 for HTTP, email and DNS have their own. A <strong>protocol</strong> is the agreed format for a conversation. Key ones: <strong>TCP</strong> delivers data reliably and in order, <strong>UDP</strong> sends it fast without guarantees, <strong>DNS</strong> translates names like a website address into IP addresses, and <strong>DHCP</strong> hands out IP addresses automatically. The <strong>TCP/IP model</strong> layers these jobs: network access, internet, transport, and application. When something breaks or looks suspicious, naming the layer narrows the search fast.</p>
@@ -242,13 +253,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     </ul>
     <p><strong>Encryption on the wire</strong> is why HTTPS matters: it protects data in transit from being read or altered by whoever sits between you and the server. When you analyze a suspicious connection in the labs, the questions are always the same: who talked to whom, on what port, using what protocol, and does that make sense for that device?</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> a port number tells you what service was probably involved, not what really happened. Attackers run traffic on odd ports on purpose. Port plus behavior beats port alone.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-linux-sql">
-    <div class="topic-head"><span class="num">3</span><div>
+  <details class="card" id="topic-linux-sql">
+    <summary class="topic-head"><span class="num">3</span><div>
       <h3>Linux and SQL essentials</h3>
       <p>Course 4: Tools of the Trade: Linux and SQL</p>
-    </div></div>
+    </div></summary>
     <p>This is the course that makes beginners nervous and employed analysts valuable. Security data lives in text files and databases, and Linux plus SQL is how you get at it quickly.</p>
     <h4>Linux: the command line is an evidence machine</h4>
     <p>Linux is an operating system you will meet on servers everywhere. In the labs you work in the shell, typing commands instead of clicking. Core moves: <code>pwd</code> shows where you are, <code>ls</code> lists files, <code>cd</code> moves between folders, <code>cat</code> and <code>less</code> read files, and <code>grep</code> searches text inside files, which is how you find one suspicious line in a million log lines. <code>sudo</code> runs a command with administrator level permission, which is powerful and should always be deliberate.</p>
@@ -256,13 +267,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <h4>SQL: asking a database precise questions</h4>
     <p>SQL is the language for querying structured data. The pattern you will use daily: <code>SELECT</code> the columns you want, <code>FROM</code> the table, then <code>WHERE</code> to filter rows. Add <code>ORDER BY</code> to sort, <code>LIMIT</code> to cap results, and <code>JOIN</code> to combine tables that share a key, like matching login records to employee records. Aggregates like <code>COUNT</code> summarize, <code>GROUP BY</code> buckets rows, and <code>HAVING</code> filters those buckets. A typical analyst query: pull every failed login for one user in the last day, sorted by time. That is five lines of SQL and the start of half the investigations you will ever run.</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> run read only queries while you learn. A missing <code>WHERE</code> clause on a <code>SELECT</code> just wastes time. On an update or delete, which this program does not ask you to run on real data, it could destroy evidence.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-detection">
-    <div class="topic-head"><span class="num">4</span><div>
+  <details class="card" id="topic-detection">
+    <summary class="topic-head"><span class="num">4</span><div>
       <h3>Detection, incident response and SIEM tools</h3>
       <p>Course 6: Sound the Alarm: Detection and Response</p>
-    </div></div>
+    </div></summary>
     <p>This is the SOC analyst&rsquo;s core shift work: notice something, decide if it is real, act, and write it down so the next person can follow it.</p>
     <h4>SIEM: one place for all the logs</h4>
     <p>A <strong>SIEM</strong> (security information and event management) tool collects logs from computers, servers, firewalls, and cloud apps, lines them up by time, and fires alerts when patterns match rules. The program introduces <strong>Splunk</strong> and Google&rsquo;s <strong>Chronicle</strong> (now part of Google Security Operations). The skill transfers between tools: write a search, filter noise, read the events in order, and decide what happened. An <strong>indicator of compromise (IOC)</strong> is a clue tied to known bad activity, like a malicious IP address, a bad file hash, or a strange domain. Analysts pivot from one IOC to find everything related.</p>
@@ -278,13 +289,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     </ol>
     <p>You will also read <strong>packets</strong> with tools like Wireshark and tcpdump in the labs. Packets are the individual units of network traffic. Reading them at a basic level, source, destination, protocol, and payload, turns &ldquo;the network feels weird&rdquo; into evidence. Every step gets documented in an incident report or journal. In real SOC work, if it is not written down, it did not happen.</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> containment comes before cleanup. Wiping a machine the moment you find it feels decisive, but it can destroy the evidence you need to find every other machine the attacker touched.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-python">
-    <div class="topic-head"><span class="num">5</span><div>
+  <details class="card" id="topic-python">
+    <summary class="topic-head"><span class="num">5</span><div>
       <h3>Python automation for security tasks</h3>
       <p>Course 7: Automate Cybersecurity Tasks with Python</p>
-    </div></div>
+    </div></summary>
     <p>Nobody is asking you to become a software developer. Analysts write small scripts that do boring, repetitive checks perfectly every time: read a log, pull out the IP addresses, compare them against an allow list, and print the ones that should not be there. That is the level this course teaches, and it is genuinely useful from your first month on a job.</p>
     <h4>The building blocks, in the order you will use them</h4>
     <ul>
@@ -298,13 +309,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     </ul>
     <p>The portfolio angle: save your best script, add comments that explain what it does in plain English, and keep a short note on what you would improve. Hiring managers consistently say a small, well explained script beats a big copied one.</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> automation amplifies mistakes too. Test a script on a copy of the data and read its output before you trust it on anything real.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-assets">
-    <div class="topic-head"><span class="num">6</span><div>
+  <details class="card" id="topic-assets">
+    <summary class="topic-head"><span class="num">6</span><div>
       <h3>Assets, threats and vulnerabilities</h3>
       <p>Course 5: Assets, Threats, and Vulnerabilities</p>
-    </div></div>
+    </div></summary>
     <p>You cannot protect what you do not know you have. This topic is the inventory and the threat picture: what matters, who might come after it, and where the weak points are.</p>
     <h4>Assets and classification</h4>
     <p>An <strong>asset</strong> is anything of value: laptops, servers, databases, customer records, even the company&rsquo;s reputation. Teams <strong>classify</strong> assets and data by sensitivity, commonly public, internal, confidential, and restricted. Classification drives handling rules: restricted data gets encryption, tight access, and logging, while public data does not need the same spend. This is also where access control models appear: who is allowed to do what, decided by role and need, reviewed on a schedule.</p>
@@ -314,13 +325,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <h4>Cryptography basics you actually need</h4>
     <p><strong>Encryption</strong> scrambles data so only key holders can read it, protecting confidentiality at rest and in transit. <strong>Hashing</strong> is one way: it turns data into a fixed fingerprint used to check integrity and to store passwords safely, never in plain text. If two files have the same hash, they are almost certainly identical, which is why hashes are used as IOCs for malicious files.</p>
     <div class="callout warn"><p style="margin:0"><b>Watch out:</b> finding vulnerabilities is the easy half. Prioritizing them by real world risk, what is exposed, what it protects, and whether attackers are actively using it, is the skill teams pay for.</p></div>
-  </article>
+  </details>
 
-  <article class="card" id="topic-jobs">
-    <div class="topic-head"><span class="num">7</span><div>
+  <details class="card" id="topic-jobs">
+    <summary class="topic-head"><span class="num">7</span><div>
       <h3>Preparing for cybersecurity jobs</h3>
       <p>Course 8: Put It to Work: Prepare for Cybersecurity Jobs</p>
-    </div></div>
+    </div></summary>
     <p>The target roles for this certificate are entry level: cybersecurity analyst, SOC analyst, and IT security support roles. Employers hiring for them want three things: proof you understand the fundamentals, proof you have touched the tools, and proof you can communicate clearly. Your portfolio and your interview answers carry all three.</p>
     <h4>The resume</h4>
     <p>Lead with skills and projects, not a paragraph about being passionate. Each bullet should name an action, a tool, and a result or scope. Weak: &ldquo;Responsible for security labs.&rdquo; Strong: &ldquo;Triaged simulated alerts in Splunk and Chronicle labs, documented findings in incident reports, and escalated confirmed incidents with supporting log evidence.&rdquo; Mirror the language of the job posting where it honestly matches what you did. Many companies filter applications by keywords before a human ever reads them.</p>
@@ -329,13 +340,15 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <h4>The interview</h4>
     <p>Use the <strong>STAR</strong> method for story questions: Situation, Task, Action, Result. Prepare stories from your labs: a time you investigated an alert, a time a query or script did not work and you debugged it, a time you had to explain a risk in plain language. For technical questions, think out loud. Interviewers for analyst roles are listening for a process: what you would check first, what evidence would change your mind, and when you would escalate. If you have only used a tool in labs, say so plainly and connect it to what you practiced. Honesty plus a plan beats bluffing every time, and experienced interviewers can tell the difference in about ten seconds.</p>
     <div class="callout"><p style="margin:0"><b>Tanner&rsquo;s rule:</b> apply before you feel fully ready. Job postings describe a wish list, not a minimum. If you meet most of it and can show portfolio work, you are a real candidate.</p></div>
-  </article>
+  </details>
 </section>
 
+<div class="tab-panel" id="panel-plan" role="tabpanel">
+</div>
 <section id="plan" aria-labelledby="plan-h">
   <div class="sec-head">
     <h2 id="plan-h">The 12 week study plan</h2>
-    <p>Built for roughly 10 to 14 focused hours a week, which lands you well ahead of Google&rsquo;s estimate with room for a bad week. Short on time? Split any week in two and keep the order. Long on time? Add the practice questions and portfolio cleanup, not extra courses.</p>
+    <p>Built for roughly 10 to 14 focused hours a week, which lands you well ahead of Google&rsquo;s estimate with room for a bad week. Short on time? Split any week in two. Long on time? Add portfolio cleanup, not extra courses.</p>
   </div>
   <table aria-label="Twelve week study plan">
     <thead><tr><th style="width:78px">Week</th><th>Focus</th><th>Finish line for the week</th></tr></thead>
@@ -355,8 +368,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     </tbody>
   </table>
   <div class="grid2">
-    <div class="card"><h3>If you fall behind</h3><p>Skip nothing, just slide. The courses build on each other, and the labs assume earlier skills. Cut optional readings before you cut labs, and protect one weekly review session even in a busy week. A two week slip costs a little subscription money. A skipped foundation costs you in interviews.</p></div>
-    <div class="card"><h3>If you finish a week early</h3><p>Redo that topic&rsquo;s practice questions until every explanation makes sense, then spend the extra time on portfolio polish: clearer write ups, better formatting, plain English summaries. Employers read portfolios. Nobody reads your course completion percentages.</p></div>
+    <div class="card"><h3>If you fall behind</h3><p>Slide the whole plan rather than skipping. The labs assume earlier skills. Cut optional readings before you cut labs, and protect one weekly review session even in a busy week. A two week slip costs a little subscription money. A skipped foundation costs you in interviews.</p></div>
+    <div class="card"><h3>If you finish a week early</h3><p>Spend the extra time on portfolio polish: clearer write ups, better formatting, plain English summaries. Employers read portfolios. Nobody reads your course completion percentages.</p></div>
   </div>
 </section>
 
@@ -394,6 +407,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
   <button class="btn ghost" id="reset-checks" type="button">Reset checklists</button>
 </section>
 
+<div class="tab-panel" id="panel-practice" role="tabpanel">
+</div>
 <section id="practice" aria-labelledby="practice-h">
   <div class="sec-head">
     <h2 id="practice-h">Practice questions: 35 questions, 7 topics</h2>
@@ -408,6 +423,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
   <p style="margin:18px 0 0">Stuck on a question? Ask in the free <a href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Cyber Compliance Academy Discord</a>, where other people are studying the same material.</p>
 </section>
 
+<div class="tab-panel" id="panel-jobs" role="tabpanel">
+</div>
 <section id="resources" aria-labelledby="res-h">
   <div class="sec-head">
     <h2 id="res-h">Resources that are worth your time</h2>
@@ -421,29 +438,24 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <li><b>Splunk documentation and free training</b><p>Splunk, the SIEM used in the program&rsquo;s labs, publishes full product documentation and introductory training on its own site. Good for practicing search syntax beyond the labs.</p></li>
     <li><b>Wireshark documentation and sample captures</b><p>Wireshark is the standard packet analysis tool. Its official site offers documentation and sample packet captures you can open and explore safely.</p></li>
     <li><b>Python official tutorial (docs.python.org)</b><p>The free tutorial from the Python Software Foundation covers exactly the basics Course 7 teaches, with examples you can run in your browser or locally.</p></li>
-    <li><b>CompTIA Security+ (SY0-701) exam objectives</b><p>CompTIA publishes the official objective list for free. When you finish this certificate, compare it against what you learned to plan your Security+ study honestly.</p></li>
+    <li><b>CompTIA Security+ (SY0-801) exam objectives</b><p>CompTIA publishes the official objective list for free. It is the gap list for the Security+ step covered in the Finish section below.</p></li>
   </ul>
 </section>
 
 <section id="finish" aria-labelledby="finish-h">
   <div class="sec-head">
-    <h2 id="finish-h">Finish strong: completion, portfolio and the Security+ question</h2>
-    <p>The certificate is the starting line. Here is how to convert it into interviews.</p>
+    <h2 id="finish-h">Finish strong: completion and the Security+ question</h2>
+    <p>The certificate is the starting line. The jobs deep dive in The Courses tab covers the portfolio pieces, the resume, and interviews, including the STAR method. What follows is the Security+ question and your first month after finishing.</p>
   </div>
-  <div class="grid3">
-    <div class="card"><h3>Use the portfolio pieces</h3><p>Your four strongest pieces are the security audit, the incident report, the Python script, and the vulnerability assessment. The jobs deep dive above covers how to write each one up. Link the finished portfolio on your resume, your LinkedIn, and every application that has a website field.</p></div>
-    <div class="card"><h3>Talk about the certificate well</h3><p>In interviews, lead with what you can do, not the credential name: the tools you used, the alerts you triaged, the reports you wrote. The jobs deep dive above has the resume and interview detail, including the STAR method.</p></div>
-    <div class="card"><h3>The honest next step: Security+</h3><p>The Google Cybersecurity Certificate is not a replacement for CompTIA Security+. Security+ is a single proctored exam from CompTIA, and it is the credential many employers and government contractors screen for by name. This certificate prepares you for a good share of it, and per Coursera, graduates can access the Security+ exam and training at a discounted price. The exact offer is shown to you when you finish, so check that offer rather than budgeting around a number from an old blog post. If you want the widest set of doors open, plan on Security+ next and study the official objectives for the gaps.</p></div>
-  </div>
+  <div class="card"><h3>The honest next step: Security+</h3><p>The Google Cybersecurity Certificate is not a replacement for CompTIA Security+. Security+ is a single proctored exam from CompTIA, and it is the credential many employers and government contractors screen for by name. This certificate prepares you for a good share of it, and per Coursera, graduates can access the Security+ exam and training at a discounted price. The exact offer is shown to you when you finish, so check that offer rather than budgeting around a number from an old blog post. If you want the widest set of doors open, plan on Security+ next and study the official objectives for the gaps.</p></div>
   <div class="card">
     <h3>Your first 30 days after finishing</h3>
     <ol>
       <li>Week 1: portfolio cleanup, resume rewrite using the action, tool, result format, LinkedIn updated with the certificate and portfolio link.</li>
       <li>Week 2: apply to analyst, SOC, and security support roles that match most of your skills. Track every application in a simple spreadsheet.</li>
-      <li>Week 3: start Security+ study from the official objectives, focusing first on anything the Google program did not cover.</li>
+      <li>Week 3: start Security+ study, beginning with the gaps the Google program did not cover.</li>
       <li>Week 4: mock interview out loud, alone or with a partner, using STAR stories from your labs. Record yourself once. It is uncomfortable and it works.</li>
     </ol>
-    <p>Keep learning in public if you can: short posts about what you studied, a small home lab write up, or walkthroughs of your own portfolio pieces. Recruiters notice consistent, specific activity far more than a single announcement post.</p>
   </div>
 </section>
 
@@ -452,10 +464,11 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
     <h2 id="community-h">Join the community</h2>
   </div>
   <div class="card">
-    <p>This guide is free, and so is the Cyber Compliance Academy Discord. Come ask questions when you get stuck, study with other people working through the same material, and join the weekly practice.</p>
+    <p>Come ask questions in the Cyber Compliance Academy Discord when you get stuck, study with other people working through the same material, and join the weekly practice.</p>
     <p><a class="btn" href="https://discord.gg/VwWMSmDRSH" target="_blank" rel="noopener">Join the free Discord community</a></p>
   </div>
 </section>
+</div>
 
 </main>
 
@@ -632,6 +645,18 @@ document.getElementById("reset-checks").addEventListener("click", function(){
   refreshDaily(); refreshWeekly();
 });
 renderQuiz();
+</script>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  function show(id){
+    btns.forEach(function(b){ var on = b.getAttribute('data-tab') === id; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
+})();
 </script>
 </body>
 </html>

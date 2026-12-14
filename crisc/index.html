@@ -203,6 +203,19 @@
       .feedback p { margin: 0; color: var(--ink-soft); }
       .feedback p strong { color: var(--ink); }
 
+
+      /* ---------- Tabs ---------- */
+      .tab-btn { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 0.5rem 0.7rem; min-height: 2.25rem; cursor: pointer; display: inline-flex; align-items: center; }
+      .tab-btn:hover { color: var(--blue); background: var(--panel); }
+      .tab-btn.is-active { color: var(--blue); background: var(--panel); border-color: var(--line); }
+      .tab-panel[hidden] { display: none; }
+
+      /* ---------- Domain expanders ---------- */
+      details.domain-block > summary { cursor: pointer; list-style: none; }
+      details.domain-block > summary::-webkit-details-marker { display: none; }
+      details.domain-block > summary .domain-head { margin-top: 1.5rem; }
+      .expand-hint { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-top: 0.45rem; }
+
       footer { margin-top: 4rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--ink-faint); font-size: 0.92rem; }
     </style>
   </head>
@@ -211,7 +224,7 @@
       <div class="wrap">
         <div class="brand">Cyber Compliance Academy · Free Full Guide</div>
         <h1>CRISC, explained like a person <span class="accent">actually talks.</span></h1>
-        <p class="lede">CRISC (Certified in Risk and Information Systems Control) is ISACA's certification for people who identify, assess, and respond to IT risk. It is not a hacking cert and it is not an audit cert. It tests whether you can think about technology risk <strong>the way a business leader needs you to</strong>: what could happen, what it would cost the business, and what we should do about it. This free guide teaches you all four domains in plain English, then makes you prove it with practice questions.</p>
+        <p class="lede">CRISC (Certified in Risk and Information Systems Control) is ISACA's certification for people who identify, assess, and respond to IT risk. It is not a hacking cert and it is not an audit cert. It tests whether you can think about technology risk <strong>the way a business leader needs you to</strong>. This guide teaches you all four domains in plain English, then makes you prove it with practice questions.</p>
       </div>
     </header>
 
@@ -223,30 +236,25 @@
       </div>
     </div>
 
-    <nav class="toc" aria-label="On this page">
-      <div class="wrap">
-        <a href="#overview">Exam overview</a>
-        <a href="#mindset">How CRISC thinks</a>
-        <a href="#domain1">Domain 1</a>
-        <a href="#domain2">Domain 2</a>
-        <a href="#domain3">Domain 3</a>
-        <a href="#domain4">Domain 4</a>
-        <a href="#plan">8 week plan</a>
-        <a href="#checklists">Checklists</a>
-        <a href="#resources">Resources</a>
-        <a href="#examday">Exam day</a>
-        <a href="#practice">Practice questions</a>
-        <a href="#community">Community</a>
+    <nav class="toc tabbar" aria-label="Guide sections">
+      <div class="wrap" role="tablist">
+        <button class="tab-btn is-active" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-domains" data-tab="domains" aria-controls="panel-domains" aria-selected="false">Domains</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-attack" data-tab="attack" aria-controls="panel-attack" aria-selected="false">Attack the Question</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="panel-plan" aria-selected="false">Study Plan</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="panel-practice" aria-selected="false">Practice Questions</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-examday" data-tab="examday" aria-controls="panel-examday" aria-selected="false">Exam Day</button>
       </div>
     </nav>
 
     <main class="wrap">
 
+      <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <!-- ================= OVERVIEW ================= -->
       <section class="block" id="overview">
         <div class="kicker">Start here</div>
         <h2 class="sec">The exam at a glance</h2>
-        <p class="sec-intro">Before you study anything, know exactly what you are walking into. CRISC rewards judgment, not memorization. Almost every question drops you into a workplace situation and asks what the risk practitioner should do, usually with the words BEST, FIRST, or MOST important doing a lot of heavy lifting.</p>
+        <p class="sec-intro">Before you study anything, know exactly what you are walking into. Almost every question drops you into a workplace situation and asks what the risk practitioner should do.</p>
 
         <div class="card">
           <h3>The facts</h3>
@@ -289,47 +297,26 @@
 
         <div class="card">
           <h3>The translation habit</h3>
-          <p>Every risk eventually has to be said out loud to someone who does not care about servers. Practice translating everything into business language:</p>
+          <p>Practice translating everything into business language:</p>
           <ul class="tight">
             <li>"The database is unpatched" becomes "a known hole in the system that holds customer payment data could shut down online sales and trigger fines."</li>
-            <li>"We need MFA" becomes "one stolen password currently opens the door to payroll. A second check cuts that risk down for very little money."</li>
-            <li>"The vendor had an incident" becomes "our claims processing depends on this vendor, so their outage is our outage."</li>
           </ul>
-          <p>When two answer choices both sound right, pick the one that talks about impact to objectives, money, customers, safety, or legal exposure.</p>
-        </div>
-
-        <div class="grid2">
-          <div class="card">
-            <h3>How to attack a scenario question</h3>
-            <ul class="tight">
-              <li><strong>Find the actual problem.</strong> Ignore the decoration. What is at risk, and for whom?</li>
-              <li><strong>Watch for FIRST, BEST, MOST.</strong> Several options may be things you would eventually do. The question wants the one that comes first or matters most.</li>
-              <li><strong>Ask who owns it.</strong> Risk decisions belong to the business owner, not to IT, not to security, and not to you. Answers where the risk practitioner personally approves or accepts business risk are almost always wrong.</li>
-              <li><strong>Ask what it costs.</strong> A control that costs more than the loss it prevents is a bad answer, no matter how secure it sounds.</li>
-              <li><strong>Stay inside appetite.</strong> If a scenario puts risk above the stated appetite or tolerance, the answer involves escalation, not quiet acceptance.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Words ISACA uses precisely</h3>
-            <ul class="tight">
-              <li><strong>Risk owner:</strong> the business leader accountable for a risk and its response. Not the risk team.</li>
-              <li><strong>Risk practitioner:</strong> you. You identify, assess, advise, and monitor. You do not own the risk.</li>
-              <li><strong>Appetite:</strong> how much risk the organization is willing to take in pursuit of its goals, set at the top.</li>
-              <li><strong>Tolerance:</strong> the acceptable variation around a specific objective or metric. Appetite is the big picture; tolerance is the tripwire.</li>
-              <li><strong>Inherent risk:</strong> risk before controls. <strong>Residual risk:</strong> what is left after controls do their job.</li>
-              <li><strong>Assurance:</strong> independent checking, usually internal audit, that controls actually work.</li>
-            </ul>
-          </div>
         </div>
       </section>
 
+      </div>
+
+      <div class="tab-panel" id="panel-domains" role="tabpanel" aria-labelledby="tab-domains" hidden>
       <!-- ================= DOMAIN 1 ================= -->
       <section class="block" id="domain1">
         <div class="kicker">Domain 1 · 26% of the exam</div>
         <h2 class="sec">Governance</h2>
         <p class="sec-intro">Governance is the system that decides who gets to make risk decisions, how much risk is acceptable, and how everyone knows the rules. Think of it as the constitution of risk management. Nothing else in CRISC works without it, because assessment and response only matter if somebody with authority set the boundaries first.</p>
 
-        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk governance: who decides what</h3><div class="weight">The foundation everything else stands on</div></div></div>
+        <details class="domain-block" open>
+        <summary><div class="domain-head"><div class="domain-num">1</div><div><h3>Risk governance: who decides what</h3><div class="weight">The foundation everything else stands on</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Risk governance is the structure of roles, responsibilities, and decision rights around risk. The board and senior leadership sit at the top. They set strategy, approve the risk appetite, and hold management accountable. Below them, business leaders own the risks in their areas. The risk management function supports, challenges, and reports. Internal audit independently checks that the whole thing works.</p>
           <p>You will see this tested as the <strong>three lines model</strong>:</p>
@@ -339,10 +326,13 @@
             <li><strong>Third line:</strong> internal audit. Fully independent assurance. Audit does not design controls or own risk, because you cannot independently check your own work.</li>
           </ul>
           <p>The exam loves a scenario where someone steps outside their line: an auditor asked to design a control, a risk manager asked to accept a business risk, a security team making a business decision. The right answer almost always puts the decision back with the accountable owner and keeps audit independent.</p>
-          <div class="exam-tip"><span class="badge">Exam tip</span><p><strong>Ownership is the most tested idea in this domain.</strong> If an answer has the risk practitioner, the CISO, or IT accepting a business risk on behalf of the business, it is wrong. The risk owner is a business leader with the authority and the budget to live with the consequences.</p></div>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk appetite and tolerance</h3><div class="weight">How much risk is too much risk</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">1</div><div><h3>Risk appetite and tolerance</h3><div class="weight">How much risk is too much risk</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p><strong>Risk appetite</strong> is the amount and type of risk the organization is willing to pursue or accept in order to meet its objectives. It is set by the board or senior leadership, because only they can trade risk against strategy. A startup chasing growth has a big appetite. A hospital or a bank usually has a small one.</p>
           <p><strong>Risk tolerance</strong> is narrower: the acceptable variation around a specific target. Appetite might say "we accept moderate risk in launching new digital products." Tolerance makes it measurable: "no new product launches with a projected annual loss exposure above a set amount," or "payment system downtime tolerance is under a set number of hours per quarter."</p>
@@ -351,10 +341,13 @@
             <li>When assessed risk exceeds tolerance, that is not a paperwork issue. It triggers escalation to the level of management that can either fund a response, change the plan, or formally accept the risk.</li>
             <li>Appetite should be reviewed when strategy, the market, or the threat landscape changes, not just once a year out of habit.</li>
           </ul>
-          <div class="exam-tip"><span class="badge">Exam tip</span><p>When a scenario says risk is <strong>above tolerance</strong> and asks what to do, look for <strong>escalate and inform senior management</strong>. Quietly accepting it, or having the risk team accept it, fails the question every time.</p></div>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">1</div><div><h3>Risk culture</h3><div class="weight">What people actually do when nobody is watching</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">1</div><div><h3>Risk culture</h3><div class="weight">What people actually do when nobody is watching</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Risk culture is the shared behavior around risk: whether people speak up, report incidents early, and treat risk as part of their job or as the risk team's problem. Policies do not create culture. Leadership behavior does. This is called <strong>tone at the top</strong>, and the exam treats it as a real control.</p>
           <ul class="tight">
@@ -364,8 +357,12 @@
             <li>Watch for culture in scenarios: workarounds, shadow IT, and ignored procedures are usually symptoms of culture or communication failure, not technology failure.</li>
           </ul>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">1</div><div><h3>Policies, standards, procedures, and guidelines</h3><div class="weight">Four document types the exam expects you to separate</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">1</div><div><h3>Policies, standards, procedures, and guidelines</h3><div class="weight">Four document types the exam expects you to separate</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>These four get confused constantly, and ISACA knows it. Learn the ladder:</p>
           <ul class="tight">
@@ -376,8 +373,12 @@
           </ul>
           <p>Policies connect to risk through governance: they are approved at the top, communicated to everyone, reviewed regularly, and enforced with real consequences. A policy nobody has read controls nothing. The exam also likes <strong>exceptions</strong>: when a policy cannot be followed, the path is a documented, approved, time limited exception with compensating controls, not a quiet workaround.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">1</div><div><h3>Enterprise risk management (ERM)</h3><div class="weight">Seeing the whole board, not one square at a time</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">1</div><div><h3>Enterprise risk management (ERM)</h3><div class="weight">Seeing the whole board, not one square at a time</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>ERM means managing risk across the whole organization as one connected picture instead of letting every department keep its own separate list. IT risk, financial risk, operational risk, legal risk, and reputational risk interact. A vendor outage is an IT event, an operations problem, a customer problem, and a revenue problem at the same time.</p>
           <ul class="tight">
@@ -388,6 +389,7 @@
           </ul>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>When a scenario describes departments each tracking risk in isolation while leadership cannot see total exposure, the answer is an <strong>enterprise wide, integrated approach</strong>: common framework, common scales, aggregated reporting.</p></div>
         </div>
+      </details>
       </section>
 
       <!-- ================= DOMAIN 2 ================= -->
@@ -396,7 +398,10 @@
         <h2 class="sec">IT Risk Assessment</h2>
         <p class="sec-intro">Assessment is where risk becomes visible and measurable. You find what could go wrong, work out how likely it is and how bad it would be, and write it down in a form the business can act on.</p>
 
-        <div class="domain-head"><div class="domain-num">2</div><div><h3>Threats and vulnerabilities</h3><div class="weight">Two halves of every risk</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">2</div><div><h3>Threats and vulnerabilities</h3><div class="weight">Two halves of every risk</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Keep these two straight, because the exam will happily swap them in answer choices:</p>
           <ul class="tight">
@@ -406,8 +411,12 @@
           <p>Risk shows up where a threat meets a vulnerability and an asset worth harming. Remove any one of the three and the specific risk mostly disappears. That is why control work focuses on vulnerabilities: you cannot delete ransomware groups from the internet, but you can patch, segment, back up, and train.</p>
           <p>Practitioners track threats through threat intelligence, incident history, and industry reporting, and track vulnerabilities through scanning, assessments, audits, and penetration tests. Both sides change constantly, which is why assessment is a cycle, not a one time project.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">2</div><div><h3>Risk identification</h3><div class="weight">Finding the risks before they find you</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">2</div><div><h3>Risk identification</h3><div class="weight">Finding the risks before they find you</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Identification starts with understanding the business: its processes, the assets those processes depend on, and what "bad" looks like for each one. You cannot spot risk in a process you do not understand, which is why good risk practitioners spend real time with business owners before writing anything down.</p>
           <p>The core tool is the <strong>risk scenario</strong>: a short, concrete story of how harm could happen. A usable scenario names the threat, the asset or process, the vulnerability, and the business impact. Compare:</p>
@@ -418,8 +427,12 @@
           <p>Sources for identification include interviews and workshops with process owners, past incidents, audit findings, threat catalogs, vulnerability scans, and changes in the business (new systems, new vendors, mergers, new regulations). Change is a trigger: any significant change to a process, system, or vendor should prompt a fresh look at risk.</p>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>For identification questions, the strongest answers usually involve <strong>the business process owners</strong>. They know where the value and the pain are. Purely technical answers miss the business half of the scenario.</p></div>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">2</div><div><h3>Assessment and analysis</h3><div class="weight">How likely, how bad, and how sure are we</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">2</div><div><h3>Assessment and analysis</h3><div class="weight">How likely, how bad, and how sure are we</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Analysis estimates two things for each scenario: <strong>likelihood</strong> (how probable it is in a given period) and <strong>impact</strong> (how much harm, in money, downtime, legal exposure, or reputation). Two styles:</p>
           <ul class="tight">
@@ -429,8 +442,12 @@
           <p>A worked example worth memorizing: a system worth $200,000 would lose 25 percent of its value in one incident (SLE = $50,000), and the incident is expected once every two years (ARO = 0.5). ALE = $50,000 × 0.5 = <strong>$25,000 per year</strong>. Any control costing far more than the ALE reduction it buys needs a hard second look.</p>
           <p>Impact should come from a <strong>business impact analysis (BIA)</strong> mindset: what does downtime cost per hour, what data is involved, what obligations apply. Likelihood should use evidence: incident history, threat activity, control strength, exposure. Analysis is also where you rate the risk and compare it against appetite and tolerance, which decides what happens next in Domain 3.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">2</div><div><h3>The risk register: quality matters</h3><div class="weight">The document leadership actually reads</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">2</div><div><h3>The risk register: quality matters</h3><div class="weight">The document leadership actually reads</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>The risk register is the living record of identified risks. A quality register entry includes, at minimum:</p>
           <ul class="tight">
@@ -444,18 +461,23 @@
           </ul>
           <p>The classic exam trap is a register full of technical detail but missing owners, ratings, or review dates. A register without an owner is a list of worries, not a management tool. Registers also need maintenance: risks get added after incidents and changes, closed when they no longer apply, and re-rated when controls or threats change.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">2</div><div><h3>Inherent versus residual risk</h3><div class="weight">The before and after picture</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">2</div><div><h3>Inherent versus residual risk</h3><div class="weight">The before and after picture</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p><strong>Inherent risk</strong> is the level of risk before any controls are considered: the raw exposure. <strong>Residual risk</strong> is what remains after controls are applied. The gap between them is what your controls are buying you.</p>
           <ul class="tight">
             <li>Example: online banking fraud has high inherent risk. MFA, transaction monitoring, and limits reduce it. What remains, the fraud that still gets through, is residual risk.</li>
-            <li>Residual risk is the number that gets compared to appetite. If residual risk sits above tolerance, you need more response or a formal acceptance by the risk owner.</li>
+            <li>Residual risk is the number that gets compared to appetite. Anything still above tolerance follows the Domain 1 escalation rule.</li>
             <li>Residual risk is never zero. Anyone claiming a control eliminated a risk entirely is selling something.</li>
             <li>Assessing residual risk requires honestly assessing control effectiveness. A control that exists on paper but fails in testing reduces nothing.</li>
           </ul>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>Sequence questions are common: identify, analyze inherent risk, evaluate controls, determine residual risk, compare to appetite, then respond. If an answer skips straight to buying a control before assessing, it is usually out of order.</p></div>
         </div>
+      </details>
       </section>
 
       <!-- ================= DOMAIN 3 ================= -->
@@ -464,7 +486,10 @@
         <h2 class="sec">Risk Response and Reporting</h2>
         <p class="sec-intro">This is the biggest domain on the exam, and it is where risk work turns into action. You assessed the risk; now somebody has to decide what to do about it, build the controls, watch whether they work, and tell leadership the truth about where things stand.</p>
 
-        <div class="domain-head"><div class="domain-num">3</div><div><h3>The four response options</h3><div class="weight">Accept, mitigate, transfer, avoid</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">3</div><div><h3>The four response options</h3><div class="weight">Accept, mitigate, transfer, avoid</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Every risk response is some version of four choices. Learn what each one really means, because the exam tests the fine print:</p>
           <ul class="tight">
@@ -474,10 +499,14 @@
             <li><strong>Accept:</strong> consciously live with the risk because it sits within appetite, or because treatment costs more than the risk justifies. Acceptance must be a decision by the risk owner, documented, and revisited. "We never got around to it" is not acceptance; it is neglect wearing a costume.</li>
           </ul>
           <p>Real responses often combine options: mitigate what you can, insure the financial tail, and formally accept the small residual that remains. Cost benefit drives the choice. The response should bring residual risk within tolerance at a cost the business can defend.</p>
-          <div class="exam-tip"><span class="badge">Exam tip</span><p>Two traps live here. First: <strong>transfer never removes accountability</strong>. Second: <strong>acceptance above tolerance requires approval at the proper level</strong>, documented with a review or expiry date. Any answer where a risk is silently accepted by the wrong person is wrong.</p></div>
+          <div class="exam-tip"><span class="badge">Exam tip</span><p>The trap here is acceptance: <strong>acceptance above tolerance requires approval at the proper level</strong>, documented with a review or expiry date. Any answer where a risk is silently accepted by the wrong person is wrong.</p></div>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">3</div><div><h3>Control design and ownership</h3><div class="weight">Building safeguards that actually safeguard</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">3</div><div><h3>Control design and ownership</h3><div class="weight">Building safeguards that actually safeguard</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>A control is any safeguard that reduces risk: a process, a policy in action, a technology, or a behavior. When you design or select controls, sort them three ways:</p>
           <ul class="tight">
@@ -488,8 +517,12 @@
           <p>Every control needs a <strong>control owner</strong>: the person responsible for the control being designed properly, operating consistently, and producing evidence that it worked. The control owner is not the same as the risk owner. The risk owner owns the risk; the control owner owns one of the safeguards against it. Controls also need testing. Design effectiveness asks "would this control work if performed as designed?" Operating effectiveness asks "did it actually work, consistently, over time?" A beautifully designed control that staff bypass daily has an operating problem, and the exam will make you tell the difference.</p>
           <p>Good control design habits: map each control to the specific risk it addresses, prefer controls that address multiple risks, automate where volume makes manual checks unreliable, and build the evidence trail in from the start instead of reconstructing it at audit time.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">3</div><div><h3>Monitoring</h3><div class="weight">Controls drift. Monitoring catches it.</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">3</div><div><h3>Monitoring</h3><div class="weight">Controls drift. Monitoring catches it.</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Controls decay. People leave, systems change, workarounds creep in, and last year's perfect process quietly stops happening. Monitoring is how you find out before an incident or an auditor does.</p>
           <ul class="tight">
@@ -499,8 +532,12 @@
             <li><strong>Reassessment triggers:</strong> incidents, audit findings, big changes, and new threats should all feed back into the risk register and, where needed, a fresh assessment.</li>
           </ul>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">3</div><div><h3>Key risk indicators and reporting to leadership</h3><div class="weight">Turning risk data into decisions</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">3</div><div><h3>Key risk indicators and reporting to leadership</h3><div class="weight">Turning risk data into decisions</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>A <strong>key risk indicator (KRI)</strong> is a metric that signals how exposed you are to a risk, ideally before the loss happens. Good KRIs are leading indicators: they move early enough for you to act. Examples:</p>
           <ul class="tight">
@@ -510,9 +547,10 @@
             <li>Percentage of vendors with expired security assessments</li>
           </ul>
           <p>Know the family: <strong>KRIs</strong> measure risk exposure, <strong>KCIs</strong> (key control indicators) measure whether controls are performing, and <strong>KPIs</strong> measure how well a process or function is performing overall. Each KRI needs a threshold tied back to tolerance. A metric without a threshold is trivia. A metric crossing its threshold is an escalation trigger with a name attached.</p>
-          <p>Reporting to leadership is a translation job. Executives do not need 40 pages of scan output. They need: the top risks in business terms, how each compares to appetite and tolerance, the trend (better or worse), what is being done, what decisions are needed, and by when. Report residual risk, not just inherent risk, and report honestly. A dashboard that is always green teaches leadership to ignore the one time it turns red.</p>
+          <p>Executives do not need 40 pages of scan output. They need: the top risks in business terms, how each compares to appetite and tolerance, the trend (better or worse), what is being done, what decisions are needed, and by when. Report residual risk, not just inherent risk, and report honestly. A dashboard that is always green teaches leadership to ignore the one time it turns red.</p>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>For reporting questions, the best answer is almost always the one that is <strong>aggregated, in business impact terms, compared against appetite, and aimed at a decision</strong>. Raw technical detail sent upward is a classic wrong answer.</p></div>
         </div>
+      </details>
       </section>
 
       <!-- ================= DOMAIN 4 ================= -->
@@ -521,7 +559,10 @@
         <h2 class="sec">Information Technology and Security</h2>
         <p class="sec-intro">You do not need to be an engineer to pass this domain. You need to understand the technology landscape well enough to spot where risk lives in it: the frameworks that organize security, the operations that run every day, and the outside parties and new technologies that keep adding risk faster than most organizations can assess it.</p>
 
-        <div class="domain-head"><div class="domain-num">4</div><div><h3>Control frameworks</h3><div class="weight">Shared maps for organizing the work</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">4</div><div><h3>Control frameworks</h3><div class="weight">Shared maps for organizing the work</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>A framework gives you a structured, recognized way to organize governance and controls so you are not inventing your program from scratch. Know what each of the big ones is for:</p>
           <ul class="tight">
@@ -533,8 +574,12 @@
           </ul>
           <p>The practitioner's skill is mapping: taking a risk, finding which framework controls address it, and spotting the gaps where no control exists. Frameworks also give you a common language with auditors and vendors, which is half their value.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">4</div><div><h3>Security operations basics a risk practitioner needs</h3><div class="weight">Enough operations to assess the risk honestly</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">4</div><div><h3>Security operations basics a risk practitioner needs</h3><div class="weight">Enough operations to assess the risk honestly</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>You will not configure a firewall in this job, but you must understand the operational safeguards well enough to judge whether they reduce risk. Core concepts:</p>
           <ul class="tight">
@@ -548,10 +593,14 @@
           </ul>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>Domain 4 questions are usually Domain 2 or 3 questions wearing a technical costume. Strip the technology off, find the risk, the control, and the owner, and answer that.</p></div>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">4</div><div><h3>Third party risk</h3><div class="weight">Your vendor's problem becomes your problem</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">4</div><div><h3>Third party risk</h3><div class="weight">Your vendor's problem becomes your problem</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
-          <p>Outsourcing a service never outsources the risk. The moment a vendor stores your data, processes your transactions, or connects to your network, their security posture is part of yours. The lifecycle the exam expects:</p>
+          <p>The moment a vendor stores your data, processes your transactions, or connects to your network, their security posture is part of yours. The lifecycle the exam expects:</p>
           <ul class="tight">
             <li><strong>Before signing:</strong> risk based due diligence proportionate to what the vendor will touch. A vendor holding customer data gets deep scrutiny; a vendor supplying office snacks does not. Review their controls, certifications, financial stability, and subcontractors.</li>
             <li><strong>In the contract:</strong> security requirements, breach notification timelines, right to audit or receive independent reports, data return and destruction at exit. If it is not in the contract, it is a hope, not a control.</li>
@@ -560,8 +609,12 @@
           </ul>
           <p>Supply chain risk is the same idea one level deeper: your vendor's vendors. You cannot assess the whole chain, so prioritize by criticality and build contractual flow down requirements for the parties that matter most.</p>
         </div>
+      </details>
 
-        <div class="domain-head"><div class="domain-num">4</div><div><h3>Emerging technology risk</h3><div class="weight">New capability always arrives before new governance</div></div></div>
+        <details class="domain-block">
+        <summary><div class="domain-head"><div class="domain-num">4</div><div><h3>Emerging technology risk</h3><div class="weight">New capability always arrives before new governance</div></div></div>
+          <div class="expand-hint">Full breakdown, tap to expand or collapse</div>
+        </summary>
         <div class="card">
           <p>Cloud, artificial intelligence, IoT, and every future shiny thing follow the same pattern: the business adopts fast, the risk assessment lags, and the risk practitioner gets asked to catch up. Your approach stays constant even when the technology is brand new:</p>
           <ul class="tight">
@@ -573,8 +626,44 @@
           </ul>
           <div class="exam-tip"><span class="badge">Exam tip</span><p>For emerging tech scenarios, the best first move is nearly always <strong>assess before you scale</strong>: understand the use case and data, run the risk assessment, and involve governance early. "Ban it outright" and "approve it fully" are both usually wrong.</p></div>
         </div>
+      </details>
       </section>
 
+      </div>
+
+      <div class="tab-panel" id="panel-attack" role="tabpanel" aria-labelledby="tab-attack" hidden>
+      <section class="block" id="attack">
+        <div class="kicker">Question strategy</div>
+        <h2 class="sec">Attack the question</h2>
+        <p class="sec-intro">CRISC questions are scenarios with several defensible sounding answers. This is the routine for finding the one ISACA wants, plus the words the exam uses with precise meanings.</p>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>How to attack a scenario question</h3>
+            <ul class="tight">
+              <li><strong>Find the actual problem.</strong> Ignore the decoration. What is at risk, and for whom?</li>
+              <li><strong>Watch for FIRST, BEST, MOST.</strong> Several options may be things you would eventually do. The question wants the one that comes first or matters most.</li>
+              <li><strong>Ask who owns it.</strong> Answers where the risk practitioner personally approves or accepts business risk are almost always wrong.</li>
+              <li><strong>Ask what it costs.</strong> A control that costs more than the loss it prevents is a bad answer, no matter how secure it sounds.</li>
+              <li><strong>Stay inside appetite.</strong> Risk above the stated appetite or tolerance means escalation, never quiet acceptance.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Words ISACA uses precisely</h3>
+            <ul class="tight">
+              <li><strong>Risk owner:</strong> the business leader accountable for a risk and its response. Not the risk team.</li>
+              <li><strong>Risk practitioner:</strong> you. You identify, assess, advise, and monitor. You do not own the risk.</li>
+              <li><strong>Appetite:</strong> how much risk the organization is willing to take, set at the top.</li>
+              <li><strong>Tolerance:</strong> the acceptable variation around a specific objective or metric.</li>
+              <li><strong>Inherent risk:</strong> risk before controls. <strong>Residual risk:</strong> what is left after controls do their job.</li>
+              <li><strong>Assurance:</strong> independent checking, usually internal audit, that controls actually work.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
       <!-- ================= STUDY PLAN ================= -->
       <section class="block" id="plan">
         <div class="kicker">The roadmap</div>
@@ -659,6 +748,9 @@
         </div>
       </section>
 
+      </div>
+
+      <div class="tab-panel" id="panel-examday" role="tabpanel" aria-labelledby="tab-examday" hidden>
       <!-- ================= EXAM DAY ================= -->
       <section class="block" id="examday">
         <div class="kicker">The final stretch</div>
@@ -680,9 +772,7 @@
             <ul class="tight">
               <li><strong>Pace:</strong> 150 questions in 240 minutes is 96 seconds each. Check the clock at question 50 (about 80 minutes in) and question 100 (about 160 minutes in). Behind pace means speed up slightly, not panic.</li>
               <li><strong>Flag and move:</strong> stuck questions get flagged and revisited. One hard question is worth exactly as much as one easy one.</li>
-              <li><strong>Never blank:</strong> there is no penalty for wrong answers. Every question gets an answer, even if it is your best guess in the final minute.</li>
-              <li><strong>Read the qualifier:</strong> BEST, FIRST, MOST, PRIMARY. Underline it mentally before looking at the options.</li>
-              <li><strong>Eliminate, then decide:</strong> most questions have two clearly weaker options. Cut them, then choose between the final two using ownership, appetite, and business impact.</li>
+              <li><strong>Eliminate, then decide:</strong> most questions have two clearly weaker options. Cut them, then choose between the final two using ownership and appetite.</li>
               <li><strong>Trust your preparation on reviews:</strong> change a flagged answer only when you spot a concrete mistake, not because of a vague feeling.</li>
             </ul>
           </div>
@@ -693,6 +783,17 @@
         </div>
       </section>
 
+      <!-- ================= COMMUNITY ================= -->
+      <section class="block" id="community">
+        <div class="kicker">Free community</div>
+        <h2 class="sec">Study with people, not just a page</h2>
+        <p class="sec-intro">The Cyber Compliance Academy Discord is where readers of these guides ask questions, get help on the parts they are stuck on, and study alongside other people preparing for the same exams. There is fresh practice every week, so the questions do not run out when this page ends.</p>
+        <p style="margin-top:1.25rem;"><a class="reset-btn" style="display:inline-block; text-decoration:none;" href="https://discord.gg/VwWMSmDRSH">Join the free Discord community</a></p>
+      </section>
+
+      </div>
+
+      <div class="tab-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
       <!-- ================= PRACTICE ================= -->
       <section class="block" id="practice">
         <div class="kicker">Prove it</div>
@@ -717,16 +818,10 @@
 
         <div id="quiz-root"></div>
 
-        <p class="small" style="margin-top:1.5rem;">Want to talk through a question you missed? Bring it to the free Cyber Compliance Academy Discord, where other people are studying for the same exam: <a href="https://discord.gg/VwWMSmDRSH">discord.gg/VwWMSmDRSH</a></p>
+        <p class="small" style="margin-top:1.5rem;">Want to talk through a question you missed? Bring it to the Cyber Compliance Academy Discord, where other people are studying for the same exam: <a href="https://discord.gg/VwWMSmDRSH">discord.gg/VwWMSmDRSH</a></p>
       </section>
 
-      <!-- ================= COMMUNITY ================= -->
-      <section class="block" id="community">
-        <div class="kicker">Free community</div>
-        <h2 class="sec">Study with people, not just a page</h2>
-        <p class="sec-intro">This guide is free, and so is the Cyber Compliance Academy Discord. It is where readers of these guides ask questions, get help on the parts they are stuck on, and study alongside other people preparing for the same exams. There is fresh practice every week, so the questions do not run out when this page ends.</p>
-        <p style="margin-top:1.25rem;"><a class="reset-btn" style="display:inline-block; text-decoration:none;" href="https://discord.gg/VwWMSmDRSH">Join the free Discord community</a></p>
-      </section>
+      </div>
 
       <footer>
         <p>Cyber Compliance Academy · CRISC Full Guide. This guide is an independent study resource and is not affiliated with or endorsed by ISACA. CRISC is a registered trademark of ISACA.</p>
@@ -847,15 +942,15 @@
           answer: 1,
           why: "Useful scenarios need the business half and the technical half. <strong>Process owners know the impact on care and operations</strong>; threat and incident data ground the scenarios in reality. A scan produces vulnerabilities, not business risk scenarios, and generic lists miss everything specific to this hospital." },
         { set: "d2",
-          q: "An asset is valued at $200,000. A single incident would destroy 25 percent of its value, and such an incident is expected once every two years. What is the annualized loss expectancy (ALE)?",
+          q: "An asset is valued at $120,000. A single incident would destroy 30 percent of its value, and such an incident is expected once every two years. What is the annualized loss expectancy (ALE)?",
           opts: [
-            "$12,500",
-            "$25,000",
-            "$50,000",
-            "$100,000"
+            "$9,000",
+            "$18,000",
+            "$36,000",
+            "$60,000"
           ],
           answer: 1,
-          why: "SLE = $200,000 × 25% = $50,000 per incident. ARO = 0.5 (once every two years). <strong>ALE = $50,000 × 0.5 = $25,000.</strong> This number is what justifies control spending: a safeguard costing far more than the ALE it removes needs another justification, such as a legal requirement." },
+          why: "SLE = $120,000 × 30% = $36,000 per incident. ARO = 0.5 (once every two years). <strong>ALE = $36,000 × 0.5 = $18,000.</strong> This number is what justifies control spending: a safeguard costing far more than the ALE it removes needs another justification, such as a legal requirement." },
         { set: "d2",
           q: "A company's last risk assessment of its core banking platform was 14 months ago. Since then, the platform was moved to a new cloud provider and a major feature was launched. What should the risk practitioner recommend?",
           opts: [
@@ -1176,6 +1271,29 @@
       wireChecklist("daily");
       wireChecklist("weekly");
       document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+    </script>
+
+    <script>
+      (function () {
+        var btns = document.querySelectorAll(".tab-btn");
+        var panels = document.querySelectorAll(".tab-panel");
+        var hashMap = { overview: "overview", mindset: "overview", domain1: "domains", domain2: "domains", domain3: "domains", domain4: "domains", attack: "attack", plan: "plan", checklists: "plan", resources: "plan", practice: "practice", examday: "examday", community: "examday" };
+        function activate(name) {
+          btns.forEach(function (b) {
+            var on = b.getAttribute("data-tab") === name;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          panels.forEach(function (p) { p.hidden = p.id !== "panel-" + name; });
+        }
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () { activate(b.getAttribute("data-tab")); });
+        });
+        if (location.hash) {
+          var target = hashMap[location.hash.slice(1)];
+          if (target) activate(target);
+        }
+      })();
     </script>
   </body>
 </html>
